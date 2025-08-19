@@ -55,11 +55,12 @@ export default function RoulettePage() {
     const prize = prizePool[prizeIndex];
 
     const fullRotations = Math.floor(Math.random() * 3) + 4; 
-    const prizeAngle = (360 / segmentIcons.length) * (prizeIndex % segmentIcons.length);
-    const randomOffsetInSegment = Math.random() * (360 / segmentIcons.length - 20) + 10;
+    const prizeAngle = (360 / prizePool.length) * prizeIndex;
+    const randomOffsetInSegment = Math.random() * (360 / prizePool.length - 20) + 10;
     
     const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
-    setRotation(rotation + newRotation);
+    
+    setRotation(prevRotation => prevRotation + newRotation);
 
     setTimeout(() => {
       setSelectedPrize(prize);
@@ -116,7 +117,7 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: isSpinning ? '8000ms' : '0s',
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.1, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -127,10 +128,8 @@ export default function RoulettePage() {
               }}
             >
               {segmentIcons.map((Icon, i) => {
-                const angle = i * segmentAngle;
-                const iconRadius = 120;
-                const x = Math.round(iconRadius * Math.cos(angle * (Math.PI / 180)));
-                const y = Math.round(iconRadius * Math.sin(angle * (Math.PI / 180)));
+                const angle = i * segmentAngle + (segmentAngle / 2);
+                const iconRadius = 120; // md:w-96, h-96 -> radius is 192/2=96? No, it's 120
                 return (
                     <div
                         key={i}
