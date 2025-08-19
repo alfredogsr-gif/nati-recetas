@@ -31,13 +31,13 @@ export function ThemeToggle() {
     
     const currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
     setTheme(currentTheme);
-    setPhrase(getNewPhrase(currentTheme));
+    setPhrase(getNewPhrase(currentTheme === 'light' ? 'dark' : 'light'));
     
     setMounted(true);
   }, []);
 
-  const getNewPhrase = (currentTheme: 'light' | 'dark') => {
-    const phrases = currentTheme === 'light' ? lightModePhrases : darkModePhrases;
+  const getNewPhrase = (newTheme: 'light' | 'dark') => {
+    const phrases = newTheme === 'light' ? lightModePhrases : darkModePhrases;
     return phrases[Math.floor(Math.random() * phrases.length)];
   };
 
