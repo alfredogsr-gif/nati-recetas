@@ -101,6 +101,16 @@ export default function RecipePage() {
                     </div>
 
                     <div className="md:col-span-3">
+                        <div className="relative rounded-2xl overflow-hidden mb-6">
+                            <Image 
+                                src="https://placehold.co/600x400.png"
+                                alt="Detalle de la receta"
+                                width={600}
+                                height={400}
+                                className="w-full h-auto object-cover"
+                                data-ai-hint="caprese ingredients"
+                            />
+                        </div>
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Flame className="text-primary" />Paso a paso (a lo Nati, con gracia)</h2>
                         <ol className="space-y-4 list-decimal pl-5">
                             <li><strong>Prepara el pollo:</strong> Salpimienta las pechugas y míralas con orgullo. Este es tu lienzo, ¡así que dale amor!</li>
