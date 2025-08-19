@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award } from "lucide-react";
+import { Dices, Loader2, Award, ChefHat } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -36,14 +36,14 @@ const displayedPrizes: Prize[] = [
 
 
 const segmentColors = [
-  '#D92B2B', // Rojo
   '#F2994A', // Naranja
   '#9B59B6', // Morado
-  '#F1C40F', // Amarillo
+  '#f8b400', // Dorado para el premio
   '#2ECC71', // Verde
   '#3498DB', // Azul
   '#E91E63', // Rosa
-  '#f8b400'  // Dorado para el premio
+  '#D92B2B', // Rojo
+  '#F1C40F', // Amarillo
 ];
 
 
@@ -62,9 +62,9 @@ export default function RoulettePage() {
     const prizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[prizeIndex];
 
-    const fullRotations = Math.floor(Math.random() * 4) + 4; // Entre 4 y 7 vueltas
-    const prizeAngle = 360 / displayedPrizes.length * prizeIndex;
-    const randomOffsetInSegment = Math.random() * (360 / displayedPrizes.length - 10) + 5;
+    const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas
+    const prizeAngle = 360 / prizePool.length * prizeIndex;
+    const randomOffsetInSegment = Math.random() * (360 / prizePool.length - 10) + 5;
     
     const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
     
@@ -98,8 +98,9 @@ export default function RoulettePage() {
     return 'tags' in prize;
   }
   
-  const numSegments = displayedPrizes.length;
+  const numSegments = segmentColors.length;
   const segmentAngle = 360 / numSegments;
+  const iconPrizeIndex = 2; // El índice del color dorado donde irá el icono
 
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
@@ -124,18 +125,33 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full transition-transform" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionDuration: isSpinning ? '8s' : '0s',
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                transitionDuration: '8s',
+                transitionTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
-                  ${Array.from({ length: numSegments }).map((_, i) => 
-                    `${segmentColors[i % segmentColors.length]} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
+                  ${segmentColors.map((color, i) => 
+                    `${color} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
                   ).join(', ')}
                 )`,
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-             {/* No icons or text here */}
+              {/* Contenedor para el icono */}
+              <div
+                className="absolute w-full h-full"
+                style={{
+                  transform: `rotate(${(iconPrizeIndex * segmentAngle) + (segmentAngle / 2)}deg)`
+                }}
+              >
+                <div 
+                  className="absolute left-1/2 top-0 -translate-x-1/2"
+                  style={{
+                    transform: `translateX(-50%) translateY(25%) rotate(-${(iconPrizeIndex * segmentAngle) + (segmentAngle / 2)}deg)`
+                  }}
+                >
+                  <ChefHat className="w-8 h-8 text-white/80" />
+                </div>
+              </div>
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
@@ -179,3 +195,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
