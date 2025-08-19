@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react';
 import { Moon, Sun, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import Link from 'next/link';
 
 const youtubePhrases = [
   "¿Has visto ya la última receta en YouTube? 👀",
@@ -44,8 +43,7 @@ export function ThemeToggle() {
   }, [theme, mounted]);
   
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
+    setTheme(theme === 'light' ? 'dark' : 'light');
     setPhrase(youtubePhrases[Math.floor(Math.random() * youtubePhrases.length)]);
   };
 
