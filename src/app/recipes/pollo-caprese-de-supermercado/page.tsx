@@ -251,6 +251,7 @@ export default function RecipePage() {
             height={500}
             className="w-full h-80 object-cover"
             data-ai-hint="chicken caprese"
+            priority
           />
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
@@ -326,17 +327,8 @@ export default function RecipePage() {
                           <ShoppingCart className="mr-2 h-4 w-4" />
                           Añadir a la lista de la compra ({checkedIngredients.size})
                         </Button>
-                    </div>
 
-                    <div className="md:col-span-3">
-                         {randomQuote && (
-                           <div className="p-4 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
-                              <Sparkles className="w-10 h-10 text-muted-foreground/70 shrink-0 mt-1" />
-                              <p className="text-muted-foreground/90 italic">"{randomQuote}"</p>
-                           </div>
-                        )}
-                        
-                        {recipe.image2 && (
+                         {recipe.image2 && (
                           <div className="my-8">
                             <Image
                               src={recipe.image2}
@@ -348,7 +340,16 @@ export default function RecipePage() {
                             />
                           </div>
                         )}
+                    </div>
 
+                    <div className="md:col-span-3">
+                         {randomQuote && (
+                           <div className="p-4 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
+                              <Sparkles className="w-10 h-10 text-muted-foreground/70 shrink-0 mt-1" />
+                              <p className="text-muted-foreground/90 italic">"{randomQuote}"</p>
+                           </div>
+                        )}
+                        
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Flame className="text-primary" />Paso a paso (a lo Nati, con gracia)</h2>
                         <ol className="space-y-4 list-decimal pl-5">
                             {recipe.steps.map((step, index) => (
@@ -461,5 +462,3 @@ export default function RecipePage() {
     </div>
   );
 }
-
-    
