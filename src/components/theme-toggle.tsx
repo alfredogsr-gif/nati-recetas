@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const lightModePhrases = [
   "¡A cocinar con la luz del día!",
@@ -24,7 +23,7 @@ const darkModePhrases = [
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
-  const [tooltipText, setTooltipText] = useState('');
+  const [phrase, setPhrase] = useState('');
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
@@ -32,13 +31,13 @@ export function ThemeToggle() {
     
     const currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
     setTheme(currentTheme);
-    setTooltipText(getTooltipText(currentTheme === 'light' ? 'dark' : 'light'));
+    setPhrase(getNewPhrase(currentTheme));
     
     setMounted(true);
   }, []);
 
-  const getTooltipText = (nextTheme: 'light' | 'dark') => {
-    const phrases = nextTheme === 'light' ? lightModePhrases : darkModePhrases;
+  const getNewPhrase = (currentTheme: 'light' | 'dark') => {
+    const phrases = currentTheme === 'light' ? lightModePhrases : darkModePhrases;
     return phrases[Math.floor(Math.random() * phrases.length)];
   };
 
@@ -51,30 +50,25 @@ export function ThemeToggle() {
         document.documentElement.classList.remove('dark');
         localStorage.setItem('theme', 'light');
       }
-      setTooltipText(getTooltipText(theme === 'light' ? 'dark' : 'light'));
     }
   }, [theme, mounted]);
   
   const toggleTheme = () => {
-    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    setPhrase(getNewPhrase(newTheme));
   };
 
   if (!mounted) {
-    return <Skeleton className="h-10 w-10 rounded-full" />;
+    return <Skeleton className="h-10 w-28 rounded-full" />;
   }
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{tooltipText}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <div className="flex items-center gap-2">
+       <span className="text-sm text-muted-foreground hidden sm:inline-block">{phrase}</span>
+       <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
+        {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+      </Button>
+    </div>
   );
 }
