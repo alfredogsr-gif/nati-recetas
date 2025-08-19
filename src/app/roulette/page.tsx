@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, Gift, Soup, Salad, Cookie, Sandwich, Fish, Drumstick, Pizza } from "lucide-react";
+import { Dices, Loader2, Award, Gift } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -13,40 +13,42 @@ import type { Ebook } from '@/lib/ebooks';
 import { allEbooks } from '@/lib/ebooks';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
 
-type Prize = Recipe | Ebook;
+type Prize = (Recipe | Ebook) & { name: string };
 
-const prizePool: Prize[] = [...allRecipes];
-if (rouletteEbookPrize) {
-    prizePool.push(rouletteEbookPrize);
-}
+const prizePool: Prize[] = [
+    ...(allRecipes.map(r => ({...r, name: r.title}))),
+    ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
+];
+
+// We'll select 8 prizes to display on the wheel for visual consistency
+const displayPrizes: Prize[] = [
+    allRecipes[0],
+    allRecipes[1],
+    allRecipes[2],
+    allRecipes[3],
+    allRecipes[4],
+    allRecipes[5],
+    allRecipes[6],
+    rouletteEbookPrize!,
+].map(p => ({ ...p, name: p.title }));
+
 
 const MY_EBOOKS_STORAGE_KEY = 'myEbooks';
 
 const segmentColors = [
-    '#D92B2B', // Rojo
-    '#F27121', // Naranja
-    '#F1C40F', // Amarillo
-    '#2ECC71', // Verde
-    '#3498DB', // Azul
-    '#9B59B6', // Morado
-    '#E91E63', // Rosa
-    '#795548', // Marrón
+  '#D92B2B', // Rojo
+  '#F2994A', // Naranja
+  '#9B59B6', // Morado
+  '#F1C40F', // Amarillo
+  '#2ECC71', // Verde
+  '#3498DB', // Azul
+  '#E91E63', // Rosa
+  '#f8b400'  // Dorado para el premio
 ];
 
-const segmentIcons = [
-    Soup,
-    Salad,
-    Cookie,
-    Sandwich,
-    Fish,
-    Drumstick,
-    Pizza,
-    Gift, // El último es el premio especial
-];
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -113,13 +115,13 @@ export default function RoulettePage() {
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
-          <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto flex items-center justify-center">
+          <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-foreground"></div>
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms] border-8 border-foreground/30" 
+              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)',
@@ -132,30 +134,32 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-                 {segmentIcons.map((Icon, i) => {
-                    const angle = i * segmentAngle;
-                    const iconRadius = '35%';
+                 {displayPrizes.map((prize, i) => {
+                    const angle = i * segmentAngle + segmentAngle / 2;
+                    const textRadius = '65%';
                     return (
                        <div
                         key={i}
                         className="absolute w-full h-full"
                         style={{ transform: `rotate(${angle}deg)` }}
                        >
-                           <Icon 
-                            className="absolute text-white/80 w-8 h-8 md:w-10 md:h-10" 
+                           <p 
+                            className="absolute text-white/90 font-bold text-xs w-1/2 text-center" 
                             style={{ 
-                                left: `calc(50% - 1rem)`,
-                                top: `calc(${iconRadius} - 1rem)`,
+                                left: `50%`,
+                                top: `calc(${textRadius} - 50%)`,
                                 transform: 'translate(-50%, -50%) rotate(180deg)',
                                 filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))'
                             }}
-                           />
+                           >
+                            {prize.name.substring(0, 20)}{prize.name.length > 20 ? '...' : ''}
+                           </p>
                        </div>
                     )
                  })}
             </div>
             
-             <div className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden">
+             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 transition-transform">
                 <Image
                     src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
                     alt="Nati Recetas Logo"
@@ -163,10 +167,10 @@ export default function RoulettePage() {
                     height={180}
                     className="object-cover scale-105"
                 />
-            </div>
+            </button>
           </div>
           
-          <div className="flex justify-center">
+          <div className="flex justify-center mt-8">
             <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
@@ -181,7 +185,7 @@ export default function RoulettePage() {
         </CardContent>
       </Card>
       
-      {selectedPrize && (
+      {selectedPrize && !isSpinning && (
          <div className="mt-12 w-full max-w-md animate-fade-in-up">
             <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
                 {isRecipe(selectedPrize) ? "¡La receta elegida es...!" : <><Award className="text-primary w-6 h-6"/> ¡Has ganado un premio!</>}
@@ -196,5 +200,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
