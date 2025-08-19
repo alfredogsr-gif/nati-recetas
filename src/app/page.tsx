@@ -1,71 +1,103 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, BookOpen, Dices, Sparkles, Flame } from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
 
-const features = [
-  {
-    title: "Virales",
-    description: "Las recetas más populares del momento.",
-    href: "#",
-    image: "https://placehold.co/600x400.png",
-    dataAiHint: "popular food",
-  },
+const mainFeatures = [
   {
     title: "Caja Mágica",
     description: "Recetas sorpresa según tus gustos.",
     href: "#",
-    image: "https://placehold.co/600x400.png",
-    dataAiHint: "mystery box",
+    icon: <Sparkles className="w-8 h-8 text-primary" />,
+    dataAiHint: "mystery box"
   },
   {
     title: "Ruleta",
     description: "Deja que el azar elija por ti.",
     href: "#",
-    image: "https://placehold.co/600x400.png",
-    dataAiHint: "food roulette",
-  },
-  {
-    title: "1000 Libros",
-    description: "Colección de nuestros mejores chefs.",
-    href: "#",
-    image: "https://placehold.co/600x400.png",
-    dataAiHint: "recipe book",
+    icon: <Dices className="w-8 h-8 text-primary" />,
+    dataAiHint: "food roulette"
   },
 ];
 
+const recipeSections = [
+    {
+        title: "Virales 🔥",
+        recipes: [
+            { id: 1, name: "Pasta Feta al Horno", image: "https://placehold.co/400x300.png", dataAiHint: "baked feta pasta" },
+            { id: 2, name: "Café Dalgona", image: "https://placehold.co/400x300.png", dataAiHint: "dalgona coffee" },
+            { id: 3, name: "Cloud Bread", image: "https://placehold.co/400x300.png", dataAiHint: "cloud bread" },
+        ]
+    },
+    {
+        title: "Recomendadas para ti ⭐",
+        recipes: [
+            { id: 4, name: "Salmón a la plancha con espárragos", image: "https://placehold.co/400x300.png", dataAiHint: "grilled salmon asparagus" },
+            { id: 5, name: "Ensalada César con pollo crujiente", image: "https://placehold.co/400x300.png", dataAiHint: "chicken caesar salad" },
+            { id: 6, name: "Tacos de carnitas", image: "https://placehold.co/400x300.png", dataAiHint: "carnitas tacos" },
+        ]
+    },
+     {
+        title: "Postres 🍰",
+        recipes: [
+            { id: 7, name: "Tarta de queso La Viña", image: "https://placehold.co/400x300.png", dataAiHint: "basque cheesecake" },
+            { id: 8, name: "Mug-cake de chocolate", image: "https://placehold.co/400x300.png", dataAiHint: "chocolate mug cake" },
+            { id: 9, name: "Brownies de aguacate", image: "https://placehold.co/400x300.png", dataAiHint: "avocado brownies" },
+        ]
+    }
+]
+
 export default function Home() {
   return (
-    <div className="animate-fade-in-up">
-      <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Bienvenido a Recetas Mágicas</h1>
-      <p className="text-muted-foreground mb-8">Descubre tu próxima aventura culinaria.</p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {features.map((feature) => (
+    <div className="animate-fade-in-up space-y-8">
+      {/* Featured Recipe of the day */}
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
+        <Image src="https://placehold.co/1200x600.png" alt="Receta del día" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="dish of the day" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+        <div className="absolute bottom-0 left-0 p-6">
+          <h2 className="text-white text-sm font-semibold uppercase tracking-wider">Receta del día</h2>
+          <h3 className="text-white text-3xl font-bold mt-1">Guiso de lentejas de la abuela</h3>
+          <p className="text-white/80 mt-2 max-w-lg">Un plato reconfortante, lleno de sabor y tradición. Perfecto para los días fríos.</p>
+        </div>
+      </div>
+      
+      {/* Quick Access Buttons */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {mainFeatures.map((feature) => (
           <Link href={feature.href} key={feature.title} className="group">
-            <Card className="h-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
-              <div className="relative h-48 w-full">
-                <Image 
-                  src={feature.image} 
-                  alt={feature.title} 
-                  layout="fill" 
-                  objectFit="cover"
-                  data-ai-hint={feature.dataAiHint}
-                  className="transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-4">
-                  <h3 className="text-2xl font-bold text-white">{feature.title}</h3>
-                </div>
-                <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-white/80 group-hover:text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </div>
-              <CardContent className="p-4 bg-card">
-                <p className="text-muted-foreground">{feature.description}</p>
-              </CardContent>
+            <Card className="h-full bg-card hover:bg-accent/50 transition-colors duration-300 shadow-md hover:shadow-xl rounded-2xl border-transparent hover:border-primary/20">
+                <CardContent className="p-6 flex items-center gap-6">
+                    {feature.icon}
+                    <div>
+                        <h3 className="text-lg font-bold text-card-foreground">{feature.title}</h3>
+                        <p className="text-muted-foreground text-sm">{feature.description}</p>
+                    </div>
+                </CardContent>
             </Card>
           </Link>
         ))}
       </div>
+
+      {/* Recipe Sections */}
+      {recipeSections.map((section) => (
+          <div key={section.title}>
+              <h2 className="text-2xl font-bold text-foreground mb-4">{section.title}</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                  {section.recipes.map((recipe) => (
+                      <Link href="#" key={recipe.id}>
+                        <Card className="overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group">
+                            <Image src={recipe.image} alt={recipe.name} width={400} height={300} className="w-full h-40 object-cover group-hover:scale-105 transition-transform" data-ai-hint={recipe.dataAiHint} />
+                            <CardContent className="p-4 bg-card">
+                                <h3 className="font-semibold truncate text-card-foreground">{recipe.name}</h3>
+                            </CardContent>
+                        </Card>
+                      </Link>
+                  ))}
+              </div>
+          </div>
+      ))}
+      
     </div>
   );
 }
