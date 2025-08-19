@@ -95,6 +95,15 @@ export default function Home() {
     <div className="animate-fade-in-up space-y-8">
       {/* Welcome and Search */}
       <div className="text-center p-4">
+        <div className="flex justify-center mb-4">
+            <Image
+                src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
+                alt="Nati Recetas Logo"
+                width={80}
+                height={80}
+                className="rounded-full shadow-lg"
+            />
+        </div>
         <h1 className="text-4xl font-bold text-primary mb-2">{randomWelcome || '¡A cocinar!'}</h1>
         <p className="text-muted-foreground mb-6">Busca una receta, déjate sorprender o simplemente cotillea un poco.</p>
         <div className="relative w-full max-w-lg mx-auto">
