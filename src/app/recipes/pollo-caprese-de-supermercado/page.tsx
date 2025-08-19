@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { RecipeCard } from '@/components/recipe-card';
+import { NatiSignature } from '@/components/nati-signature';
 
 const recipe = {
   id: 'pollo-caprese-de-supermercado',
@@ -407,6 +408,8 @@ export default function RecipePage() {
 
                   </CardContent>
                 </Card>
+
+                <NatiSignature />
                 <AdPlaceholderCard />
               </div>
         </CardContent>
