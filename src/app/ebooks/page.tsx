@@ -35,6 +35,30 @@ const ebooks = [
     dataAiHint: "recipe ebook bundle",
     badge: "¡Oferta!"
   },
+  {
+    title: "7 Recetas de mis mejores panes caseros",
+    description: "Descubre mi pasión por la masa madre y el pan recién hecho. Te enseño mis panes preferidos, desde un pan de soda hasta uno de remolacha que te sorprenderá.",
+    price: "2,95€",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2022/06/e-books-7-recetas-de-panes-caseros-1-3.jpg",
+    href: "https://payhip.com/b/eu14Y",
+    dataAiHint: "homemade bread ebook"
+  },
+  {
+    title: "Conservas: 15 Recetas para sorprender",
+    description: "Un ebook muy útil con recetas básicas para aprovechar al máximo cada producto. Prepara galletas, bizcochos y masas deliciosas. ¡Te va a encantar!",
+    price: "3,95€",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/conservas.webp",
+    href: "https://payhip.com/b/5ko1N",
+    dataAiHint: "preserves recipes ebook"
+  },
+  {
+    title: "7 Recetas en freidora de aire Cosori",
+    description: "Sácale el máximo partido a tu freidora de aire con 7 recetas sencillas, crujientes y deliciosas. ¡Cocina más sano y sin complicaciones!",
+    price: "3,95€",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2024/11/7-recetas-en-freidora-de-aire-cosori.jpg",
+    href: "https://payhip.com/b/uiKUy",
+    dataAiHint: "air fryer recipes ebook"
+  },
 ];
 
 export default function EbooksPage() {
