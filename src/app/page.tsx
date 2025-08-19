@@ -45,6 +45,15 @@ const natiQuotes = [
     "La paciencia es una virtud. Sobre todo cuando esperas que se enfríe la tarta."
 ];
 
+const welcomeQuotes = [
+    "¿Listo/a para liarla en la cocina?",
+    "Hoy la cocina echa chispas.",
+    "Advertencia: mis recetas son adictivas.",
+    "El delantal está listo, ¿y tú?",
+    "Que tiemblen los fogones, ¡hemos llegado!",
+    "Hoy se come bueno, bonito y canalla."
+];
+
 const recipeSections: {title: string, recipes: Recipe[]}[] = [
     {
         title: "Recomendadas para ti ⭐",
@@ -74,18 +83,20 @@ const recipeSections: {title: string, recipes: Recipe[]}[] = [
 
 export default function Home() {
   const [randomQuote, setRandomQuote] = useState('');
+  const [randomWelcome, setRandomWelcome] = useState('');
 
   useEffect(() => {
     // This runs only on the client, after hydration
     setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
+    setRandomWelcome(welcomeQuotes[Math.floor(Math.random() * welcomeQuotes.length)]);
   }, []);
 
   return (
     <div className="animate-fade-in-up space-y-8">
       {/* Welcome and Search */}
       <div className="text-center p-4">
-        <h1 className="text-4xl font-bold text-primary mb-2">¡Bienvenida, Nati!</h1>
-        <p className="text-muted-foreground mb-6">Aquí empieza la aventura. Busca una receta o déjate sorprender.</p>
+        <h1 className="text-4xl font-bold text-primary mb-2">{randomWelcome || '¡A cocinar!'}</h1>
+        <p className="text-muted-foreground mb-6">Busca una receta, déjate sorprender o simplemente cotillea un poco.</p>
         <div className="relative w-full max-w-lg mx-auto">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input 
@@ -160,5 +171,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

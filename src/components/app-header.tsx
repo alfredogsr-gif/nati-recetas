@@ -19,7 +19,7 @@ const Logo = () => (
 
 export default function AppHeader() {
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <Link href="/" className="flex items-center gap-2">
         <Logo />
         <span className="text-xl font-bold">
@@ -27,7 +27,7 @@ export default function AppHeader() {
         </span>
       </Link>
       
-      <div className="w-full flex justify-end items-center gap-2">
+      <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" asChild>
           <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
             <Youtube className="h-5 w-5" />
