@@ -46,12 +46,18 @@ export default function AppHeader() {
       </div>
       
       <div className="hidden md:flex items-center justify-center gap-2">
+         <div className="relative mr-2">
+            <div className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2 h-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </div>
+          </div>
          <span className="text-sm text-muted-foreground text-center">
             {youtubePhrase}
          </span>
          <Button variant="ghost" size="icon" asChild>
             <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
-              <Youtube className="h-5 w-5 animate-pulse text-red-600" />
+              <Youtube className="h-5 w-5 text-red-600" />
             </a>
          </Button>
       </div>
