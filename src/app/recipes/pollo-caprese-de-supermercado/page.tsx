@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const recipeInfo = {
   title: "Pollo Caprese de Supermercado",
+  tags: ["Pollo", "Cocina Italiana", "Plato principal", "Fácil", "Cena Rápida"],
   ingredients: [
     "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
     "250 g de tomates cherry (fáciles, frescos o en cajita)",
@@ -139,6 +140,17 @@ export default function RecipePage() {
                 </p>
 
                 <RecipeInfoBadges />
+
+                <div className="flex flex-wrap gap-2 items-center mb-6">
+                  <Tag className="w-5 h-5 text-muted-foreground" />
+                  {recipeInfo.tags.map((tag) => (
+                    <Link href="#" key={tag}>
+                      <Badge variant="outline" className="text-sm hover:bg-accent transition-colors">
+                        {tag}
+                      </Badge>
+                    </Link>
+                  ))}
+                </div>
                 
                 <Separator className="my-8" />
 
@@ -274,3 +286,5 @@ export default function RecipePage() {
     </div>
   );
 }
+
+    
