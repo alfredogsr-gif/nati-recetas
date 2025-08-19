@@ -3,19 +3,13 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from './ui/button';
-import { Gift, Download, X } from 'lucide-react';
+import { Gift, Download } from 'lucide-react';
 import Image from 'next/image';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { giftEbook } from '@/lib/ebooks';
 
-const GIFT_EBOOK = {
-  title: "8 Bizcochos Caseros con Alma",
-  description: "¡Gracias por unirte a mi locura culinaria! Aquí tienes tu regalo de bienvenida: un e-book con 8 de mis bizcochos caseros preferidos. ¡Espero que los disfrutes!",
-  image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/8-bizcochos-caseros-con-alma-que-no-puedes-dejar-de-probar-1.jpg",
-  href: "https://payhip.com/b/QsgBe",
-  dataAiHint: "homemade sponge cake ebook"
-};
-
-const LOCAL_STORAGE_KEY = 'welcomeGiftDismissed';
+const LOCAL_STORAGE_KEY = 'welcomeGiftDismissed_v2';
+const MY_EBOOKS_STORAGE_KEY = 'myEbooks';
 
 export default function WelcomeGift() {
   const [isVisible, setIsVisible] = useState(false);
@@ -32,9 +26,23 @@ export default function WelcomeGift() {
     }
   }, []);
 
+  const addGiftToLibrary = () => {
+    const myEbookIds: string[] = JSON.parse(localStorage.getItem(MY_EBOOKS_STORAGE_KEY) || '[]');
+    if (!myEbookIds.includes(giftEbook.id)) {
+      myEbookIds.push(giftEbook.id);
+      localStorage.setItem(MY_EBOOKS_STORAGE_KEY, JSON.stringify(myEbookIds));
+    }
+  };
+  
   const handleDismiss = () => {
     localStorage.setItem(LOCAL_STORAGE_KEY, 'true');
     setIsVisible(false);
+  };
+
+  const handleGetGift = () => {
+    addGiftToLibrary();
+    handleDismiss();
+    // The link will open in a new tab due to the anchor tag properties
   };
 
   return (
@@ -47,13 +55,13 @@ export default function WelcomeGift() {
                             <Gift className="w-6 h-6 text-primary" />
                             <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">Un Regalo Para Ti</h2>
                         </div>
-                        <DialogTitle className="text-3xl font-bold text-left !mb-3">{GIFT_EBOOK.title}</DialogTitle>
+                        <DialogTitle className="text-3xl font-bold text-left !mb-3">{giftEbook.title}</DialogTitle>
                         <DialogDescription className="text-muted-foreground text-base text-left">
-                           {GIFT_EBOOK.description}
+                           {giftEbook.description}
                         </DialogDescription>
                     </DialogHeader>
                      <Button asChild size="lg" className="mt-6 w-full md:w-auto">
-                        <a href={GIFT_EBOOK.href} target="_blank" rel="noopener noreferrer" onClick={handleDismiss}>
+                        <a href={giftEbook.href} target="_blank" rel="noopener noreferrer" onClick={handleGetGift}>
                             <Download className="mr-2 h-5 w-5" />
                             ¡Lo quiero!
                         </a>
@@ -61,12 +69,12 @@ export default function WelcomeGift() {
                 </div>
                 <div className="order-1 md:order-2 h-64 md:h-[450px] overflow-hidden">
                     <Image
-                        src={GIFT_EBOOK.image}
-                        alt={GIFT_EBOOK.title}
+                        src={giftEbook.image}
+                        alt={giftEbook.title}
                         width={500}
                         height={500}
                         className="w-full h-full object-cover object-center"
-                        data-ai-hint={GIFT_EBOOK.dataAiHint}
+                        data-ai-hint={giftEbook.dataAiHint}
                     />
                 </div>
             </div>
