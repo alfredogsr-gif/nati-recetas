@@ -4,6 +4,7 @@ import './globals.css';
 import AppHeader from '@/components/app-header';
 import { Toaster } from "@/components/ui/toaster";
 import { BottomNav } from '@/components/bottom-nav';
+import AppFooter from '@/components/app-footer';
 
 export const metadata: Metadata = {
   title: 'Nati Recetas',
@@ -45,12 +46,13 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className="font-body antialiased bg-background">
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col min-h-screen">
           <AppHeader />
           <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-16 md:mb-0">
             {children}
           </main>
           <BottomNav />
+          <AppFooter />
         </div>
         <Toaster />
       </body>
