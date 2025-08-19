@@ -27,25 +27,25 @@ const recipeSections = [
     {
         title: "Virales 🔥",
         recipes: [
-            { id: 1, name: "Pasta Feta al Horno", image: "https://placehold.co/400x300.png", dataAiHint: "baked feta pasta" },
-            { id: 2, name: "Café Dalgona", image: "https://placehold.co/400x300.png", dataAiHint: "dalgona coffee" },
-            { id: 3, name: "Cloud Bread", image: "https://placehold.co/400x300.png", dataAiHint: "cloud bread" },
+            { id: 1, name: "Tosta de pollo a limón", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg", dataAiHint: "lemon chicken toast", href: "/recipes/tosta-de-pollo-a-limon" },
+            { id: 2, name: "Café Dalgona", image: "https://placehold.co/400x300.png", dataAiHint: "dalgona coffee", href: "#" },
+            { id: 3, name: "Cloud Bread", image: "https://placehold.co/400x300.png", dataAiHint: "cloud bread", href: "#" },
         ]
     },
     {
         title: "Recomendadas para ti ⭐",
         recipes: [
-            { id: 4, name: "Salmón a la plancha con espárragos", image: "https://placehold.co/400x300.png", dataAiHint: "grilled salmon asparagus" },
-            { id: 5, name: "Ensalada César con pollo crujiente", image: "https://placehold.co/400x300.png", dataAiHint: "chicken caesar salad" },
-            { id: 6, name: "Tacos de carnitas", image: "https://placehold.co/400x300.png", dataAiHint: "carnitas tacos" },
+            { id: 4, name: "Pechugas de pollo jugosas al horno", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg", dataAiHint: "baked chicken breast", href: "/recipes/pechugas-de-pollo-jugosas-al-horno" },
+            { id: 5, name: "Ensalada César con pollo crujiente", image: "https://placehold.co/400x300.png", dataAiHint: "chicken caesar salad", href: "#" },
+            { id: 6, name: "Tacos de carnitas", image: "https://placehold.co/400x300.png", dataAiHint: "carnitas tacos", href: "#" },
         ]
     },
      {
         title: "Postres 🍰",
         recipes: [
-            { id: 7, name: "Tarta de queso La Viña", image: "https://placehold.co/400x300.png", dataAiHint: "basque cheesecake" },
-            { id: 8, name: "Mug-cake de chocolate", image: "https://placehold.co/400x300.png", dataAiHint: "chocolate mug cake" },
-            { id: 9, name: "Brownies de aguacate", image: "https://placehold.co/400x300.png", dataAiHint: "avocado brownies" },
+            { id: 7, name: "Tarta de queso La Viña", image: "https://placehold.co/400x300.png", dataAiHint: "basque cheesecake", href: "#" },
+            { id: 8, name: "Mug-cake de chocolate", image: "https://placehold.co/400x300.png", dataAiHint: "chocolate mug cake", href: "#" },
+            { id: 9, name: "Brownies de aguacate", image: "https://placehold.co/400x300.png", dataAiHint: "avocado brownies", href: "#" },
         ]
     }
 ]
@@ -102,7 +102,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-foreground mb-4">{section.title}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                   {section.recipes.map((recipe) => (
-                      <Link href="#" key={recipe.id}>
+                      <Link href={recipe.href || '#'} key={recipe.id}>
                         <Card className="overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group">
                             <Image src={recipe.image} alt={recipe.name} width={400} height={300} className="w-full h-40 object-cover group-hover:scale-105 transition-transform" data-ai-hint={recipe.dataAiHint} />
                             <CardContent className="p-4 bg-card">
