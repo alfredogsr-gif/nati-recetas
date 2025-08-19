@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, ChefHat } from "lucide-react";
+import { Dices, Loader2, Award } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -12,7 +12,7 @@ import type { Recipe } from '@/lib/recipes';
 import type { Ebook } from '@/lib/ebooks';
 import { allEbooks } from '@/lib/ebooks';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
 
@@ -34,7 +34,13 @@ const rouletteColors = [
     '#d9f99d', // lime-200
 ];
 
-const conicGradient = `conic-gradient(from 112.5deg, ${rouletteColors.map((color, index) => `${color} ${index * 45}deg, ${color} ${(index + 1) * 45}deg`).join(', ')})`;
+const conicGradient = `conic-gradient(from 157.5deg, ${rouletteColors.map((color, index) => `${color} ${index * 45}deg, ${color} ${(index + 1) * 45}deg`).join(', ')})`;
+
+const pizzaIcon = {
+  src: 'https://i.imgur.com/3YpEXrI.png',
+  alt: 'Pizza Slice',
+  colorIndex: 0, // Place on the yellow color
+};
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -87,6 +93,8 @@ export default function RoulettePage() {
     return 'tags' in prize;
   }
   
+  const segmentAngle = 360 / rouletteColors.length;
+
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
@@ -110,23 +118,26 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transition: 'transform 8s cubic-bezier(0.2, 0.8, 0.2, 1)',
+                transition: 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)',
                 background: conicGradient,
               }}
             >
-              <div
-                className="absolute w-full h-full"
-                style={{
-                    transform: `rotate(${3 * 45}deg)`, // Gold color is at index 0, but offset by the start angle
-                }}
-                >
-                    <div
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                        style={{
-                            transform: `translate(0, -35%) rotate(${-3 * 45}deg)`,
-                        }}
+                <div className="absolute w-full h-full" style={{transform: `rotate(${-(360 / rouletteColors.length / 2)}deg)`}}>
+                   <div 
+                    className="absolute w-full h-full"
+                    style={{
+                      transform: `rotate(${pizzaIcon.colorIndex * segmentAngle + (segmentAngle / 2)}deg) `
+                    }}
                     >
-                         <ChefHat className="w-8 h-8 text-black/70" />
+                        <div className="absolute w-full h-full flex justify-center items-start" style={{transform: 'translateY(10%)'}}>
+                            <Image 
+                                src={pizzaIcon.src} 
+                                alt={pizzaIcon.alt} 
+                                width={40} 
+                                height={40} 
+                                style={{transform: `rotate(${- (pizzaIcon.colorIndex * segmentAngle + (segmentAngle / 2))}deg)`}}
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
