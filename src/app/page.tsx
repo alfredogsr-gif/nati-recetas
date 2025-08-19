@@ -55,7 +55,7 @@ export default function Home() {
     <div className="animate-fade-in-up space-y-8">
       {/* Welcome and Search */}
       <div className="text-center p-4">
-        <h1 className="text-4xl font-bold text-primary mb-2">¡Hola, chef! ¿Listo para la magia?</h1>
+        <h1 className="text-4xl font-bold text-primary mb-2">¡Bienvenida, Nati!</h1>
         <p className="text-muted-foreground mb-6">Aquí empieza la aventura. Busca una receta o déjate sorprender.</p>
         <div className="relative w-full max-w-lg mx-auto">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -68,12 +68,12 @@ export default function Home() {
 
       {/* Featured Recipe of the day */}
       <div className="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
-        <Image src="https://placehold.co/1200x600.png" alt="Receta del día" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="dish of the day" />
+        <Image src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg" alt="Pollo Caprese de Supermercado" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="chicken caprese" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6">
           <h2 className="text-white text-sm font-semibold uppercase tracking-wider">Receta del día</h2>
-          <h3 className="text-white text-3xl font-bold mt-1">Guiso de lentejas de la abuela</h3>
-          <p className="text-white/80 mt-2 max-w-lg">Un plato reconfortante, lleno de sabor y tradición. Perfecto para los días fríos.</p>
+          <h3 className="text-white text-3xl font-bold mt-1">Pollo Caprese de Supermercado</h3>
+          <p className="text-white/80 mt-2 max-w-lg">El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.</p>
         </div>
       </div>
       
