@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, ChefHat } from "lucide-react";
+import { Dices, Loader2, Award, ChefHat, Utensils, Gift, Salad, Sandwich, Soup } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -34,7 +34,18 @@ const segmentColors = [
   '#F1C40F', // Amarillo
 ];
 
-const iconPrizeIndex = 2; // El índice del color dorado donde irá el icono
+// Un icono para cada color
+const prizeIcons = [
+    Utensils,
+    Salad,
+    Gift, // El icono especial para el premio dorado
+    Soup,
+    Sandwich,
+    ChefHat,
+    Utensils,
+    Salad,
+];
+
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -114,7 +125,7 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: '8s',
-                transitionTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${segmentColors.map((color, i) => 
@@ -124,22 +135,20 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-              {/* Contenedor para el icono */}
-               <div
-                  className="absolute w-full h-full"
-                  style={{
-                    transform: `rotate(${iconPrizeIndex * segmentAngle + segmentAngle / 2}deg)`,
-                  }}
-                >
+             {prizeIcons.map((Icon, i) => {
+                const angle = i * segmentAngle + (segmentAngle / 2);
+                return (
                   <div
-                    className="absolute left-1/2 top-[15%] -translate-x-1/2"
-                     style={{
-                        transform: `translateX(-50%) rotate(-${iconPrizeIndex * segmentAngle + segmentAngle / 2}deg)`,
-                     }}
+                    key={i}
+                    className="absolute w-full h-full"
+                    style={{
+                      transform: `rotate(${angle}deg)`,
+                    }}
                   >
-                    <ChefHat className="w-8 h-8 text-white/80" />
+                    <Icon className="absolute left-1/2 -translate-x-1/2 top-[15%] w-8 h-8 text-white/80" style={{ transform: `rotate(-${angle}deg)`}}/>
                   </div>
-                </div>
+                );
+              })}
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
