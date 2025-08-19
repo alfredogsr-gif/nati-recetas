@@ -1,19 +1,24 @@
 
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ChefHat, LogOut, Settings, User, Moon, Sun, Youtube } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import Link from "next/link";
+import { Youtube } from "lucide-react";
+import { Button } from "./ui/button";
+
+const Logo = () => (
+  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-2.828-2.828l-5.656 5.656a2 2 0 102.828 2.828l5.656-5.656z"></path>
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 11H8m4 0h-2"></path>
+  </svg>
+)
 
 export default function AppHeader() {
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <Link href="/" className="flex items-center gap-2">
-        <ChefHat className="w-7 h-7 text-primary" />
-        <span className="text-lg font-bold font-headline">
+        <Logo />
+        <span className="text-xl font-bold">
           Nati Recetas
         </span>
       </Link>
@@ -25,7 +30,6 @@ export default function AppHeader() {
           </a>
         </Button>
         <ThemeToggle />
-        {/* Profile Dropdown will be implemented later */}
       </div>
     </header>
   );

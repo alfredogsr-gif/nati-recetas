@@ -1,8 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, Dices, Sparkles, Flame } from "lucide-react";
+import { ArrowRight, BookOpen, Dices, Sparkles, Flame, Search } from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
+import { Input } from "@/components/ui/input";
 
 const mainFeatures = [
   {
@@ -51,6 +52,19 @@ const recipeSections = [
 export default function Home() {
   return (
     <div className="animate-fade-in-up space-y-8">
+      {/* Welcome and Search */}
+      <div className="text-center p-4">
+        <h1 className="text-4xl font-bold text-primary mb-2">Bienvenida a Nati Recetas</h1>
+        <p className="text-muted-foreground mb-6">Descubre un mundo de sabores con nuestras recetas fáciles de seguir.</p>
+        <div className="relative w-full max-w-lg mx-auto">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input 
+            placeholder="Buscar recetas..." 
+            className="pl-12 rounded-full text-base" 
+          />
+        </div>
+      </div>
+
       {/* Featured Recipe of the day */}
       <div className="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
         <Image src="https://placehold.co/1200x600.png" alt="Receta del día" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="dish of the day" />
@@ -66,7 +80,7 @@ export default function Home() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {mainFeatures.map((feature) => (
           <Link href={feature.href} key={feature.title} className="group">
-            <Card className="h-full bg-card hover:bg-accent/50 transition-colors duration-300 shadow-md hover:shadow-xl rounded-2xl border-transparent hover:border-primary/20">
+            <Card className="h-full bg-card hover:bg-card/80 transition-colors duration-300 shadow-md hover:shadow-xl rounded-2xl border-transparent hover:border-primary/20">
                 <CardContent className="p-6 flex items-center gap-6">
                     {feature.icon}
                     <div>
