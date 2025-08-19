@@ -14,7 +14,7 @@ const ebooks = [
     description: "Las 10 recetas que más han triunfado en mis redes sociales, ¡ahora en un formato cómodo y práctico para que las tengas siempre a mano!",
     price: "4,95€",
     image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Ebook-10-recetas-virales-de-Nati-Recetas-Caseras-1.png",
-    href: "https://natirecetascaseras.com/producto/ebook-mis-10-recetas-mas-virales/",
+    href: "https://payhip.com/b/eu14Y",
     dataAiHint: "viral recipes ebook"
   },
   {
@@ -22,7 +22,7 @@ const ebooks = [
     description: "10 recetas para crear momentos inolvidables en pareja. Platos sencillos, elegantes y con ese toque especial que dice ‘te quiero’.",
     price: "4,95€",
     image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Ebook-10-recetas-para-enamorar-de-Nati-Recetas-Caseras-1.png",
-    href: "https://natirecetascaseras.com/producto/ebook-10-recetas-para-enamorar/",
+    href: "https://payhip.com/b/5ko1N",
     dataAiHint: "romantic recipes ebook"
   },
   {
@@ -31,7 +31,7 @@ const ebooks = [
     price: "7,95€",
     originalPrice: "9,90€",
     image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Pack-Ahorro-2-ebooks-de-Nati-Recetas-Caseras-1.png",
-    href: "https://natirecetascaseras.com/producto/pack-ahorro-2-e-books/",
+    href: "https://payhip.com/b/uiKUy",
     dataAiHint: "recipe ebook bundle",
     badge: "¡Oferta!"
   },
