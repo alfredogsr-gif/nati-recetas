@@ -36,12 +36,6 @@ const rouletteColors = [
 
 const conicGradient = `conic-gradient(from 157.5deg, ${rouletteColors.map((color, index) => `${color} ${index * 45}deg, ${color} ${(index + 1) * 45}deg`).join(', ')})`;
 
-const pizzaIcon = {
-  src: 'https://i.imgur.com/3YpEXrI.png',
-  alt: 'Pizza Slice',
-  colorIndex: 0, // Place on the yellow color
-};
-
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -93,8 +87,6 @@ export default function RoulettePage() {
     return 'tags' in prize;
   }
   
-  const segmentAngle = 360 / rouletteColors.length;
-
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
@@ -122,24 +114,6 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
-              <div
-                className="absolute w-full h-full"
-                style={{
-                  transform: `rotate(${pizzaIcon.colorIndex * segmentAngle + segmentAngle / 2}deg)`,
-                }}
-              >
-                <div className="absolute w-full h-full flex justify-center items-start pt-[15%]">
-                  <Image
-                    src={pizzaIcon.src}
-                    alt={pizzaIcon.alt}
-                    width={40}
-                    height={40}
-                    style={{
-                      transform: `rotate(-${pizzaIcon.colorIndex * segmentAngle + segmentAngle / 2}deg)`,
-                    }}
-                  />
-                </div>
-              </div>
             </div>
             
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
