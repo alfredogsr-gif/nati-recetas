@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award } from "lucide-react";
+import { Dices, Loader2, Award, Gift, Soup, Salad, Cookie, Sandwich, Fish, Drumstick, Pizza } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -13,6 +13,7 @@ import type { Ebook } from '@/lib/ebooks';
 import { allEbooks } from '@/lib/ebooks';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
 
@@ -28,12 +29,23 @@ const MY_EBOOKS_STORAGE_KEY = 'myEbooks';
 const segmentColors = [
     '#D92B2B', // Rojo
     '#F27121', // Naranja
-    '#9B59B6', // Morado
-    '#3498DB', // Azul
     '#F1C40F', // Amarillo
-    '#795548', // Marrón
     '#2ECC71', // Verde
-    '#5D6D7E', // Gris azulado
+    '#3498DB', // Azul
+    '#9B59B6', // Morado
+    '#E91E63', // Rosa
+    '#795548', // Marrón
+];
+
+const segmentIcons = [
+    Soup,
+    Salad,
+    Cookie,
+    Sandwich,
+    Fish,
+    Drumstick,
+    Pizza,
+    Gift, // El último es el premio especial
 ];
 
 export default function RoulettePage() {
@@ -48,7 +60,9 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const newRotation = rotation + 360 * 10 + Math.random() * 360; 
+    const fullRotations = 10;
+    const extraRotation = Math.floor(Math.random() * 360);
+    const newRotation = rotation + 360 * fullRotations + extraRotation; 
     setRotation(newRotation);
 
     setTimeout(() => {
@@ -75,7 +89,7 @@ export default function RoulettePage() {
       }
 
       setIsSpinning(false);
-    }, 8000);
+    }, 8000); // Duración de la animación
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
@@ -108,24 +122,46 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full transition-transform duration-[8000ms] border-8 border-foreground/30" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)',
                 background: `conic-gradient(
-                  from 90deg,
+                  from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
                     `${segmentColors[i % segmentColors.length]} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
                   ).join(', ')}
                 )`,
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
-            />
+            >
+                 {segmentIcons.map((Icon, i) => {
+                    const angle = i * segmentAngle;
+                    const iconRadius = '35%';
+                    return (
+                       <div
+                        key={i}
+                        className="absolute w-full h-full"
+                        style={{ transform: `rotate(${angle}deg)` }}
+                       >
+                           <Icon 
+                            className="absolute text-white/80 w-8 h-8 md:w-10 md:h-10" 
+                            style={{ 
+                                left: `calc(50% - 1rem)`,
+                                top: `calc(${iconRadius} - 1rem)`,
+                                transform: 'translate(-50%, -50%) rotate(180deg)',
+                                filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))'
+                            }}
+                           />
+                       </div>
+                    )
+                 })}
+            </div>
             
-             <div className="absolute w-40 h-40 md:w-48 md:h-48 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden">
+             <div className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden">
                 <Image
                     src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
                     alt="Nati Recetas Logo"
                     width={180}
                     height={180}
-                    className="object-cover"
+                    className="object-cover scale-105"
                 />
             </div>
           </div>
@@ -160,3 +196,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
