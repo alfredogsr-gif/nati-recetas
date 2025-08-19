@@ -14,7 +14,7 @@ export default function AppHeader() {
       <Link href="/" className="flex items-center gap-2">
         <ChefHat className="w-7 h-7 text-primary" />
         <span className="text-lg font-bold font-headline">
-          Recetas Mágicas
+          Nati Recetas
         </span>
       </Link>
       

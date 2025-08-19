@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { BottomNav } from '@/components/bottom-nav';
 
 export const metadata: Metadata = {
-  title: 'Recetas Mágicas',
+  title: 'Nati Recetas',
   description: 'Tu app de recetas para explorar, guardar y cocinar.',
 };
 
