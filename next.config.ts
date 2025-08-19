@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'i.imgur.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'natirecetascaseras.com',
         port: '',
         pathname: '/**',
@@ -34,3 +40,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+    

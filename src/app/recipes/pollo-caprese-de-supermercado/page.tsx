@@ -24,6 +24,7 @@ const recipe = {
   title: "Pollo Caprese de Supermercado",
   description: "El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.",
   image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg",
+  image2: "https://i.imgur.com/GgSBDwT.jpeg",
   tags: ["Pollo", "Cocina Italiana", "Plato principal", "Fácil", "Cena Rápida"],
   ingredients: [
     "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
@@ -36,6 +37,16 @@ const recipe = {
     "50 ml de vinagre balsámico (el del supermercado va perfecto)",
     "1 cucharadita de miel (la que tengas a mano)"
   ],
+   steps: [
+    "Prepara el pollo: Salpimienta las pechugas y míralas con orgullo. Este es tu lienzo, ¡así que dale amor!",
+    "Dora el pollo: En una sartén grande con aceite de oliva caliente, dora las pechugas 2-3 minutos por cada lado. No busques dorado perfecto, solo ese toque que dice “aquí empieza la magia”. Retira y reserva.",
+    "Los tomates se ponen guapos: En la misma sartén, añade los tomates cherry y el ajo. Cocina 3-4 minutos, que se ablanden pero sigan firmes, como una fiesta en la sartén.",
+    "Hora del montaje: Pon el pollo en una bandeja de horno. Cubre con tomates cherry, mozzarella y hojas de albahaca. Mira qué colorido, parece una obra de arte rápida.",
+    "Balsámico y miel: Mezcla el vinagre balsámico con la miel y échalo por encima, sin miedo. Esto es lo que hace que tu cocina huela a gloria.",
+    "Horno mágico: Hornea 10-12 minutos a 200°C. La mozzarella debe fundirse y dorarse un poquito. Tu pollo va a estar jugoso y el aroma… uff, ¡caprese total!",
+    "Servir y flipar: Saca del horno, añade unas hojas de albahaca extra y un chorrito más de balsámico si quieres. Pan a mano y a disfrutar sin filtros."
+  ],
+  natiTip: "Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.",
   accompanimentSuggestions: [
     { text: "Pan rústico para mojar", href: "#"},
     { text: "Ensalada verde rápida", href: "#"},
@@ -324,16 +335,25 @@ export default function RecipePage() {
                               <p className="text-muted-foreground/90 italic">"{randomQuote}"</p>
                            </div>
                         )}
+                        
+                        {recipe.image2 && (
+                          <div className="my-8">
+                            <Image
+                              src={recipe.image2}
+                              alt={`Vista adicional de ${recipe.title}`}
+                              width={800}
+                              height={600}
+                              className="w-full h-auto object-cover rounded-2xl shadow-lg"
+                              data-ai-hint="chicken caprese dish"
+                            />
+                          </div>
+                        )}
 
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Flame className="text-primary" />Paso a paso (a lo Nati, con gracia)</h2>
                         <ol className="space-y-4 list-decimal pl-5">
-                            <li><strong>Prepara el pollo:</strong> Salpimienta las pechugas y míralas con orgullo. Este es tu lienzo, ¡así que dale amor!</li>
-                            <li><strong>Dora el pollo:</strong> En una sartén grande con aceite de oliva caliente, dora las pechugas 2-3 minutos por cada lado. No busques dorado perfecto, solo ese toque que dice “aquí empieza la magia”. Retira y reserva.</li>
-                            <li><strong>Los tomates se ponen guapos:</strong> En la misma sartén, añade los tomates cherry y el ajo. Cocina 3-4 minutos, que se ablanden pero sigan firmes, como una fiesta en la sartén.</li>
-                            <li><strong>Hora del montaje:</strong> Pon el pollo en una bandeja de horno. Cubre con tomates cherry, mozzarella y hojas de albahaca. Mira qué colorido, parece una obra de arte rápida.</li>
-                            <li><strong>Balsámico y miel:</strong> Mezcla el vinagre balsámico con la miel y échalo por encima, sin miedo. Esto es lo que hace que tu cocina huela a gloria.</li>
-                            <li><strong>Horno mágico:</strong> Hornea 10-12 minutos a 200 °C. La mozzarella debe fundirse y dorarse un poquito. Tu pollo va a estar jugoso y el aroma… uff, ¡caprese total!</li>
-                            <li><strong>Servir y flipar:</strong> Saca del horno, añade unas hojas de albahaca extra y un chorrito más de balsámico si quieres. Pan a mano y a disfrutar sin filtros.</li>
+                            {recipe.steps.map((step, index) => (
+                                <li key={index}><strong>Paso {index + 1}:</strong> {step}</li>
+                            ))}
                         </ol>
                     </div>
                 </div>
@@ -343,7 +363,7 @@ export default function RecipePage() {
                 <div className="space-y-8">
                      <div className="p-6 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><Lightbulb className="text-primary"/>Truquito de Nati 😉</h3>
-                        <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
+                        <p className="text-muted-foreground">{recipe.natiTip}</p>
                      </div>
                      <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20 no-print">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCrossed className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
@@ -441,3 +461,5 @@ export default function RecipePage() {
     </div>
   );
 }
+
+    
