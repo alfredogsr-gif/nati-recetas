@@ -63,7 +63,7 @@ export default function WelcomeGift() {
                         alt={GIFT_EBOOK.title}
                         width={500}
                         height={500}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center"
                         data-ai-hint={GIFT_EBOOK.dataAiHint}
                     />
                 </div>
