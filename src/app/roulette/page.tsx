@@ -23,18 +23,6 @@ const prizePool: Prize[] = [
     ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
 ];
 
-const displayedPrizes: Prize[] = [
-    allRecipes.find(r => r.id === 'tarta-de-queso-la-vina')!,
-    allRecipes.find(r => r.id === 'tacos-de-carnitas')!,
-    rouletteEbookPrize!,
-    allRecipes.find(r => r.id === 'pechugas-de-pollo-jugosas-al-horno')!,
-    allRecipes.find(r => r.id === 'ensalada-cesar-con-pollo-crujiente')!,
-    allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado')!,
-    allRecipes.find(r => r.id === 'cafe-dalgona')!,
-    allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon')!,
-].filter(Boolean).map(p => ({ ...p, name: p.title }));
-
-
 const segmentColors = [
   '#F2994A', // Naranja
   '#9B59B6', // Morado
@@ -46,6 +34,7 @@ const segmentColors = [
   '#F1C40F', // Amarillo
 ];
 
+const iconPrizeIndex = 2; // El índice del color dorado donde irá el icono
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -100,7 +89,6 @@ export default function RoulettePage() {
   
   const numSegments = segmentColors.length;
   const segmentAngle = 360 / numSegments;
-  const iconPrizeIndex = 2; // El índice del color dorado donde irá el icono
 
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
@@ -137,21 +125,21 @@ export default function RoulettePage() {
               }}
             >
               {/* Contenedor para el icono */}
-              <div
-                className="absolute w-full h-full"
-                style={{
-                  transform: `rotate(${(iconPrizeIndex * segmentAngle) + (segmentAngle / 2)}deg)`
-                }}
-              >
-                <div 
-                  className="absolute left-1/2 top-0 -translate-x-1/2"
+               <div
+                  className="absolute w-full h-full"
                   style={{
-                    transform: `translateX(-50%) translateY(25%) rotate(-${(iconPrizeIndex * segmentAngle) + (segmentAngle / 2)}deg)`
+                    transform: `rotate(${iconPrizeIndex * segmentAngle + segmentAngle / 2}deg)`,
                   }}
                 >
-                  <ChefHat className="w-8 h-8 text-white/80" />
+                  <div
+                    className="absolute left-1/2 top-[15%] -translate-x-1/2"
+                     style={{
+                        transform: `translateX(-50%) rotate(-${iconPrizeIndex * segmentAngle + segmentAngle / 2}deg)`,
+                     }}
+                  >
+                    <ChefHat className="w-8 h-8 text-white/80" />
+                  </div>
                 </div>
-              </div>
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
@@ -195,4 +183,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
