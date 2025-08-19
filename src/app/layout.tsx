@@ -32,7 +32,7 @@ const ThemeScript = () => (
 );
 
 const AdPlaceholder = () => (
-  <div className="h-14 w-full flex items-center justify-center bg-muted/50 text-center text-xs text-muted-foreground px-4 no-print">
+  <div className="h-14 w-full flex items-center justify-center bg-muted/50 text-center text-xs text-muted-foreground px-4 no-print md:hidden">
     Este espacio está reservado para un anuncio... o para recordarte que dejes de mirar el móvil y te pongas a cocinar. 😉
   </div>
 );
@@ -53,12 +53,10 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background">
         <div className="flex flex-col h-full">
           <AppHeader />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-32">
+          <AdPlaceholder />
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-16 md:mb-0">
             {children}
           </main>
-          <div className="fixed bottom-16 left-0 right-0 z-40 md:hidden">
-            <AdPlaceholder />
-          </div>
           <BottomNav />
         </div>
         <Toaster />
