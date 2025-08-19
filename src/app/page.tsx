@@ -54,12 +54,12 @@ export default function Home() {
     <div className="animate-fade-in-up space-y-8">
       {/* Welcome and Search */}
       <div className="text-center p-4">
-        <h1 className="text-4xl font-bold text-primary mb-2">Bienvenida a Nati Recetas</h1>
-        <p className="text-muted-foreground mb-6">Descubre un mundo de sabores con nuestras recetas fáciles de seguir.</p>
+        <h1 className="text-4xl font-bold text-primary mb-2">¡Hola, chef! ¿Listo para la magia?</h1>
+        <p className="text-muted-foreground mb-6">Aquí empieza la aventura. Busca una receta o déjate sorprender.</p>
         <div className="relative w-full max-w-lg mx-auto">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input 
-            placeholder="Buscar recetas..." 
+            placeholder="Buscar por ingrediente, nombre, ¡lo que sea!" 
             className="pl-12 rounded-full text-base" 
           />
         </div>
