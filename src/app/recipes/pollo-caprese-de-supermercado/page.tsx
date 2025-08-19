@@ -116,6 +116,21 @@ export default function RecipePage() {
 
                 <Separator className="my-8" />
                 
+                <div className="grid md:grid-cols-2 gap-8 mb-8">
+                     <div>
+                        <h3 className="text-xl font-bold mb-3">Truquito de Nati 😉</h3>
+                        <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
+                     </div>
+                     <div>
+                        <h3 className="text-xl font-bold mb-3">Sugerencias de acompañamiento</h3>
+                        <div className="flex flex-wrap gap-4">
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
+                        </div>
+                     </div>
+                </div>
+
                 <Card className="bg-muted/50 border-primary/20 border-dashed my-8 shadow-none">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl">
@@ -165,21 +180,6 @@ export default function RecipePage() {
 
                   </CardContent>
                 </Card>
-                
-                <div className="grid md:grid-cols-2 gap-8">
-                     <div>
-                        <h3 className="text-xl font-bold mb-3">Truquito de Nati 😉</h3>
-                        <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
-                     </div>
-                     <div>
-                        <h3 className="text-xl font-bold mb-3">Sugerencias de acompañamiento</h3>
-                        <div className="flex flex-wrap gap-4">
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
-                        </div>
-                     </div>
-                </div>
               
             </div>
         </CardContent>
