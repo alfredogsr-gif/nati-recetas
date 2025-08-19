@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, ChefHat, Utensils, Gift, Salad, Sandwich, Soup } from "lucide-react";
+import { Dices, Loader2, Award } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -22,30 +22,6 @@ const prizePool: Prize[] = [
     ...(allRecipes.map(r => ({...r, name: r.title}))),
     ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
 ];
-
-const segmentColors = [
-  '#F2994A', // Naranja
-  '#9B59B6', // Morado
-  '#f8b400', // Dorado para el premio
-  '#2ECC71', // Verde
-  '#3498DB', // Azul
-  '#E91E63', // Rosa
-  '#D92B2B', // Rojo
-  '#F1C40F', // Amarillo
-];
-
-// Un icono para cada color
-const prizeIcons = [
-    Utensils,
-    Salad,
-    Gift, // El icono especial para el premio dorado
-    Soup,
-    Sandwich,
-    ChefHat,
-    Utensils,
-    Salad,
-];
-
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -98,9 +74,6 @@ export default function RoulettePage() {
     return 'tags' in prize;
   }
   
-  const numSegments = segmentColors.length;
-  const segmentAngle = 360 / numSegments;
-
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
@@ -125,30 +98,17 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: '8s',
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
-                background: `conic-gradient(
-                  from -${segmentAngle / 2}deg,
-                  ${segmentColors.map((color, i) => 
-                    `${color} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
-                  ).join(', ')}
-                )`,
-                boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
               }}
             >
-             {prizeIcons.map((Icon, i) => {
-                const angle = i * segmentAngle + (segmentAngle / 2);
-                return (
-                  <div
-                    key={i}
-                    className="absolute w-full h-full"
-                    style={{
-                      transform: `rotate(${angle}deg)`,
-                    }}
-                  >
-                    <Icon className="absolute left-1/2 -translate-x-1/2 top-[15%] w-8 h-8 text-white/80" style={{ transform: `rotate(-${angle}deg)`}}/>
-                  </div>
-                );
-              })}
+                <Image 
+                    src="https://i.imgur.com/k6X0g4a.png"
+                    alt="Ruleta de premios"
+                    width={400}
+                    height={400}
+                    className="w-full h-full"
+                    data-ai-hint="prize wheel"
+                />
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
