@@ -2,6 +2,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
@@ -26,6 +27,11 @@ const recipeInfo = {
     "Sal y pimienta al gusto",
     "50 ml de vinagre balsámico (el del supermercado va perfecto)",
     "1 cucharadita de miel (la que tengas a mano)"
+  ],
+  accompanimentSuggestions: [
+    { text: "Pan rústico para mojar", href: "#"},
+    { text: "Ensalada verde rápida", href: "#"},
+    { text: "Arroz o quinoa", href: "#"},
   ]
 };
 
@@ -196,12 +202,21 @@ export default function RecipePage() {
                      <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCrossed className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
                         <div className="flex flex-wrap gap-3">
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
-                            <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
+                            {recipeInfo.accompanimentSuggestions.map((suggestion) => (
+                                <Link href={suggestion.href} key={suggestion.text}>
+                                  <Badge 
+                                    variant="outline" 
+                                    className="px-4 py-2 text-sm hover:bg-accent transition-colors"
+                                  >
+                                    {suggestion.text}
+                                  </Badge>
+                                </Link>
+                            ))}
                         </div>
                      </div>
                 </div>
+
+                <Separator className="my-8" />
 
                 <Card className="bg-muted/50 border-primary/20 border-dashed my-8 shadow-none">
                   <CardHeader>
