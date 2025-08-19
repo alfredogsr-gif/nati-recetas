@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, Gift } from "lucide-react";
+import { Dices, Loader2, Award, Gift, Soup, Salad, IceCream, Utensils, WheatOff, Apple } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -34,6 +34,10 @@ const segmentColors = [
   '#f8b400'  // Dorado para el premio
 ];
 
+const segmentIcons = [
+    Soup, Salad, IceCream, Utensils, WheatOff, Apple, Dices, Gift
+]
+
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -47,15 +51,18 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const fullRotations = 10;
-    const extraRotation = Math.floor(Math.random() * 360);
-    const newRotation = rotation + 360 * fullRotations + extraRotation; 
+    const prizeIndex = Math.floor(Math.random() * prizePool.length);
+    const prize = prizePool[prizeIndex];
+
+    // --- Animación Realista ---
+    const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas completas
+    const prizeAngle = (360 / segmentIcons.length) * prizeIndex;
+    const randomOffsetInSegment = Math.random() * (360 / segmentIcons.length - 20) + 10; // para que no caiga justo en el borde
+    
+    const newRotation = rotation + (360 * fullRotations) - prizeAngle - randomOffsetInSegment;
     setRotation(newRotation);
 
     setTimeout(() => {
-      const prizeIndex = Math.floor(Math.random() * prizePool.length);
-      const prize = prizePool[prizeIndex];
-      
       setSelectedPrize(prize);
 
       if ('isStoreItem' in prize) {
@@ -76,14 +83,14 @@ export default function RoulettePage() {
       }
 
       setIsSpinning(false);
-    }, 8000); // Duración de la animación
+    }, 8000); // Duración de la animación en ms
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
     return 'tags' in prize;
   }
   
-  const numSegments = 8;
+  const numSegments = segmentIcons.length;
   const segmentAngle = 360 / numSegments;
 
   return (
@@ -109,7 +116,7 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -119,10 +126,24 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-              {/* Aquí irían los iconos o textos de los premios si el diseño los llevase */}
+              {segmentIcons.map((Icon, i) => {
+                const angle = i * segmentAngle;
+                const iconRadius = 110; // Distancia desde el centro para los iconos (en píxeles)
+                const x = iconRadius * Math.cos((angle - 90) * (Math.PI / 180));
+                const y = iconRadius * Math.sin((angle - 90) * (Math.PI / 180));
+                return (
+                    <div
+                        key={i}
+                        className="absolute w-full h-full"
+                        style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`}}
+                    >
+                        <Icon className="w-8 h-8 text-white/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' }}/>
+                    </div>
+                )
+              })}
             </div>
             
-             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
                 <Image
                     src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
                     alt="Nati Recetas Logo"
