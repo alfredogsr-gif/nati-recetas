@@ -309,7 +309,7 @@ export default function RecipePage() {
                 <Separator className="my-8" />
                 
                 <div className="space-y-8">
-                     <div className="p-6 rounded-2xl border border-dashed border-primary/30 bg-primary/5">
+                     <div className="p-6 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><Lightbulb className="text-primary"/>Truquito de Nati 😉</h3>
                         <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
@@ -387,5 +387,3 @@ export default function RecipePage() {
     </div>
   );
 }
-
-    
