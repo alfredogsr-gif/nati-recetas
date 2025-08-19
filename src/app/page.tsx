@@ -67,15 +67,17 @@ export default function Home() {
       </div>
 
       {/* Featured Recipe of the day */}
-      <div className="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
-        <Image src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg" alt="Pollo Caprese de Supermercado" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="chicken caprese" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-        <div className="absolute bottom-0 left-0 p-6">
-          <h2 className="text-white text-sm font-semibold uppercase tracking-wider">Receta del día</h2>
-          <h3 className="text-white text-3xl font-bold mt-1">Pollo Caprese de Supermercado</h3>
-          <p className="text-white/80 mt-2 max-w-lg">El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.</p>
+      <Link href="/recipes/pollo-caprese-de-supermercado" className="block">
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
+          <Image src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg" alt="Pollo Caprese de Supermercado" width={1200} height={600} className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint="chicken caprese" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+          <div className="absolute bottom-0 left-0 p-6">
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider">Receta del día</h2>
+            <h3 className="text-white text-3xl font-bold mt-1">Pollo Caprese de Supermercado</h3>
+            <p className="text-white/80 mt-2 max-w-lg">El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.</p>
+          </div>
         </div>
-      </div>
+      </Link>
       
       {/* Quick Access Buttons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
