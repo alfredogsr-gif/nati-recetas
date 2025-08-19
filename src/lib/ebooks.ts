@@ -52,6 +52,15 @@ export const allEbooks: Ebook[] = [
     dataAiHint: "homemade sponge cake ebook",
     isStoreItem: false,
   },
+  {
+    id: 'recetas-virales-tiktok',
+    title: "Las 10 Recetas más Virales de TikTok",
+    description: "¡Premio! Has ganado este e-book exclusivo de la ruleta. Descubre los secretos detrás de los platos que arrasan en redes sociales y sorprende a todos.",
+    image: "https://placehold.co/400x400.png",
+    href: "#", // Placeholder, you might want to link to a real download
+    dataAiHint: "viral tiktok recipes",
+    isStoreItem: false,
+  },
 ];
 
 export const storeEbooks = allEbooks.filter(ebook => ebook.isStoreItem);
