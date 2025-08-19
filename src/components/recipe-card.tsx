@@ -10,6 +10,8 @@ export interface Recipe {
   description: string;
   image: string;
   tags?: string[];
+  href?: string;
+  dataAiHint?: string;
 }
 
 interface RecipeCardProps {
@@ -17,8 +19,7 @@ interface RecipeCardProps {
 }
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
-  // Ensure the link is properly formed for recipes that might not be in the main app directory yet
-  const recipeLink = recipe.id.startsWith('http') ? recipe.id : `/recipes/${recipe.id}`;
+  const recipeLink = recipe.href || `/recipes/${recipe.id}`;
 
   return (
     <Link href={recipeLink} className="group block">
@@ -30,7 +31,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             width={400} 
             height={300} 
             className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300"
-            data-ai-hint={recipe.title}
+            data-ai-hint={recipe.dataAiHint || recipe.title}
           />
         </div>
         <CardContent className="p-6 flex-grow flex flex-col">
