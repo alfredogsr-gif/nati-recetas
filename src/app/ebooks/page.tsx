@@ -10,32 +10,6 @@ import { Badge } from "@/components/ui/badge";
 
 const ebooks = [
   {
-    title: "Mis 10 recetas más virales",
-    description: "Las 10 recetas que más han triunfado en mis redes sociales, ¡ahora en un formato cómodo y práctico para que las tengas siempre a mano!",
-    price: "4,95€",
-    image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Ebook-10-recetas-virales-de-Nati-Recetas-Caseras-1.png",
-    href: "https://payhip.com/b/eu14Y",
-    dataAiHint: "viral recipes ebook"
-  },
-  {
-    title: "Mis 10 recetas para enamorar",
-    description: "10 recetas para crear momentos inolvidables en pareja. Platos sencillos, elegantes y con ese toque especial que dice ‘te quiero’.",
-    price: "4,95€",
-    image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Ebook-10-recetas-para-enamorar-de-Nati-Recetas-Caseras-1.png",
-    href: "https://payhip.com/b/5ko1N",
-    dataAiHint: "romantic recipes ebook"
-  },
-  {
-    title: "Pack Ahorro: 2 E-books",
-    description: "Llévate los dos e-books ‘Mis 10 recetas más virales’ y ‘Mis 10 recetas para enamorar’ a un precio especial. ¡20 recetas para triunfar!",
-    price: "7,95€",
-    originalPrice: "9,90€",
-    image: "https://natirecetascaseras.com/wp-content/uploads/2024/05/Pack-Ahorro-2-ebooks-de-Nati-Recetas-Caseras-1.png",
-    href: "https://payhip.com/b/uiKUy",
-    dataAiHint: "recipe ebook bundle",
-    badge: "¡Oferta!"
-  },
-  {
     title: "7 Recetas de mis mejores panes caseros",
     description: "Descubre mi pasión por la masa madre y el pan recién hecho. Te enseño mis panes preferidos, desde un pan de soda hasta uno de remolacha que te sorprenderá.",
     price: "2,95€",
