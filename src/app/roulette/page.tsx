@@ -36,7 +36,7 @@ const segmentColors = [
 
 const segmentIcons = [
     Soup, Salad, IceCream, Utensils, WheatOff, Apple, Dices, Gift
-]
+];
 
 
 export default function RoulettePage() {
@@ -117,7 +117,7 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: isSpinning ? '8000ms' : '0s',
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -130,11 +130,13 @@ export default function RoulettePage() {
               {segmentIcons.map((Icon, i) => {
                 const angle = i * segmentAngle + (segmentAngle / 2);
                 const iconRadius = 120; // Ajusta este valor si el tamaño de la ruleta cambia
+                const x = Math.cos((angle - 90) * (Math.PI / 180)) * iconRadius;
+                const y = Math.sin((angle - 90) * (Math.PI / 180)) * iconRadius;
                 return (
                     <div
                         key={i}
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
-                        style={{ transform: `rotate(${angle}deg) translate(${iconRadius}px) rotate(${-angle}deg)`}}
+                        className="absolute top-1/2 left-1/2 w-8 h-8 flex items-center justify-center"
+                        style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`}}
                     >
                         <Icon className="w-8 h-8 text-white/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' }}/>
                     </div>
@@ -183,4 +185,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
