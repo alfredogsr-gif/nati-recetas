@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'natirecetascaseras.wordpress.com',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };

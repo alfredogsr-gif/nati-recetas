@@ -5,13 +5,17 @@ import { ThemeToggle } from "./theme-toggle";
 import Link from "next/link";
 import { Youtube } from "lucide-react";
 import { Button } from "./ui/button";
+import Image from "next/image";
 
 const Logo = () => (
-  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-2.828-2.828l-5.656 5.656a2 2 0 102.828 2.828l5.656-5.656z"></path>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 11H8m4 0h-2"></path>
-  </svg>
-)
+  <Image
+    src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
+    alt="Nati Recetas Logo"
+    width={32}
+    height={32}
+    className="rounded-full"
+  />
+);
 
 export default function AppHeader() {
   return (
