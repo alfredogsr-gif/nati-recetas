@@ -122,24 +122,24 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
-                <div className="absolute w-full h-full" style={{transform: `rotate(${-(360 / rouletteColors.length / 2)}deg)`}}>
-                   <div 
-                    className="absolute w-full h-full"
+              <div
+                className="absolute w-full h-full"
+                style={{
+                  transform: `rotate(${pizzaIcon.colorIndex * segmentAngle + segmentAngle / 2}deg)`,
+                }}
+              >
+                <div className="absolute w-full h-full flex justify-center items-start pt-[15%]">
+                  <Image
+                    src={pizzaIcon.src}
+                    alt={pizzaIcon.alt}
+                    width={40}
+                    height={40}
                     style={{
-                      transform: `rotate(${pizzaIcon.colorIndex * segmentAngle + (segmentAngle / 2)}deg) `
+                      transform: `rotate(-${pizzaIcon.colorIndex * segmentAngle + segmentAngle / 2}deg)`,
                     }}
-                    >
-                        <div className="absolute w-full h-full flex justify-center items-start" style={{transform: 'translateY(10%)'}}>
-                            <Image 
-                                src={pizzaIcon.src} 
-                                alt={pizzaIcon.alt} 
-                                width={40} 
-                                height={40} 
-                                style={{transform: `rotate(${- (pizzaIcon.colorIndex * segmentAngle + (segmentAngle / 2))}deg)`}}
-                            />
-                        </div>
-                    </div>
+                  />
                 </div>
+              </div>
             </div>
             
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
