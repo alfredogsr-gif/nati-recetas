@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2 } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -15,6 +15,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { RecipeCard } from '@/components/recipe-card';
+
 
 const recipe = {
   id: 'tosta-de-pollo-a-limon',
@@ -51,6 +53,22 @@ const recipe = {
     { text: "Patatas gajo al horno", href: "#"},
     { text: "Una cerveza bien fría", href: "#"},
     { text: "Ensalada de col", href: "#"},
+  ],
+  relatedRecipes: [
+    {
+      id: 'pollo-caprese-de-supermercado',
+      title: "Pollo Caprese de Supermercado",
+      description: "El clásico italiano, ahora sin complicaciones y con todo el sabor.",
+      image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg",
+      tags: ["Pollo", "Italiana", "Fácil"],
+    },
+    {
+      id: 'pechugas-de-pollo-jugosas-al-horno',
+      title: "Pechugas de pollo jugosas al horno",
+      description: "El truco definitivo para que el pollo al horno nunca más te quede seco.",
+      image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg",
+      tags: ["Pollo", "Horno", "Saludable"],
+    }
   ]
 };
 
@@ -414,6 +432,27 @@ export default function RecipePage() {
               </div>
         </CardContent>
       </Card>
+      
+      {recipe.relatedRecipes && recipe.relatedRecipes.length > 0 && (
+        <div className="mt-12 no-print">
+            <Separator className="my-8" />
+            <h2 className="text-3xl font-bold text-center mb-8">Otras recetas que te van a flipar</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {recipe.relatedRecipes.map((relatedRecipe) => (
+                    <RecipeCard key={relatedRecipe.id} recipe={relatedRecipe} />
+                ))}
+            </div>
+            <div className="text-center mt-8">
+                <Button asChild variant="outline">
+                    <Link href="/categories">
+                        Ver más recetas <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </div>
+        </div>
+        )}
     </div>
   );
 }
+
+    

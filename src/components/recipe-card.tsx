@@ -17,8 +17,11 @@ interface RecipeCardProps {
 }
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
+  // Ensure the link is properly formed for recipes that might not be in the main app directory yet
+  const recipeLink = recipe.id.startsWith('http') ? recipe.id : `/recipes/${recipe.id}`;
+
   return (
-    <Link href={`/recipes/${recipe.id}`} className="group block">
+    <Link href={recipeLink} className="group block">
       <Card className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
         <div className="relative">
           <Image 
