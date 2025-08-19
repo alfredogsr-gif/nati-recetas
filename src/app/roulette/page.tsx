@@ -54,10 +54,9 @@ export default function RoulettePage() {
     const prizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[prizeIndex];
 
-    // --- Animación Realista ---
-    const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas completas
+    const fullRotations = Math.floor(Math.random() * 3) + 4; 
     const prizeAngle = (360 / segmentIcons.length) * (prizeIndex % segmentIcons.length);
-    const randomOffsetInSegment = Math.random() * (360 / segmentIcons.length - 20) + 10; // para que no caiga justo en el borde
+    const randomOffsetInSegment = Math.random() * (360 / segmentIcons.length - 20) + 10;
     
     const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
     setRotation(rotation + newRotation);
@@ -83,7 +82,7 @@ export default function RoulettePage() {
       }
 
       setIsSpinning(false);
-    }, 8000); // Duración de la animación en ms
+    }, 8000); 
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
@@ -113,10 +112,11 @@ export default function RoulettePage() {
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
+              className="absolute w-full h-full rounded-full transition-transform" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
+                transitionDuration: isSpinning ? '8000ms' : '0s',
+                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -128,7 +128,7 @@ export default function RoulettePage() {
             >
               {segmentIcons.map((Icon, i) => {
                 const angle = i * segmentAngle;
-                const iconRadius = 120; // Aumentado para mejor centrado
+                const iconRadius = 120;
                 const x = Math.round(iconRadius * Math.cos(angle * (Math.PI / 180)));
                 const y = Math.round(iconRadius * Math.sin(angle * (Math.PI / 180)));
                 return (
