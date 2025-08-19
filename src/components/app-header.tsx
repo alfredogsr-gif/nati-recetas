@@ -51,7 +51,7 @@ export default function AppHeader() {
          </span>
          <Button variant="ghost" size="icon" asChild>
             <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
-              <Youtube className="h-5 w-5" />
+              <Youtube className="h-5 w-5 animate-pulse text-red-600" />
             </a>
          </Button>
       </div>
