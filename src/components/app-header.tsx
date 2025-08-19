@@ -12,10 +12,8 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <div className="md:hidden">
-        <SidebarTrigger asChild>
-          <Button variant="ghost" size="icon">
-            <ChefHat className="h-6 w-6" />
-          </Button>
+        <SidebarTrigger>
+          <ChefHat className="h-6 w-6" />
         </SidebarTrigger>
       </div>
       <div className="w-full flex justify-end items-center gap-4">
