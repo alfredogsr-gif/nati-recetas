@@ -54,7 +54,7 @@ export default function RoulettePage() {
     const prizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[prizeIndex];
 
-    const fullRotations = Math.floor(Math.random() * 3) + 4; 
+    const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas
     const prizeAngle = (360 / prizePool.length) * prizeIndex;
     const randomOffsetInSegment = Math.random() * (360 / prizePool.length - 20) + 10;
     
@@ -117,7 +117,7 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: isSpinning ? '8000ms' : '0s',
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.1, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -129,7 +129,7 @@ export default function RoulettePage() {
             >
               {segmentIcons.map((Icon, i) => {
                 const angle = i * segmentAngle + (segmentAngle / 2);
-                const iconRadius = 120; // md:w-96, h-96 -> radius is 192/2=96? No, it's 120
+                const iconRadius = 120; // Ajusta este valor si el tamaño de la ruleta cambia
                 return (
                     <div
                         key={i}
@@ -183,3 +183,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
