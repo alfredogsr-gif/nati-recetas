@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import type { Recipe } from "@/components/recipe-card";
+import WelcomeGift from "@/components/welcome-gift";
 
 
 const mainFeatures = [
@@ -114,6 +115,8 @@ export default function Home() {
           />
         </div>
       </div>
+
+      <WelcomeGift />
 
       {/* Featured Recipe of the day */}
       <Link href="/recipes/pollo-caprese-de-supermercado" className="block">
