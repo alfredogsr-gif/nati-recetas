@@ -23,21 +23,6 @@ const prizePool: Prize[] = [
     ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
 ];
 
-// We'll select 8 prizes to display on the wheel for visual consistency
-const displayPrizes: Prize[] = [
-    allRecipes[0],
-    allRecipes[1],
-    allRecipes[2],
-    allRecipes[3],
-    allRecipes[4],
-    allRecipes[5],
-    allRecipes[6],
-    rouletteEbookPrize!,
-].map(p => ({ ...p, name: p.title }));
-
-
-const MY_EBOOKS_STORAGE_KEY = 'myEbooks';
-
 const segmentColors = [
   '#D92B2B', // Rojo
   '#F2994A', // Naranja
@@ -74,10 +59,10 @@ export default function RoulettePage() {
       setSelectedPrize(prize);
 
       if ('isStoreItem' in prize) {
-        const myEbookIds: string[] = JSON.parse(localStorage.getItem(MY_EBOOKS_STORAGE_KEY) || '[]');
+        const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
         if (!myEbookIds.includes(prize.id)) {
             myEbookIds.push(prize.id);
-            localStorage.setItem(MY_EBOOKS_STORAGE_KEY, JSON.stringify(myEbookIds));
+            localStorage.setItem('myEbooks', JSON.stringify(myEbookIds));
             toast({
                 title: "¡Premio conseguido!",
                 description: `El e-book "${prize.title}" se ha añadido a "Mis Libros".`,
@@ -134,29 +119,7 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-                 {displayPrizes.map((prize, i) => {
-                    const angle = i * segmentAngle + segmentAngle / 2;
-                    const textRadius = '65%';
-                    return (
-                       <div
-                        key={i}
-                        className="absolute w-full h-full"
-                        style={{ transform: `rotate(${angle}deg)` }}
-                       >
-                           <p 
-                            className="absolute text-white/90 font-bold text-xs w-1/2 text-center" 
-                            style={{ 
-                                left: `50%`,
-                                top: `calc(${textRadius} - 50%)`,
-                                transform: 'translate(-50%, -50%) rotate(180deg)',
-                                filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))'
-                            }}
-                           >
-                            {prize.name.substring(0, 20)}{prize.name.length > 20 ? '...' : ''}
-                           </p>
-                       </div>
-                    )
-                 })}
+              {/* Aquí irían los iconos o textos de los premios si el diseño los llevase */}
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 transition-transform">
