@@ -3,7 +3,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, ArrowRight, ShoppingCart } from "lucide-react";
+import { BookOpen, ShoppingCart } from "lucide-react";
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -49,7 +49,7 @@ export default function EbooksPage() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {ebooks.map((ebook) => (
-          <Card key={ebook.title} className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group">
+          <Card key={ebook.title} className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group text-center">
             <div className="relative">
                 <Link href={ebook.href} target="_blank" rel="noopener noreferrer">
                     <Image 
@@ -70,13 +70,12 @@ export default function EbooksPage() {
                     </Badge>
                 )}
             </div>
-            <CardContent className="p-6 flex-grow flex flex-col">
-              <h3 className="text-2xl font-bold text-foreground mb-2">{ebook.title}</h3>
-              <p className="text-muted-foreground text-sm mb-4 flex-grow">{ebook.description}</p>
-              <div className="flex items-baseline gap-2 mb-6">
+            <CardContent className="p-6 flex-grow flex flex-col justify-center">
+              <div className="flex items-baseline gap-2 justify-center mb-6">
                 <p className="text-3xl font-bold text-primary">{ebook.price}</p>
                 {ebook.originalPrice && (
                     <p className="text-lg text-muted-foreground line-through">{ebook.originalPrice}</p>
+
                 )}
               </div>
               <Button asChild className="w-full mt-auto">
