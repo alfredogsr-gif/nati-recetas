@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -81,12 +81,40 @@ export default function RecipePage() {
     toast({
       title: "¡Éxito!",
       description: `${checkedIngredients.size} ingrediente(s) añadido(s) a tu lista de la compra.`,
-      className: "bg-primary text-primary-foreground",
     });
 
     setCheckedIngredients(new Set()); // Clear selection after adding
   };
 
+  const handleShare = async () => {
+    const shareData = {
+      title: recipeInfo.title,
+      text: `¡Mira esta receta increíble que encontré: ${recipeInfo.title}!`,
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        toast({
+          title: '¡Enlace copiado!',
+          description: 'El enlace de la receta se ha copiado en tu portapapeles.',
+        });
+      }
+    } catch (err) {
+      console.error("Error al compartir:", err);
+      toast({
+        variant: "destructive",
+        title: 'Error',
+        description: 'No se pudo compartir la receta.',
+      });
+    }
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   const handleGetSuggestions = async () => {
     setLoadingSuggestions(true);
@@ -109,8 +137,8 @@ export default function RecipePage() {
 
   return (
     <div className="animate-fade-in-up">
-      <Card className="overflow-hidden rounded-3xl shadow-2xl">
-        <div className="relative">
+      <Card className="overflow-hidden rounded-3xl shadow-2xl print-container">
+        <div className="relative no-print">
           <Image
             src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg"
             alt="Pollo Caprese de Supermercado"
@@ -122,30 +150,42 @@ export default function RecipePage() {
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
                 <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>
-                <h1 className="text-4xl font-bold">Pollo Caprese de Supermercado</h1>
-                <p className="mt-2 text-lg max-w-3xl">
+                <h1 className="text-4xl font-bold print-h1">{recipeInfo.title}</h1>
+                <p className="mt-2 text-lg max-w-3xl print-p">
                     El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.
                 </p>
            </div>
-           <Button variant="ghost" size="icon" className="absolute top-6 right-6 bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 hover:text-red-500 rounded-full h-12 w-12">
+           <Button variant="ghost" size="icon" className="absolute top-6 right-6 bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 hover:text-red-500 rounded-full h-12 w-12 no-print">
             <Heart className="h-6 w-6" />
             <span className="sr-only">Añadir a favoritos</span>
           </Button>
         </div>
 
-        <CardContent className="p-6 md:p-8 lg:p-10">
+        <CardContent className="p-6 md:p-8 lg:p-10 print-content">
              <div className="prose prose-lg max-w-none text-foreground">
-                <p className="lead text-xl mb-4 text-muted-foreground">
+                <p className="lead text-xl mb-4 text-muted-foreground print-p">
                     ✨ Olvídate de complicaciones: este Pollo Caprese se hace con ingredientes que encuentras en cualquier supermercado y sigue siendo un plato elegante y sabroso. Jugoso por dentro, dorado por fuera, con tomate, mozzarella y albahaca fresca… y ese toque dulce de balsámico que hace que quieras mojar pan sin parar.
                 </p>
+                
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <RecipeInfoBadges />
+                  <div className="flex items-center gap-2 no-print">
+                    <Button variant="outline" onClick={handleShare}>
+                      <Share2 className="w-4 h-4 mr-2" />
+                      Compartir
+                    </Button>
+                    <Button variant="outline" onClick={handlePrint}>
+                      <Printer className="w-4 h-4 mr-2" />
+                      Imprimir
+                    </Button>
+                  </div>
+                </div>
 
-                <RecipeInfoBadges />
-
-                <div className="flex flex-wrap gap-2 items-center mb-6">
-                  <Tag className="w-5 h-5 text-muted-foreground" />
+                <div className="flex flex-wrap gap-2 items-center my-6">
+                  <Tag className="w-5 h-5 text-muted-foreground no-print" />
                   {recipeInfo.tags.map((tag) => (
                     <Link href="#" key={tag}>
-                      <Badge variant="outline" className="text-sm hover:bg-accent transition-colors">
+                      <Badge variant="outline" className="text-sm hover:bg-accent transition-colors no-print">
                         {tag}
                       </Badge>
                     </Link>
@@ -162,7 +202,7 @@ export default function RecipePage() {
                             <li key={index} className="flex items-center">
                                 <Checkbox 
                                   id={`ingredient-${index}`} 
-                                  className="mr-3 w-5 h-5"
+                                  className="mr-3 w-5 h-5 no-print"
                                   onCheckedChange={(checked) => handleIngredientCheck(ingredient, !!checked)}
                                   checked={checkedIngredients.has(ingredient)}
                                 />
@@ -173,7 +213,7 @@ export default function RecipePage() {
                          <Button 
                           onClick={handleAddToShoppingList}
                           disabled={checkedIngredients.size === 0}
-                          className="mt-6 w-full"
+                          className="mt-6 w-full no-print"
                         >
                           <ShoppingCart className="mr-2 h-4 w-4" />
                           Añadir a la lista de la compra ({checkedIngredients.size})
@@ -187,7 +227,7 @@ export default function RecipePage() {
                                 alt="Detalle de la receta"
                                 width={600}
                                 height={400}
-                                className="w-full h-auto object-cover"
+                                className="w-full h-auto object-cover print-img"
                                 data-ai-hint="chicken caprese ingredients"
                             />
                         </div>
@@ -211,7 +251,7 @@ export default function RecipePage() {
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><Lightbulb className="text-primary"/>Truquito de Nati 😉</h3>
                         <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
-                     <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20">
+                     <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20 no-print">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCrossed className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
                         <div className="flex flex-wrap gap-3">
                             {recipeInfo.accompanimentSuggestions.map((suggestion) => (
@@ -228,9 +268,9 @@ export default function RecipePage() {
                      </div>
                 </div>
 
-                <Separator className="my-8" />
+                <Separator className="my-8 no-print" />
 
-                <Card className="bg-muted/50 border-primary/20 border-dashed my-8 shadow-none">
+                <Card className="bg-muted/50 border-primary/20 border-dashed my-8 shadow-none no-print">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl">
                       <Sparkles className="w-8 h-8 text-primary" />
@@ -279,12 +319,9 @@ export default function RecipePage() {
 
                   </CardContent>
                 </Card>
-              
-            </div>
+              </div>
         </CardContent>
       </Card>
     </div>
   );
 }
-
-    
