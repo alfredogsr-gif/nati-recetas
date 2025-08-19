@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCross, CheckSquare } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -153,7 +153,7 @@ export default function RecipePage() {
                         <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
                      <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20">
-                        <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCross className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
+                        <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCrossed className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
                         <div className="flex flex-wrap gap-3">
                             <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
                             <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
