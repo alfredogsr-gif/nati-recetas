@@ -40,16 +40,14 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const newRotation = rotation + 360 * 5 + Math.random() * 360; // Gira varias veces + un ángulo aleatorio
+    // Más vueltas para más emoción y un ángulo aleatorio final
+    const newRotation = rotation + 360 * 8 + Math.random() * 360; 
     setRotation(newRotation);
 
     setTimeout(() => {
       const prizeIndex = Math.floor(Math.random() * prizePool.length);
       const prize = prizePool[prizeIndex];
       
-      // Aterrizaje visual (no implementado para que el resultado sea siempre aleatorio)
-      // La lógica de la ruleta visual es compleja, así que mantenemos el resultado aleatorio
-      // independientemente del ángulo final.
       setSelectedPrize(prize);
 
       if ('isStoreItem' in prize) {
@@ -61,11 +59,16 @@ export default function RoulettePage() {
                 title: "¡Premio conseguido!",
                 description: `El e-book "${prize.title}" se ha añadido a "Mis Libros".`,
             });
+        } else {
+             toast({
+                title: "¡Qué suerte!",
+                description: `Ya tenías el e-book "${prize.title}", ¡así que has ganado una tirada extra!`,
+            });
         }
       }
 
       setIsSpinning(false);
-    }, 4000); // La duración de la animación debe coincidir con la transición CSS
+    }, 5000); // Aumentamos la duración para un giro más largo y emocionante
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
@@ -74,11 +77,11 @@ export default function RoulettePage() {
   
   const numSegments = 12; // Número de segmentos en la ruleta visual
   const segmentAngle = 360 / numSegments;
-  const segmentColors = ['hsl(var(--primary))', 'hsl(var(--secondary))', 'hsl(var(--muted))'];
+  const segmentColors = ['hsl(var(--primary) / 0.8)', 'hsl(var(--secondary))', 'hsl(var(--muted))'];
 
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
-      <Card className="w-full max-w-2xl mx-auto shadow-lg rounded-2xl overflow-hidden">
+      <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
         <CardHeader>
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
             <Dices className="w-12 h-12 text-primary" />
@@ -88,19 +91,28 @@ export default function RoulettePage() {
             ¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti! Pulsa el botón y prepárate para una sorpresa deliciosa... ¡quizás con premio!
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 space-y-8">
+        <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
-          {/* Ruleta Visual */}
+          {/* Ruleta Visual Mejorada */}
           <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto flex items-center justify-center">
+            {/* Puntero de la ruleta */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
+              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-foreground"></div>
+              <div className="absolute top-[2px] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-background/80"></div>
+            </div>
+
             <div 
-              className="absolute w-full h-full rounded-full transition-transform duration-[4000ms] ease-out" 
+              className="absolute w-full h-full rounded-full transition-transform duration-[5000ms]" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)', // Animación más realista
                 background: `conic-gradient(
+                  from 90deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
                     `${segmentColors[i % segmentColors.length]} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
                   ).join(', ')}
-                )`
+                )`,
+                boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.2)'
               }}
             >
               {Array.from({ length: numSegments }).map((_, i) => (
@@ -111,29 +123,29 @@ export default function RoulettePage() {
                       transform: `rotate(${i * segmentAngle + segmentAngle / 2}deg)`
                   }}
                 >
-                    <span className='transform -rotate-90 text-foreground text-2xl'>
+                    <span className='transform -rotate-90 text-foreground/80 text-3xl drop-shadow-lg' style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>
                         {i % 4 === 0 ? '🎁' : '🍳'}
                     </span>
                 </div>
               ))}
             </div>
-            {/* Puntero de la ruleta */}
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-foreground z-10"></div>
-             <div className="absolute w-16 h-16 bg-background rounded-full border-4 border-foreground flex items-center justify-center text-primary">
+            
+            {/* Eje central de la ruleta */}
+             <div className="absolute w-20 h-20 bg-background rounded-full border-8 border-foreground/80 shadow-inner flex items-center justify-center text-primary z-10">
                 <Gift className="w-8 h-8" />
             </div>
           </div>
           
 
           <div className="flex justify-center">
-            <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px]">
+            <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                   Girando...
                 </>
               ) : (
-                '¡Girar la ruleta!'
+                '¡A girar!'
               )}
             </Button>
           </div>
@@ -155,4 +167,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
