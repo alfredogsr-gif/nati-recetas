@@ -56,11 +56,11 @@ export default function RoulettePage() {
 
     // --- Animación Realista ---
     const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas completas
-    const prizeAngle = (360 / segmentIcons.length) * prizeIndex;
+    const prizeAngle = (360 / segmentIcons.length) * (prizeIndex % segmentIcons.length);
     const randomOffsetInSegment = Math.random() * (360 / segmentIcons.length - 20) + 10; // para que no caiga justo en el borde
     
-    const newRotation = rotation + (360 * fullRotations) - prizeAngle - randomOffsetInSegment;
-    setRotation(newRotation);
+    const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
+    setRotation(rotation + newRotation);
 
     setTimeout(() => {
       setSelectedPrize(prize);
@@ -115,8 +115,8 @@ export default function RoulettePage() {
             <div 
               className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
               style={{ 
-                transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
+                transform: `rotate(-${rotation}deg)`,
+                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -128,14 +128,14 @@ export default function RoulettePage() {
             >
               {segmentIcons.map((Icon, i) => {
                 const angle = i * segmentAngle;
-                const iconRadius = 110; // Distancia desde el centro para los iconos (en píxeles)
-                const x = iconRadius * Math.cos((angle - 90) * (Math.PI / 180));
-                const y = iconRadius * Math.sin((angle - 90) * (Math.PI / 180));
+                const iconRadius = 120; // Aumentado para mejor centrado
+                const x = Math.round(iconRadius * Math.cos(angle * (Math.PI / 180)));
+                const y = Math.round(iconRadius * Math.sin(angle * (Math.PI / 180)));
                 return (
                     <div
                         key={i}
-                        className="absolute w-full h-full"
-                        style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`}}
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+                        style={{ transform: `rotate(${angle}deg) translate(${iconRadius}px) rotate(${-angle}deg)`}}
                     >
                         <Icon className="w-8 h-8 text-white/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' }}/>
                     </div>
@@ -184,3 +184,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
