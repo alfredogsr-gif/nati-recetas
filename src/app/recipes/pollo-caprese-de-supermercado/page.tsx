@@ -44,6 +44,13 @@ const natiQuotes = [
     "Cocinar es mi superpoder secreto. El otro es encontrar sitio para más tuppers.",
     "La vida es corta. Relame el plato.",
     "Sigue tus sueños. O la receta, que para el caso es lo mismo.",
+    "La única regla en mi cocina es que si se cae al suelo, la regla de los 5 segundos se alarga a 10.",
+    "El chocolate no hace preguntas tontas, el chocolate entiende.",
+    "Cocino con vino. A veces, incluso se lo echo a la comida.",
+    "No dejes para mañana lo que te puedes comer hoy. Y pasado. Y al otro.",
+    "¿Mi estado sentimental? En una relación seria con esta receta.",
+    "Que se te queme el agua es opcional. Hoy no, por favor.",
+    "La paciencia es una virtud. Sobre todo cuando esperas que se enfríe la tarta."
 ];
 
 const RecipeInfoBadges = () => (
