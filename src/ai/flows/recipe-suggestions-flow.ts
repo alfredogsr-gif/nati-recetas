@@ -11,13 +11,13 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const RecipeSuggestionsInputSchema = z.object({
+const RecipeSuggestionsInputSchema = z.object({
   recipeName: z.string().describe('El nombre de la receta.'),
   ingredients: z.array(z.string()).describe('La lista de ingredientes de la receta.'),
 });
 export type RecipeSuggestionsInput = z.infer<typeof RecipeSuggestionsInputSchema>;
 
-export const RecipeSuggestionsOutputSchema = z.object({
+const RecipeSuggestionsOutputSchema = z.object({
   variations: z.array(z.string()).describe("Una lista de 2 a 3 variaciones creativas para la receta, presentadas como frases completas y apetitosas."),
   substitutions: z.array(z.string()).describe("Una lista de 2 a 3 sustituciones de ingredientes inteligentes, explicando brevemente el porqué."),
 });
