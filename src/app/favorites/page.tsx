@@ -11,9 +11,9 @@ export default function FavoritesPage() {
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
             <Heart className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="mt-4 text-2xl font-bold">Mis Recetas Favoritas</CardTitle>
+          <CardTitle className="mt-4 text-2xl font-bold">❤️ Favoritos</CardTitle>
           <CardDescription>
-            Aquí encontrarás todas las recetas que has guardado.
+            Guarda tus recetas preferidas para tenerlas siempre a mano. ¡Tu selección personal siempre lista!
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -11,9 +11,9 @@ export default function ShoppingListPage() {
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
             <ShoppingCart className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="mt-4 text-2xl font-bold">Lista de la Compra</CardTitle>
+          <CardTitle className="mt-4 text-2xl font-bold">🛒 Lista de la Compra</CardTitle>
           <CardDescription>
-            Organiza los ingredientes para tus próximas recetas.
+            Añade con un clic los ingredientes de tus recetas favoritas a tu lista para que no falte nada. ¡Nunca más olvides nada!
           </CardDescription>
         </CardHeader>
         <CardContent>

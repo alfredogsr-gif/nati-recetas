@@ -1,9 +1,9 @@
 
 import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Salad, Heart } from 'lucide-react';
+import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function RecipePage() {
@@ -34,6 +34,14 @@ export default function RecipePage() {
         </div>
 
         <CardContent className="p-6 md:p-8 lg:p-10">
+            <div className="flex flex-wrap gap-4 mb-8">
+                <Badge variant="secondary" className="px-4 py-2 text-base rounded-lg">
+                    <Award className="w-4 h-4 mr-2" /> Fácil
+                </Badge>
+                <Badge variant="secondary" className="px-4 py-2 text-base rounded-lg">
+                    <Clock className="w-4 h-4 mr-2" /> 30 min
+                </Badge>
+            </div>
             <div className="prose prose-lg max-w-none text-foreground">
                 <p className="lead text-xl mb-8 text-muted-foreground">
                     ✨ Olvídate de complicaciones: este Pollo Caprese se hace con ingredientes que encuentras en cualquier supermercado y sigue siendo un plato elegante y sabroso. Jugoso por dentro, dorado por fuera, con tomate, mozzarella y albahaca fresca… y ese toque dulce de balsámico que hace que quieras mojar pan sin parar.
@@ -70,7 +78,20 @@ export default function RecipePage() {
                 </div>
 
                 <Separator className="my-8" />
-
+                
+                <Card className="bg-muted/50 border-primary/20 border-dashed my-8 shadow-none">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-2xl">
+                      <Sparkles className="w-8 h-8 text-primary" />
+                      Toque de Nati / IA
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Ojo, no soy Siri ni Alexa, pero te apaño la receta que da gusto. Soy Nati, tu pinche de cocina con chispa: tú pides, yo doy variaciones o sustitutos para que luzcas en tu cocina y te atrevas a experimentar.</p>
+                    <p className="font-semibold mt-2">Truquito de Nati incluido: siempre un consejo extra para que tu receta luzca más.</p>
+                  </CardContent>
+                </Card>
+                
                 <div className="grid md:grid-cols-2 gap-8">
                      <div>
                         <h3 className="text-xl font-bold mb-3">Truquito de Nati 😉</h3>
@@ -100,5 +121,3 @@ export default function RecipePage() {
     </div>
   );
 }
-
-    
