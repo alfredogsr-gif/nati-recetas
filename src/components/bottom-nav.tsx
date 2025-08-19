@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Heart, Home, PlusSquare, ShoppingCart, User, Soup } from "lucide-react";
+import { Heart, Home, PlusSquare, ShoppingCart, User, Soup, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
-  { href: "/add-recipe", label: "Añadir", icon: PlusSquare },
+  { href: "/magic-box", label: "Magia", icon: Sparkles },
   { href: "/favorites", label: "Favoritos", icon: Heart },
   { href: "/shopping-list", label: "Compra", icon: ShoppingCart },
 ];

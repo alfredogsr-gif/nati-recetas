@@ -13,7 +13,7 @@ const mainFeatures = [
   {
     title: "Caja Mágica",
     description: "Recetas sorpresa según tus gustos.",
-    href: "#",
+    href: "/magic-box",
     icon: <Sparkles className="w-8 h-8 text-primary" />,
     dataAiHint: "mystery box"
   },
@@ -158,5 +158,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
