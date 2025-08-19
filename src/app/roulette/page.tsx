@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, Gift } from "lucide-react";
+import { Dices, Loader2, Award } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -12,21 +12,29 @@ import type { Recipe } from '@/lib/recipes';
 import type { Ebook } from '@/lib/ebooks';
 import { allEbooks } from '@/lib/ebooks';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
 
 type Prize = Recipe | Ebook;
 
-// Ponderación: 1 e-book por cada X recetas para controlar la probabilidad
 const prizePool: Prize[] = [...allRecipes];
 if (rouletteEbookPrize) {
-    // Añadir el ebook para que tenga una oportunidad de salir
     prizePool.push(rouletteEbookPrize);
 }
 
-
 const MY_EBOOKS_STORAGE_KEY = 'myEbooks';
+
+const segmentColors = [
+    '#D92B2B', // Rojo
+    '#F27121', // Naranja
+    '#9B59B6', // Morado
+    '#3498DB', // Azul
+    '#F1C40F', // Amarillo
+    '#795548', // Marrón
+    '#2ECC71', // Verde
+    '#5D6D7E', // Gris azulado
+];
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -40,7 +48,6 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    // Más vueltas para más emoción y un ángulo aleatorio final
     const newRotation = rotation + 360 * 10 + Math.random() * 360; 
     setRotation(newRotation);
 
@@ -68,16 +75,15 @@ export default function RoulettePage() {
       }
 
       setIsSpinning(false);
-    }, 8000); // Aumentamos la duración para un giro más largo y emocionante
+    }, 8000);
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
     return 'tags' in prize;
   }
   
-  const numSegments = 12; // Número de segmentos en la ruleta visual
+  const numSegments = 8;
   const segmentAngle = 360 / numSegments;
-  const segmentColors = ['hsl(var(--primary) / 0.8)', 'hsl(var(--secondary))', 'hsl(var(--muted))'];
 
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
@@ -93,50 +99,37 @@ export default function RoulettePage() {
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
-          {/* Ruleta Visual Mejorada */}
           <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto flex items-center justify-center">
-            {/* Puntero de la ruleta */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-foreground"></div>
-              <div className="absolute top-[2px] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-background/80"></div>
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
+              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms] border-8 border-foreground/30" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)', // Animación más realista
+                transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.5, 1)',
                 background: `conic-gradient(
                   from 90deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
                     `${segmentColors[i % segmentColors.length]} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`
                   ).join(', ')}
                 )`,
-                boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.2)'
+                boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
-            >
-              {Array.from({ length: numSegments }).map((_, i) => (
-                <div 
-                  key={i} 
-                  className="absolute w-1/2 h-1/2 origin-bottom-right flex items-center justify-center"
-                  style={{
-                      transform: `rotate(${i * segmentAngle + segmentAngle / 2}deg) translateY(-50%)`
-                  }}
-                >
-                    <span className='transform -rotate-90 text-foreground/80 text-3xl drop-shadow-lg' style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>
-                        {i % 4 === 0 ? '🎁' : '🍳'}
-                    </span>
-                </div>
-              ))}
-            </div>
+            />
             
-            {/* Eje central de la ruleta */}
-             <div className="absolute w-20 h-20 bg-background rounded-full border-8 border-foreground/80 shadow-inner flex items-center justify-center text-primary z-10">
-                <Gift className="w-8 h-8" />
+             <div className="absolute w-40 h-40 md:w-48 md:h-48 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden">
+                <Image
+                    src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
+                    alt="Nati Recetas Logo"
+                    width={180}
+                    height={180}
+                    className="object-cover"
+                />
             </div>
           </div>
           
-
           <div className="flex justify-center">
             <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
