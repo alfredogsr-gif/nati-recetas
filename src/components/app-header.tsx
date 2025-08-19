@@ -46,12 +46,10 @@ export default function AppHeader() {
       </div>
       
       <div className="hidden md:flex items-center justify-center gap-2">
-         <div className="relative mr-2">
-            <div className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2 h-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-            </div>
-          </div>
+          <span className="relative flex h-3 w-3 mr-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
          <span className="text-sm text-muted-foreground text-center">
             {youtubePhrase}
          </span>
@@ -68,3 +66,4 @@ export default function AppHeader() {
     </header>
   );
 }
+
