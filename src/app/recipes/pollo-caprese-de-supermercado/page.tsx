@@ -5,13 +5,14 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
 
 const recipeInfo = {
   title: "Pollo Caprese de Supermercado",
@@ -52,6 +53,33 @@ export default function RecipePage() {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [checkedIngredients, setCheckedIngredients] = useState<Set<string>>(new Set());
+  const { toast } = useToast();
+
+  const handleIngredientCheck = (ingredient: string, checked: boolean) => {
+    const newCheckedIngredients = new Set(checkedIngredients);
+    if (checked) {
+      newCheckedIngredients.add(ingredient);
+    } else {
+      newCheckedIngredients.delete(ingredient);
+    }
+    setCheckedIngredients(newCheckedIngredients);
+  };
+
+  const handleAddToShoppingList = () => {
+    const currentList: string[] = JSON.parse(localStorage.getItem('shoppingList') || '[]');
+    const newList = new Set([...currentList, ...Array.from(checkedIngredients)]);
+    localStorage.setItem('shoppingList', JSON.stringify(Array.from(newList)));
+    
+    toast({
+      title: "¡Éxito!",
+      description: `${checkedIngredients.size} ingrediente(s) añadido(s) a tu lista de la compra.`,
+      className: "bg-primary text-primary-foreground",
+    });
+
+    setCheckedIngredients(new Set()); // Clear selection after adding
+  };
+
 
   const handleGetSuggestions = async () => {
     setLoadingSuggestions(true);
@@ -114,11 +142,24 @@ export default function RecipePage() {
                         <ul className="space-y-4">
                           {recipeInfo.ingredients.map((ingredient, index) => (
                             <li key={index} className="flex items-center">
-                                <Checkbox id={`ingredient-${index}`} className="mr-3 w-5 h-5"/>
+                                <Checkbox 
+                                  id={`ingredient-${index}`} 
+                                  className="mr-3 w-5 h-5"
+                                  onCheckedChange={(checked) => handleIngredientCheck(ingredient, !!checked)}
+                                  checked={checkedIngredients.has(ingredient)}
+                                />
                                 <Label htmlFor={`ingredient-${index}`} className="text-base leading-snug">{ingredient}</Label>
                             </li>
                           ))}
                         </ul>
+                         <Button 
+                          onClick={handleAddToShoppingList}
+                          disabled={checkedIngredients.size === 0}
+                          className="mt-6 w-full"
+                        >
+                          <ShoppingCart className="mr-2 h-4 w-4" />
+                          Añadir a la lista de la compra ({checkedIngredients.size})
+                        </Button>
                     </div>
 
                     <div className="md:col-span-3">
@@ -218,5 +259,3 @@ export default function RecipePage() {
     </div>
   );
 }
-
-    
