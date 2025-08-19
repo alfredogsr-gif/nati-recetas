@@ -1,9 +1,10 @@
 
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ChefHat, Flame, Salad, Heart } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function RecipePage() {
   return (
@@ -20,7 +21,7 @@ export default function RecipePage() {
           />
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
-                <Badge variant="primary" className="mb-2 text-sm bg-primary/80 backdrop-blur-sm">Receta del Día</Badge>
+                <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>
                 <h1 className="text-4xl font-bold">Pollo Caprese de Supermercado</h1>
                 <p className="mt-2 text-lg max-w-3xl">
                     El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.
@@ -34,7 +35,7 @@ export default function RecipePage() {
 
         <CardContent className="p-6 md:p-8 lg:p-10">
             <div className="prose prose-lg max-w-none text-foreground">
-                <p className="lead text-xl mb-8">
+                <p className="lead text-xl mb-8 text-muted-foreground">
                     ✨ Olvídate de complicaciones: este Pollo Caprese se hace con ingredientes que encuentras en cualquier supermercado y sigue siendo un plato elegante y sabroso. Jugoso por dentro, dorado por fuera, con tomate, mozzarella y albahaca fresca… y ese toque dulce de balsámico que hace que quieras mojar pan sin parar.
                 </p>
 
@@ -73,11 +74,11 @@ export default function RecipePage() {
                 <div className="grid md:grid-cols-2 gap-8">
                      <div>
                         <h3 className="text-xl font-bold mb-3">Truquito de Nati 😉</h3>
-                        <p>Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
+                        <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
                      <div>
                         <h3 className="text-xl font-bold mb-3">Variaciones</h3>
-                        <ul className="list-disc pl-5 space-y-1">
+                        <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
                             <li><strong>Tomates cherry</strong> → tomate normal en rodajas finas.</li>
                             <li><strong>Mozzarella</strong> → burrata para un corazón extra cremoso.</li>
                             <li>Unas <strong>aceitunas negras</strong> picadas para un giro mediterráneo más fuerte.</li>
@@ -88,9 +89,9 @@ export default function RecipePage() {
                 <div>
                      <h3 className="text-xl font-bold mb-3 flex items-center gap-3"><Salad className="text-primary" />Sugerencias de acompañamiento</h3>
                      <div className="flex flex-wrap gap-4">
-                        <Badge variant="secondary" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
-                        <Badge variant="secondary" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
-                        <Badge variant="secondary" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
+                        <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
+                        <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
+                        <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
                      </div>
                 </div>
             </div>
@@ -99,3 +100,5 @@ export default function RecipePage() {
     </div>
   );
 }
+
+    
