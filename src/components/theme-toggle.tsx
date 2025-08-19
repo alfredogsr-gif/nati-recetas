@@ -9,15 +9,21 @@ import { Skeleton } from '@/components/ui/skeleton';
 const lightModePhrases = [
   "¡A cocinar con la luz del día!",
   "Un poco de sol para tus recetas.",
-  "¡Que se haga la luz en la cocina!",
+  "Hoy se come con alegría y buena luz.",
   "Modo cocina de día: ¡a brillar!",
+  "La vida es corta, relame el plato.",
+  "Advertencia: hoy la cocina echa chispas.",
+  "Si la vida te da limones, pide sal y tequila."
 ];
 
 const darkModePhrases = [
   "A encender los fogones... en modo oscuro.",
-  "¿Listo para un toque de misterio?",
+  "¿Listo para un toque de misterio culinario?",
   "Modo chef nocturno activado.",
   "Las mejores recetas se cocinan a fuego lento... y con poca luz.",
+  "Mi cocina es un caos, pero un caos delicioso.",
+  "Cocinar de noche es mi superpoder secreto.",
+  "No cuento calorías, cuento recuerdos."
 ];
 
 export function ThemeToggle() {
