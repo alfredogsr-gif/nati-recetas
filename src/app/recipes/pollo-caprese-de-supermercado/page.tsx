@@ -249,9 +249,9 @@ export default function RecipePage() {
                         </div>
 
                         {randomQuote && (
-                           <div className="p-4 rounded-2xl border border-dashed border-accent/50 bg-accent/20 mb-6 flex items-start gap-4 no-print">
-                              <Sparkles className="w-10 h-10 text-accent-foreground/70 shrink-0 mt-1" />
-                              <p className="text-accent-foreground/90 italic">"{randomQuote}"</p>
+                           <div className="p-4 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
+                              <Sparkles className="w-10 h-10 text-muted-foreground/70 shrink-0 mt-1" />
+                              <p className="text-muted-foreground/90 italic">"{randomQuote}"</p>
                            </div>
                         )}
 
