@@ -25,14 +25,18 @@ import { Separator } from "@/components/ui/separator";
 
 const recipeFormSchema = z.object({
   title: z.string().min(3, { message: "El título debe tener al menos 3 caracteres." }),
+  quote: z.string().optional(),
   description: z.string().min(10, { message: "La descripción es muy corta." }),
   imageUrl: z.string().url({ message: "Por favor, introduce una URL de imagen válida." }),
   prepTime: z.string().min(1, { message: "El tiempo de preparación es obligatorio." }),
   difficulty: z.string().min(1, { message: "La dificultad es obligatoria." }),
   servings: z.string().min(1, { message: "Las porciones son obligatorias." }),
+  categories: z.string().min(3, { message: "Añade al menos una categoría." }),
   tags: z.string().min(3, { message: "Añade al menos una etiqueta." }),
   ingredients: z.array(z.object({ value: z.string().min(1, { message: "El ingrediente no puede estar vacío." }) })),
   steps: z.array(z.object({ value: z.string().min(10, { message: "El paso debe tener al menos 10 caracteres." }) })),
+  natiTip: z.string().optional(),
+  variations: z.string().optional(),
 });
 
 type RecipeFormValues = z.infer<typeof recipeFormSchema>;
@@ -98,7 +102,20 @@ export default function AddRecipePage() {
                     <FormItem>
                       <FormLabel>Título de la receta</FormLabel>
                       <FormControl>
-                        <Input placeholder="Ej: Pollo Caprese de Supermercado" {...field} />
+                        <Input placeholder="Ej: Tosta de Pollo Espectacular" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="quote"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Cita o Frase Inicial (Opcional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ej: 'La vida es corta, relame el plato.'" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -138,12 +155,26 @@ export default function AddRecipePage() {
                 </div>
                  <FormField
                   control={form.control}
+                  name="categories"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Categorías</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Almuerzo, Cena, Rápido..." {...field} />
+                      </FormControl>
+                       <FormDescription>Separa las categorías por comas. Ej: Almuerzo, Cena</FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
                   name="tags"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Etiquetas</FormLabel>
                       <FormControl>
-                        <Input placeholder="Pollo, Fácil, Cena..." {...field} />
+                        <Input placeholder="Pollo, Tosta, Sandwich, Fácil..." {...field} />
                       </FormControl>
                        <FormDescription>Separa las etiquetas por comas.</FormDescription>
                       <FormMessage />
@@ -214,6 +245,39 @@ export default function AddRecipePage() {
                   <PlusCircle className="mr-2 h-4 w-4" />
                   Añadir Paso
                 </Button>
+              </div>
+              
+              <Separator />
+
+              {/* Extra Info */}
+              <div className="space-y-4 p-6 rounded-2xl border">
+                 <h3 className="text-lg font-semibold">Contenido Extra de Nati</h3>
+                 <FormField
+                  control={form.control}
+                  name="natiTip"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Truquito de Nati (Opcional)</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Añade tu truco estrella para esta receta..." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="variations"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Variaciones (Opcional)</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Ofrece algunas variaciones sobre la receta original..." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
 
                <div className="flex justify-end pt-8">
