@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award } from "lucide-react";
+import { Dices, Loader2, Award, ChefHat } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -12,7 +12,7 @@ import type { Recipe } from '@/lib/recipes';
 import type { Ebook } from '@/lib/ebooks';
 import { allEbooks } from '@/lib/ebooks';
 import { useToast } from '@/hooks/use-toast';
-import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
 
@@ -22,6 +22,19 @@ const prizePool: Prize[] = [
     ...(allRecipes.map(r => ({...r, name: r.title}))),
     ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
 ];
+
+const rouletteColors = [
+    '#fde047', // yellow-300
+    '#f9a8d4', // pink-300
+    '#93c5fd', // blue-300
+    '#a7f3d0', // green-200
+    '#fca5a5', // red-300
+    '#c4b5fd', // violet-300
+    '#fdba74', // orange-300
+    '#d9f99d', // lime-200
+];
+
+const conicGradient = `conic-gradient(from 112.5deg, ${rouletteColors.map((color, index) => `${color} ${index * 45}deg, ${color} ${(index + 1) * 45}deg`).join(', ')})`;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -94,30 +107,35 @@ export default function RoulettePage() {
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full transition-transform" 
+              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionDuration: '8s',
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
+                transition: 'transform 8s cubic-bezier(0.2, 0.8, 0.2, 1)',
+                background: conicGradient,
               }}
             >
-                <Image 
-                    src="https://i.imgur.com/k6X0g4a.png"
-                    alt="Ruleta de premios"
-                    width={400}
-                    height={400}
-                    className="w-full h-full"
-                    data-ai-hint="prize wheel"
-                />
+              <div
+                className="absolute w-full h-full"
+                style={{
+                    transform: `rotate(${3 * 45}deg)`, // Gold color is at index 0, but offset by the start angle
+                }}
+                >
+                    <div
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                        style={{
+                            transform: `translate(0, -35%) rotate(${-3 * 45}deg)`,
+                        }}
+                    >
+                         <ChefHat className="w-8 h-8 text-black/70" />
+                    </div>
+                </div>
             </div>
             
-             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
-                <Image
+            <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <img
                     src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
                     alt="Nati Recetas Logo"
-                    width={180}
-                    height={180}
-                    className="object-cover scale-105"
+                    className="object-cover w-full h-full scale-105"
                 />
             </button>
           </div>
