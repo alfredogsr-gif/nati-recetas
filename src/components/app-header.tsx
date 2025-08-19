@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Youtube } from "lucide-react";
 import { Button } from "./ui/button";
 import Image from "next/image";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 
 const Logo = () => (
   <Image
@@ -28,11 +29,20 @@ export default function AppHeader() {
       </Link>
       
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" asChild>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
-            <Youtube className="h-5 w-5" />
-          </a>
-        </Button>
+         <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" asChild>
+                      <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
+                        <Youtube className="h-5 w-5" />
+                      </a>
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p>¡Recetas en vídeo! Míralas, no muerden 😉</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
         <ThemeToggle />
       </div>
     </header>
