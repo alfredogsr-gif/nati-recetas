@@ -14,9 +14,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
-const recipeInfo = {
+const recipe = {
+  id: 'pollo-caprese-de-supermercado',
   title: "Pollo Caprese de Supermercado",
+  description: "El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.",
+  image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg",
   tags: ["Pollo", "Cocina Italiana", "Plato principal", "Fácil", "Cena Rápida"],
   ingredients: [
     "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
@@ -79,12 +83,47 @@ export default function RecipePage() {
   const [error, setError] = useState<string | null>(null);
   const [checkedIngredients, setCheckedIngredients] = useState<Set<string>>(new Set());
   const [randomQuote, setRandomQuote] = useState('');
+  const [isFavorite, setIsFavorite] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
-    // This runs only on the client, after hydration, to avoid mismatch
+    // This runs only on the client, after hydration
     setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
+    
+    const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
+    if (favorites[recipe.id]) {
+      setIsFavorite(true);
+    }
   }, []);
+
+  const handleToggleFavorite = () => {
+    const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
+    const newIsFavorite = !isFavorite;
+    
+    if (newIsFavorite) {
+      favorites[recipe.id] = {
+        id: recipe.id,
+        title: recipe.title,
+        image: recipe.image,
+        description: recipe.description,
+        tags: recipe.tags,
+      };
+       toast({
+        title: "¡Guardada!",
+        description: `${recipe.title} se ha añadido a tus favoritos.`,
+      });
+    } else {
+      delete favorites[recipe.id];
+      toast({
+        title: "Eliminada",
+        description: `${recipe.title} se ha quitado de tus favoritos.`,
+        variant: "destructive"
+      });
+    }
+    
+    localStorage.setItem('favoriteRecipes', JSON.stringify(favorites));
+    setIsFavorite(newIsFavorite);
+  };
 
   const handleIngredientCheck = (ingredient: string, checked: boolean) => {
     const newCheckedIngredients = new Set(checkedIngredients);
@@ -111,8 +150,8 @@ export default function RecipePage() {
 
   const handleShare = async () => {
     const shareData = {
-      title: recipeInfo.title,
-      text: `¡Mira esta receta increíble que encontré: ${recipeInfo.title}!`,
+      title: recipe.title,
+      text: `¡Mira esta receta increíble que encontré: ${recipe.title}!`,
       url: window.location.href,
     };
     try {
@@ -145,8 +184,8 @@ export default function RecipePage() {
     setSuggestions(null);
     try {
       const input: RecipeSuggestionsInput = {
-        recipeName: recipeInfo.title,
-        ingredients: recipeInfo.ingredients,
+        recipeName: recipe.title,
+        ingredients: recipe.ingredients,
       };
       const result = await getRecipeSuggestions(input);
       setSuggestions(result);
@@ -164,7 +203,7 @@ export default function RecipePage() {
         <div className="relative no-print">
           <Image
             src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg"
-            alt="Pollo Caprese de Supermercado"
+            alt={recipe.title}
             width={1200}
             height={500}
             className="w-full h-80 object-cover"
@@ -173,13 +212,16 @@ export default function RecipePage() {
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
                 <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>
-                <h1 className="text-4xl font-bold print-h1">{recipeInfo.title}</h1>
+                <h1 className="text-4xl font-bold print-h1">{recipe.title}</h1>
                 <p className="mt-2 text-lg max-w-3xl print-p">
-                    El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.
+                    {recipe.description}
                 </p>
            </div>
-           <Button variant="ghost" size="icon" className="absolute top-6 right-6 bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 hover:text-red-500 rounded-full h-12 w-12 no-print">
-            <Heart className="h-6 w-6" />
+           <Button variant="ghost" size="icon" onClick={handleToggleFavorite} className={cn(
+                "absolute top-6 right-6 bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 rounded-full h-12 w-12 no-print",
+                isFavorite ? "text-red-500 hover:text-red-600" : "hover:text-red-500"
+              )}>
+            <Heart className={cn("h-6 w-6", isFavorite && "fill-current")} />
             <span className="sr-only">Añadir a favoritos</span>
           </Button>
         </div>
@@ -206,7 +248,7 @@ export default function RecipePage() {
 
                 <div className="flex flex-wrap gap-2 items-center my-6">
                   <Tag className="w-5 h-5 text-muted-foreground no-print" />
-                  {recipeInfo.tags.map((tag) => (
+                  {recipe.tags.map((tag) => (
                     <Link href="#" key={tag}>
                       <Badge variant="outline" className="text-sm hover:bg-accent transition-colors no-print">
                         {tag}
@@ -221,7 +263,7 @@ export default function RecipePage() {
                     <div className="md:col-span-2">
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><CheckSquare className="text-primary" />Ingredientes</h2>
                         <ul className="space-y-4">
-                          {recipeInfo.ingredients.map((ingredient, index) => (
+                          {recipe.ingredients.map((ingredient, index) => (
                             <li key={index} className="flex items-center">
                                 <Checkbox 
                                   id={`ingredient-${index}`} 
@@ -244,18 +286,7 @@ export default function RecipePage() {
                     </div>
 
                     <div className="md:col-span-3">
-                        <div className="relative rounded-2xl overflow-hidden mb-6">
-                            <Image 
-                                src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati.jpg"
-                                alt="Detalle de la receta"
-                                width={600}
-                                height={400}
-                                className="w-full h-auto object-cover print-img"
-                                data-ai-hint="chicken caprese ingredients"
-                            />
-                        </div>
-
-                        {randomQuote && (
+                         {randomQuote && (
                            <div className="p-4 rounded-2xl border border-dashed border-primary/30 bg-muted/50 mb-6 flex items-start gap-4 no-print">
                               <Sparkles className="w-10 h-10 text-muted-foreground/70 shrink-0 mt-1" />
                               <p className="text-muted-foreground/90 italic">"{randomQuote}"</p>
@@ -285,7 +316,7 @@ export default function RecipePage() {
                      <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20 no-print">
                         <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCrossed className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
                         <div className="flex flex-wrap gap-3">
-                            {recipeInfo.accompanimentSuggestions.map((suggestion) => (
+                            {recipe.accompanimentSuggestions.map((suggestion) => (
                                 <Link href={suggestion.href} key={suggestion.text}>
                                   <Badge 
                                     variant="outline" 
@@ -356,3 +387,5 @@ export default function RecipePage() {
     </div>
   );
 }
+
+    
