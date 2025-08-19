@@ -41,7 +41,7 @@ export default function RoulettePage() {
     setSelectedPrize(null);
 
     // Más vueltas para más emoción y un ángulo aleatorio final
-    const newRotation = rotation + 360 * 8 + Math.random() * 360; 
+    const newRotation = rotation + 360 * 10 + Math.random() * 360; 
     setRotation(newRotation);
 
     setTimeout(() => {
@@ -68,7 +68,7 @@ export default function RoulettePage() {
       }
 
       setIsSpinning(false);
-    }, 5000); // Aumentamos la duración para un giro más largo y emocionante
+    }, 8000); // Aumentamos la duración para un giro más largo y emocionante
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
@@ -102,10 +102,10 @@ export default function RoulettePage() {
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full transition-transform duration-[5000ms]" 
+              className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)', // Animación más realista
+                transitionTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)', // Animación más realista
                 background: `conic-gradient(
                   from 90deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
