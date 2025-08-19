@@ -14,6 +14,14 @@ const youtubePhrases = [
   "¡Recetas en vídeo! Míralas, no muerden."
 ];
 
+const themePhrases = [
+    "Para los que cocinan de noche... 🌙",
+    "¡Modo oscuro activado! Que no se te queme nada.",
+    "Para ver las recetas con otros ojos... ✨",
+    "¡Que la luz te acompañe en la cocina!",
+    "Modo diurno: para los que leen la receta con el sol."
+]
+
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
@@ -44,7 +52,14 @@ export function ThemeToggle() {
   
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
-    setPhrase(youtubePhrases[Math.floor(Math.random() * youtubePhrases.length)]);
+
+    // Show a theme-related phrase temporarily
+    setPhrase(themePhrases[Math.floor(Math.random() * themePhrases.length)]);
+    
+    // Revert back to a youtube phrase after a short delay
+    setTimeout(() => {
+        setPhrase(youtubePhrases[Math.floor(Math.random() * youtubePhrases.length)]);
+    }, 2000); // 2 seconds
   };
 
   if (!mounted) {
@@ -53,7 +68,9 @@ export function ThemeToggle() {
 
   return (
     <div className="flex items-center gap-2">
-       <span className="text-sm text-muted-foreground hidden sm:inline-block">{phrase}</span>
+       <span className="text-sm text-muted-foreground hidden sm:inline-block min-h-[20px] min-w-[250px] text-right pr-2">
+            {phrase}
+       </span>
        <Button variant="ghost" size="icon" asChild>
           <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
             <Youtube className="h-5 w-5" />
