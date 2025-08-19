@@ -53,11 +53,16 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background">
         <div className="flex flex-col h-full">
           <AppHeader />
-          <AdPlaceholder />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-16 md:mb-0">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-32 md:mb-0">
             {children}
           </main>
-          <BottomNav />
+          <div className='md:hidden'>
+            <AdPlaceholder />
+            <BottomNav />
+          </div>
+          <div className='hidden md:block'>
+            <BottomNav />
+          </div>
         </div>
         <Toaster />
       </body>
