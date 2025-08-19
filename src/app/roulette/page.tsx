@@ -120,7 +120,7 @@ export default function RoulettePage() {
                   key={i} 
                   className="absolute w-1/2 h-1/2 origin-bottom-right flex items-center justify-center"
                   style={{
-                      transform: `rotate(${i * segmentAngle + segmentAngle / 2}deg)`
+                      transform: `rotate(${i * segmentAngle + segmentAngle / 2}deg) translateY(-50%)`
                   }}
                 >
                     <span className='transform -rotate-90 text-foreground/80 text-3xl drop-shadow-lg' style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>
