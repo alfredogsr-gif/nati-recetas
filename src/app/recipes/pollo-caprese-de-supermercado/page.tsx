@@ -93,6 +93,15 @@ const RecipeInfoBadges = () => (
     </div>
 );
 
+const AdPlaceholderCard = () => (
+  <Card className="mt-12 mb-4 bg-muted/30 border-dashed no-print">
+    <CardContent className="p-4 text-center">
+      <p className="text-xs text-muted-foreground">
+        Este espacio está reservado para un anuncio... o para recordarte que dejes de mirar el móvil y te pongas a cocinar. 😉
+      </p>
+    </CardContent>
+  </Card>
+);
 
 export default function RecipePage() {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
@@ -398,6 +407,7 @@ export default function RecipePage() {
 
                   </CardContent>
                 </Card>
+                <AdPlaceholderCard />
               </div>
         </CardContent>
       </Card>
@@ -423,5 +433,3 @@ export default function RecipePage() {
     </div>
   );
 }
-
-    
