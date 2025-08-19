@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coffee, Cake, UtensilsCrossed, Soup, Salad, Fish, Beef, Sandwich } from 'lucide-react';
+import { Zap, HeartPulse, IceCream, Globe, Vegan, WheatOff, CookingPot, DollarSign } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -11,84 +11,84 @@ import { ArrowRight } from 'lucide-react';
 
 const categories = [
   {
-    name: "Desayunos",
-    description: "Empieza el día con energía.",
-    icon: <Coffee className="w-6 h-6 text-primary" />,
+    name: "Rápidas",
+    description: "Para cuando no tienes tiempo.",
+    icon: <Zap className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "breakfast toast coffee",
-    newRecipes: 13,
-    totalRecipes: 45,
-    href: "/categories/desayunos"
+    dataAiHint: "quick pasta dish",
+    newRecipes: 15,
+    totalRecipes: 50,
+    href: "/categories/rapidas"
   },
   {
-    name: "Almuerzos",
-    description: "Recetas deliciosas para el mediodía.",
-    icon: <UtensilsCrossed className="w-6 h-6 text-primary" />,
+    name: "Saludables",
+    description: "Cuídate sin renunciar al sabor.",
+    icon: <HeartPulse className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "grilled salmon asparagus",
-    newRecipes: 31,
-    totalRecipes: 123,
-    href: "/categories/almuerzos"
-  },
-  {
-    name: "Cenas",
-    description: "Ideas ligeras y sabrosas para la noche.",
-    icon: <Soup className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "light soup dinner",
-    newRecipes: 29,
-    totalRecipes: 98,
-    href: "/categories/cenas"
+    dataAiHint: "healthy quinoa salad",
+    newRecipes: 25,
+    totalRecipes: 110,
+    href: "/categories/saludables"
   },
   {
     name: "Postres",
-    description: "El toque dulce para tus comidas.",
-    icon: <Cake className="w-6 h-6 text-primary" />,
+    description: "El toque dulce que no puede faltar.",
+    icon: <IceCream className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "chocolate cake dessert",
-    newRecipes: 29,
-    totalRecipes: 78,
+    dataAiHint: "chocolate lava cake",
+    newRecipes: 18,
+    totalRecipes: 80,
     href: "/categories/postres"
   },
-    {
-    name: "Ensaladas",
-    description: "Opciones frescas y saludables.",
-    icon: <Salad className="w-6 h-6 text-primary" />,
+  {
+    name: "Internacional",
+    description: "Viaja por el mundo desde tu cocina.",
+    icon: <Globe className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "fresh caesar salad",
-    newRecipes: 10,
-    totalRecipes: 55,
-    href: "/categories/ensaladas"
+    dataAiHint: "thai green curry",
+    newRecipes: 22,
+    totalRecipes: 95,
+    href: "/categories/internacional"
   },
   {
-    name: "Pescados",
-    description: "Delicias del mar fáciles de preparar.",
-    icon: <Fish className="w-6 h-6 text-primary" />,
+    name: "Veganas",
+    description: "Recetas 100% vegetales.",
+    icon: <Vegan className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "grilled sea bass",
-    newRecipes: 11,
-    totalRecipes: 42,
-    href: "/categories/pescados"
+    dataAiHint: "vegan lentil soup",
+    newRecipes: 12,
+    totalRecipes: 60,
+    href: "/categories/veganas"
   },
   {
-    name: "Carnes",
-    description: "Platos contundentes y llenos de sabor.",
-    icon: <Beef className="w-6 h-6 text-primary" />,
+    name: "Sin Gluten",
+    description: "Deliciosas opciones para celíacos.",
+    icon: <WheatOff className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "roasted beef steak",
+    dataAiHint: "gluten free bread",
     newRecipes: 9,
-    totalRecipes: 88,
-    href: "/categories/carnes"
+    totalRecipes: 45,
+    href: "/categories/sin-gluten"
   },
   {
-    name: "Tapas y Aperitivos",
-    description: "Pequeños bocados para abrir el apetito.",
-    icon: <Sandwich className="w-6 h-6 text-primary" />,
+    name: "Tradicional",
+    description: "Los sabores de toda la vida.",
+    icon: <CookingPot className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "spanish tapas platter",
-    newRecipes: 11,
-    totalRecipes: 67,
-    href: "/categories/tapas-y-aperitivos"
+    dataAiHint: "traditional spanish paella",
+    newRecipes: 14,
+    totalRecipes: 75,
+    href: "/categories/tradicional"
+  },
+  {
+    name: "Económicas",
+    description: "Platos deliciosos sin gastar de más.",
+    icon: <DollarSign className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "budget friendly meal",
+    newRecipes: 20,
+    totalRecipes: 90,
+    href: "/categories/economicas"
   },
 ];
 
@@ -97,7 +97,7 @@ export default function CategoriesPage() {
     <div className="animate-fade-in-up">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-foreground">Explora por Categoría</h1>
-        <p className="text-xl text-muted-foreground mt-2">¡A cotillear!</p>
+        <p className="text-xl text-muted-foreground mt-2">Encuentra la receta perfecta para cada ocasión.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {categories.map((category) => (
