@@ -1,12 +1,55 @@
 
+'use client';
+
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles } from 'lucide-react';
+import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles, Wand2, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const recipeInfo = {
+  title: "Pollo Caprese de Supermercado",
+  ingredients: [
+    "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
+    "250 g de tomates cherry (fáciles, frescos o en cajita)",
+    "200 g de mozzarella fresca (bolitas o bloque que cortas tú)",
+    "2 cucharadas de aceite de oliva virgen extra",
+    "2 dientes de ajo (o un poquito de ajo en polvo si no quieres pelarlos)",
+    "Un puñado de hojas de albahaca fresca (o el bote de hojas que venden ya listas)",
+    "Sal y pimienta al gusto",
+    "50 ml de vinagre balsámico (el del supermercado va perfecto)",
+    "1 cucharadita de miel (la que tengas a mano)"
+  ]
+};
 
 export default function RecipePage() {
+  const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleGetSuggestions = async () => {
+    setLoadingSuggestions(true);
+    setError(null);
+    setSuggestions(null);
+    try {
+      const input: RecipeSuggestionsInput = {
+        recipeName: recipeInfo.title,
+        ingredients: recipeInfo.ingredients,
+      };
+      const result = await getRecipeSuggestions(input);
+      setSuggestions(result);
+    } catch (e) {
+      setError("¡Uy! Hubo un problema al generar las sugerencias. Inténtalo de nuevo.");
+      console.error(e);
+    }
+    setLoadingSuggestions(false);
+  };
+
+
   return (
     <div className="animate-fade-in-up">
       <Card className="overflow-hidden rounded-3xl shadow-2xl">
@@ -51,15 +94,9 @@ export default function RecipePage() {
                     <div className="md:col-span-2">
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><ChefHat className="text-primary" />Ingredientes (para 4 personas)</h2>
                         <ul className="space-y-3 list-disc pl-5">
-                            <li>4 pechugas de pollo (puedes pedirlas limpias en el súper)</li>
-                            <li>250 g de tomates cherry (fáciles, frescos o en cajita)</li>
-                            <li>200 g de mozzarella fresca (bolitas o bloque que cortas tú)</li>
-                            <li>2 cucharadas de aceite de oliva virgen extra</li>
-                            <li>2 dientes de ajo (o un poquito de ajo en polvo si no quieres pelarlos)</li>
-                            <li>Un puñado de hojas de albahaca fresca (o el bote de hojas que venden ya listas)</li>
-                            <li>Sal y pimienta al gusto</li>
-                            <li>50 ml de vinagre balsámico (el del supermercado va perfecto)</li>
-                            <li>1 cucharadita de miel (la que tengas a mano)</li>
+                          {recipeInfo.ingredients.map((ingredient, index) => (
+                            <li key={index}>{ingredient}</li>
+                          ))}
                         </ul>
                     </div>
 
@@ -87,8 +124,45 @@ export default function RecipePage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Ojo, no soy Siri ni Alexa, pero te apaño la receta que da gusto. Soy Nati, tu pinche de cocina con chispa: tú pides, yo doy variaciones o sustitutos para que luzcas en tu cocina y te atrevas a experimentar.</p>
-                    <p className="font-semibold mt-2">Truquito de Nati incluido: siempre un consejo extra para que tu receta luzca más.</p>
+                    <p className="text-muted-foreground mb-4">Ojo, no soy Siri ni Alexa, pero te apaño la receta que da gusto. Soy Nati, tu pinche de cocina con chispa: tú pides, yo doy variaciones o sustitutos para que luzcas en tu cocina y te atrevas a experimentar.</p>
+                     <Button onClick={handleGetSuggestions} disabled={loadingSuggestions}>
+                      {loadingSuggestions ? 'Pensando...' : <> <Wand2 className="w-4 h-4 mr-2" /> ¡Sorpréndeme! </>}
+                    </Button>
+
+                    {loadingSuggestions && (
+                      <div className="mt-4 space-y-4">
+                        <Skeleton className="h-8 w-1/3" />
+                        <div className="space-y-2">
+                          <Skeleton className="h-4 w-full" />
+                          <Skeleton className="h-4 w-4/5" />
+                        </div>
+                         <Skeleton className="h-8 w-1/3" />
+                        <div className="space-y-2">
+                          <Skeleton className="h-4 w-full" />
+                          <Skeleton className="h-4 w-4/5" />
+                        </div>
+                      </div>
+                    )}
+
+                    {error && <p className="mt-4 text-destructive">{error}</p>}
+
+                    {suggestions && (
+                      <div className="mt-6 space-y-6">
+                        <div>
+                          <h3 className="text-xl font-bold mb-3 flex items-center gap-3"><Lightbulb className="text-primary" />Variaciones con chispa</h3>
+                          <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                            {suggestions.variations.map((item, index) => <li key={`var-${index}`}>{item}</li>)}
+                          </ul>
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold mb-3 flex items-center gap-3"><ChefHat className="text-primary" />Sustitutos ingeniosos</h3>
+                          <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                             {suggestions.substitutions.map((item, index) => <li key={`sub-${index}`}>{item}</li>)}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+
                   </CardContent>
                 </Card>
                 
@@ -98,23 +172,15 @@ export default function RecipePage() {
                         <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
                      <div>
-                        <h3 className="text-xl font-bold mb-3">Variaciones</h3>
-                        <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-                            <li><strong>Tomates cherry</strong> → tomate normal en rodajas finas.</li>
-                            <li><strong>Mozzarella</strong> → burrata para un corazón extra cremoso.</li>
-                            <li>Unas <strong>aceitunas negras</strong> picadas para un giro mediterráneo más fuerte.</li>
-                        </ul>
+                        <h3 className="text-xl font-bold mb-3">Sugerencias de acompañamiento</h3>
+                        <div className="flex flex-wrap gap-4">
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
+                            <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
+                        </div>
                      </div>
                 </div>
-                 <Separator className="my-8" />
-                <div>
-                     <h3 className="text-xl font-bold mb-3 flex items-center gap-3"><Salad className="text-primary" />Sugerencias de acompañamiento</h3>
-                     <div className="flex flex-wrap gap-4">
-                        <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
-                        <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
-                        <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
-                     </div>
-                </div>
+              
             </div>
         </CardContent>
       </Card>
