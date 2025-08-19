@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Youtube } from "lucide-react";
 import { Button } from "./ui/button";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const Logo = () => (
   <Image
@@ -17,17 +18,45 @@ const Logo = () => (
   />
 );
 
+const youtubePhrases = [
+  "¿Has visto ya la última receta en YouTube? 👀",
+  "Mis recetas, pero en vídeo. ¡Dale al play! 🎬",
+  "Spoiler: en YouTube me mancho más las manos. 😉",
+  "Si una imagen vale más que mil palabras, un vídeo ya ni te cuento.",
+  "¡Recetas en vídeo! Míralas, no muerden."
+];
+
+
 export default function AppHeader() {
+  const [youtubePhrase, setYoutubePhrase] = useState('');
+
+  useEffect(() => {
+    setYoutubePhrase(youtubePhrases[Math.floor(Math.random() * youtubePhrases.length)]);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
-      <Link href="/" className="flex items-center gap-2">
-        <Logo />
-        <span className="text-xl font-bold">
-          Nati Recetas
-        </span>
-      </Link>
-      
+    <header className="sticky top-0 z-40 grid h-16 grid-cols-3 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
+            <Logo />
+            <span className="text-xl font-bold hidden sm:inline-block">
+              Nati Recetas
+            </span>
+          </Link>
+      </div>
+      
+      <div className="hidden md:flex items-center justify-center gap-2">
+         <span className="text-sm text-muted-foreground text-center">
+            {youtubePhrase}
+         </span>
+         <Button variant="ghost" size="icon" asChild>
+            <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
+              <Youtube className="h-5 w-5" />
+            </a>
+         </Button>
+      </div>
+
+      <div className="flex items-center justify-end gap-2">
         <ThemeToggle />
       </div>
     </header>
