@@ -35,7 +35,7 @@ export default function AppHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 grid h-16 grid-cols-3 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
             <Logo />
@@ -45,15 +45,15 @@ export default function AppHeader() {
           </Link>
       </div>
       
-      <div className="flex items-center justify-center gap-1 text-center">
+      <div className="flex-1 flex items-center justify-center gap-1 text-center px-2">
           <span className="relative flex h-3 w-3 mr-1 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
           </span>
-         <span className="text-xs text-muted-foreground truncate">
+         <span className="text-xs text-muted-foreground text-ellipsis overflow-hidden whitespace-nowrap">
             {youtubePhrase}
          </span>
-         <Button variant="ghost" size="icon" asChild>
+         <Button variant="ghost" size="icon" asChild className="shrink-0">
             <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
               <Youtube className="h-5 w-5 text-red-600" />
             </a>
