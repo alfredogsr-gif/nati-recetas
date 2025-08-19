@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, Gift, Soup, Salad, IceCream, Utensils, WheatOff, Apple } from "lucide-react";
+import { Dices, Loader2, Award } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -23,6 +23,18 @@ const prizePool: Prize[] = [
     ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
 ];
 
+const displayedPrizes: Prize[] = [
+    allRecipes.find(r => r.id === 'tarta-de-queso-la-vina')!,
+    allRecipes.find(r => r.id === 'tacos-de-carnitas')!,
+    rouletteEbookPrize!,
+    allRecipes.find(r => r.id === 'pechugas-de-pollo-jugosas-al-horno')!,
+    allRecipes.find(r => r.id === 'ensalada-cesar-con-pollo-crujiente')!,
+    allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado')!,
+    allRecipes.find(r => r.id === 'cafe-dalgona')!,
+    allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon')!,
+].map(p => ({ ...p, name: p.title }));
+
+
 const segmentColors = [
   '#D92B2B', // Rojo
   '#F2994A', // Naranja
@@ -32,10 +44,6 @@ const segmentColors = [
   '#3498DB', // Azul
   '#E91E63', // Rosa
   '#f8b400'  // Dorado para el premio
-];
-
-const segmentIcons = [
-    Soup, Salad, IceCream, Utensils, WheatOff, Apple, Dices, Gift
 ];
 
 
@@ -54,9 +62,9 @@ export default function RoulettePage() {
     const prizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[prizeIndex];
 
-    const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas
-    const prizeAngle = (360 / prizePool.length) * prizeIndex;
-    const randomOffsetInSegment = Math.random() * (360 / prizePool.length - 20) + 10;
+    const fullRotations = Math.floor(Math.random() * 3) + 5; 
+    const prizeAngle = 360 / displayedPrizes.length * prizeIndex;
+    const randomOffsetInSegment = Math.random() * (360 / displayedPrizes.length - 20) + 10;
     
     const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
     
@@ -90,7 +98,7 @@ export default function RoulettePage() {
     return 'tags' in prize;
   }
   
-  const numSegments = segmentIcons.length;
+  const numSegments = displayedPrizes.length;
   const segmentAngle = 360 / numSegments;
 
   return (
@@ -116,7 +124,7 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full transition-transform" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transitionDuration: isSpinning ? '8000ms' : '0s',
+                transitionDuration: isSpinning ? '8s' : '0s',
                 transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
@@ -127,18 +135,24 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-              {segmentIcons.map((Icon, i) => {
-                const angle = i * segmentAngle + (segmentAngle / 2);
-                const iconRadius = 120; // Ajusta este valor si el tamaño de la ruleta cambia
-                const x = Math.cos((angle - 90) * (Math.PI / 180)) * iconRadius;
-                const y = Math.sin((angle - 90) * (Math.PI / 180)) * iconRadius;
+              {displayedPrizes.map((prize, i) => {
+                const angle = i * segmentAngle;
+                const textRadius = 110; // Adjust this value if the size of the roulette changes
                 return (
                     <div
                         key={i}
-                        className="absolute top-1/2 left-1/2 w-8 h-8 flex items-center justify-center"
-                        style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`}}
+                        className="absolute top-0 left-0 w-full h-full"
+                        style={{ transform: `rotate(${angle}deg)`}}
                     >
-                        <Icon className="w-8 h-8 text-white/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.4))' }}/>
+                        <div 
+                           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] text-center text-white font-bold text-xs uppercase"
+                           style={{ 
+                             transform: `translateY(-${textRadius}px) rotate(${segmentAngle / 2}deg)`,
+                             filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))'
+                            }}
+                        >
+                            {prize.name.split(' ').slice(0, 3).join(' ')}
+                        </div>
                     </div>
                 )
               })}
@@ -185,3 +199,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
