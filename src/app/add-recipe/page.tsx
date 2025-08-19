@@ -28,6 +28,7 @@ const recipeFormSchema = z.object({
   quote: z.string().optional(),
   description: z.string().min(10, { message: "La descripción es muy corta." }),
   imageUrl: z.string().url({ message: "Por favor, introduce una URL de imagen válida." }),
+  videoUrl: z.string().url({ message: "Por favor, introduce una URL de vídeo válida." }).optional().or(z.literal('')),
   prepTime: z.string().min(1, { message: "El tiempo de preparación es obligatorio." }),
   difficulty: z.string().min(1, { message: "La dificultad es obligatoria." }),
   servings: z.string().min(1, { message: "Las porciones son obligatorias." }),
@@ -139,11 +140,25 @@ export default function AddRecipePage() {
                   name="imageUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>URL de la Imagen</FormLabel>
+                      <FormLabel>URL de la Imagen Principal</FormLabel>
                       <FormControl>
-                        <Input placeholder="https://ejemplo.com/imagen.jpg" {...field} />
+                        <Input placeholder="https://ejemplo.com/imagen-destacada.jpg" {...field} />
                       </FormControl>
                       <FormDescription>Pega aquí el enlace a la foto principal de la receta.</FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="videoUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>URL del Vídeo de YouTube (Opcional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="https://youtube.com/watch?v=..." {...field} />
+                      </FormControl>
+                      <FormDescription>Si tienes un vídeo para esta receta, pega aquí el enlace.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
