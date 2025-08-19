@@ -25,19 +25,19 @@ const mainFeatures = [
 
 const recipeSections = [
     {
-        title: "Virales 🔥",
-        recipes: [
-            { id: 1, name: "Tosta de pollo a limón", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg", dataAiHint: "lemon chicken toast", href: "/recipes/tosta-de-pollo-a-limon" },
-            { id: 2, name: "Café Dalgona", image: "https://placehold.co/400x300.png", dataAiHint: "dalgona coffee", href: "#" },
-            { id: 3, name: "Cloud Bread", image: "https://placehold.co/400x300.png", dataAiHint: "cloud bread", href: "#" },
-        ]
-    },
-    {
         title: "Recomendadas para ti ⭐",
         recipes: [
             { id: 4, name: "Pechugas de pollo jugosas al horno", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg", dataAiHint: "baked chicken breast", href: "/recipes/pechugas-de-pollo-jugosas-al-horno" },
             { id: 5, name: "Ensalada César con pollo crujiente", image: "https://placehold.co/400x300.png", dataAiHint: "chicken caesar salad", href: "#" },
             { id: 6, name: "Tacos de carnitas", image: "https://placehold.co/400x300.png", dataAiHint: "carnitas tacos", href: "#" },
+        ]
+    },
+    {
+        title: "Virales 🔥",
+        recipes: [
+            { id: 1, name: "Tosta de pollo a limón", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg", dataAiHint: "lemon chicken toast", href: "/recipes/tosta-de-pollo-a-limon" },
+            { id: 2, name: "Café Dalgona", image: "https://placehold.co/400x300.png", dataAiHint: "dalgona coffee", href: "#" },
+            { id: 3, name: "Cloud Bread", image: "https://placehold.co/400x300.png", dataAiHint: "cloud bread", href: "#" },
         ]
     },
      {
