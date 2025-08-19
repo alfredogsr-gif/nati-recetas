@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { RecipeCard } from '@/components/recipe-card';
 import { NatiSignature } from '@/components/nati-signature';
+import type { Recipe } from '@/lib/recipes';
 
 
 const recipe = {
@@ -62,6 +63,7 @@ const recipe = {
       description: "El clásico italiano, ahora sin complicaciones y con todo el sabor.",
       image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg",
       tags: ["Pollo", "Italiana", "Fácil"],
+      href: "/recipes/pollo-caprese-de-supermercado",
     },
     {
       id: 'pechugas-de-pollo-jugosas-al-horno',
@@ -69,6 +71,7 @@ const recipe = {
       description: "El truco definitivo para que el pollo al horno nunca más te quede seco.",
       image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg",
       tags: ["Pollo", "Horno", "Saludable"],
+      href: "/recipes/pechugas-de-pollo-jugosas-al-horno",
     }
   ]
 };
@@ -144,13 +147,15 @@ export default function RecipePage() {
     const newIsFavorite = !isFavorite;
     
     if (newIsFavorite) {
-      favorites[recipe.id] = {
+      const favRecipe: Recipe = {
         id: recipe.id,
         title: recipe.title,
         image: recipe.image,
         description: recipe.description,
         tags: recipe.tags,
+        href: `/recipes/${recipe.id}`,
       };
+      favorites[recipe.id] = favRecipe;
        toast({
         title: "¡Guardada!",
         description: `${recipe.title} se ha añadido a tus favoritos.`,

@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import type { Recipe } from "@/lib/recipes";
 import WelcomeGift from "@/components/welcome-gift";
 import { allRecipes } from "@/lib/recipes";
+import { RecipeCard } from "@/components/recipe-card";
 
 
 const mainFeatures = [
@@ -38,7 +39,7 @@ const natiQuotes = [
     "Cocinar es mi superpoder secreto. El otro es encontrar sitio para más tuppers.",
     "La vida es corta. Relame el plato.",
     "Sigue tus sueños. O la receta, que para el caso es lo mismo.",
-    "La única regla en mi cocina es que si se te cae al suelo, la regla de los 5 segundos se alarga a 10.",
+    "La única regla en mi cocina es que si se cae al suelo, la regla de los 5 segundos se alarga a 10.",
     "El chocolate no hace preguntas tontas, el chocolate entiende.",
     "Cocino con vino. A veces, incluso se lo echo a la comida.",
     "No dejes para mañana lo que te puedes comer hoy. Y pasado. Y al otro.",
@@ -156,14 +157,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-foreground mb-4">{section.title}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                   {section.recipes.map((recipe) => (
-                      <Link href={recipe.href || '#'} key={recipe.id}>
-                        <Card className="overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group">
-                            <Image src={recipe.image} alt={recipe.title} width={400} height={300} className="w-full h-40 object-cover group-hover:scale-105 transition-transform" data-ai-hint={recipe.dataAiHint} />
-                            <CardContent className="p-4 bg-card">
-                                <h3 className="font-semibold truncate text-card-foreground">{recipe.title}</h3>
-                            </CardContent>
-                        </Card>
-                      </Link>
+                      <RecipeCard key={recipe.id} recipe={recipe} />
                   ))}
               </div>
           </div>
