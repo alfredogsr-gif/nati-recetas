@@ -115,8 +115,8 @@ export default function RoulettePage() {
             <div 
               className="absolute w-full h-full rounded-full transition-transform duration-[8000ms]" 
               style={{ 
-                transform: `rotate(-${rotation}deg)`,
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                transform: `rotate(${rotation}deg)`,
+                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -184,5 +184,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
