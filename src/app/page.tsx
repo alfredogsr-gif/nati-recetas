@@ -8,8 +8,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
-import type { Recipe } from "@/components/recipe-card";
+import type { Recipe } from "@/lib/recipes";
 import WelcomeGift from "@/components/welcome-gift";
+import { allRecipes } from "@/lib/recipes";
 
 
 const mainFeatures = [
@@ -23,7 +24,7 @@ const mainFeatures = [
   {
     title: "Ruleta",
     description: "Deja que el azar elija por ti.",
-    href: "#",
+    href: "/roulette",
     icon: <Dices className="w-8 h-8 text-primary" />,
     dataAiHint: "food roulette"
   },
@@ -58,27 +59,15 @@ const welcomeQuotes = [
 const recipeSections: {title: string, recipes: Recipe[]}[] = [
     {
         title: "Recomendadas para ti ⭐",
-        recipes: [
-            { id: 'pechugas-de-pollo-jugosas-al-horno', title: "Pechugas de pollo jugosas al horno", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg", description: "El truco para que nunca más te queden secas.", dataAiHint: "baked chicken breast", href: "/recipes/pechugas-de-pollo-jugosas-al-horno" },
-            { id: '5', title: "Ensalada César con pollo crujiente", image: "https://placehold.co/400x300.png", description: "Un clásico que nunca falla.", dataAiHint: "chicken caesar salad", href: "#" },
-            { id: '6', title: "Tacos de carnitas", image: "https://placehold.co/400x300.png", description: "Sabor a México en tu cocina.", dataAiHint: "carnitas tacos", href: "#" },
-        ]
+        recipes: allRecipes.filter(r => ['pechugas-de-pollo-jugosas-al-horno', 'ensalada-cesar-con-pollo-crujiente', 'tacos-de-carnitas'].includes(r.id))
     },
     {
         title: "Virales 🔥",
-        recipes: [
-            { id: 'tosta-de-pollo-a-limon', title: "Tosta de pollo a limón", image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg", description: "La cena que te salva la vida.", dataAiHint: "lemon chicken toast", href: "/recipes/tosta-de-pollo-a-limon" },
-            { id: '2', title: "Café Dalgona", image: "https://placehold.co/400x300.png", description: "El café que revolucionó internet.", dataAiHint: "dalgona coffee", href: "#" },
-            { id: '3', title: "Cloud Bread", image: "https://placehold.co/400x300.png", description: "El pan más esponjoso que has probado.", dataAiHint: "cloud bread", href: "#" },
-        ]
+        recipes: allRecipes.filter(r => ['tosta-de-pollo-a-limon', 'cafe-dalgona', 'cloud-bread'].includes(r.id))
     },
      {
         title: "Postres 🍰",
-        recipes: [
-            { id: '7', title: "Tarta de queso La Viña", image: "https://placehold.co/400x300.png", description: "Cremosa, fácil y deliciosa.", dataAiHint: "basque cheesecake", href: "#" },
-            { id: '8', title: "Mug-cake de chocolate", image: "https://placehold.co/400x300.png", description: "Tu postre en 2 minutos.", dataAiHint: "chocolate mug cake", href: "#" },
-            { id: '9', title: "Brownies de aguacate", image: "https://placehold.co/400x300.png", description: "El postre saludable que te sorprenderá.", dataAiHint: "avocado brownies", href: "#" },
-        ]
+        recipes: allRecipes.filter(r => ['tarta-de-queso-la-vina', 'mug-cake-de-chocolate', 'brownies-de-aguacate'].includes(r.id))
     }
 ]
 

@@ -10,19 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-
-const allRecipes = [
-    { id: 'pechugas-de-pollo-jugosas-al-horno', title: "Pechugas de pollo jugosas al horno", description: "El truco para que nunca más te queden secas." },
-    { id: 'tosta-de-pollo-a-limon', title: "Tosta de pollo a limón", description: "La cena que te salva la vida." },
-    { id: 'pollo-caprese-de-supermercado', title: "Pollo Caprese de Supermercado", description: "El clásico italiano, ahora sin complicaciones." },
-    { id: 'ensalada-cesar-con-pollo-crujiente', title: "Ensalada César con pollo crujiente", description: "Un clásico que nunca falla." },
-    { id: 'tacos-de-carnitas', title: "Tacos de carnitas", description: "Sabor a México en tu cocina." },
-    { id: 'cafe-dalgona', title: "Café Dalgona", description: "El café que revolucionó internet." },
-    { id: 'cloud-bread', title: "Cloud Bread", description: "El pan más esponjoso que has probado." },
-    { id: 'tarta-de-queso-la-vina', title: "Tarta de queso La Viña", description: "Cremosa, fácil y deliciosa." },
-    { id: 'mug-cake-de-chocolate', title: "Mug-cake de chocolate", description: "Tu postre en 2 minutos." },
-    { id: 'brownies-de-aguacate', title: "Brownies de aguacate", description: "El postre saludable que te sorprenderá." },
-];
+import { allRecipes } from '@/lib/recipes';
 
 const RecipeSearchInputSchema = z.object({
   query: z.string().describe('La consulta de búsqueda del usuario. Puede contener erratas o faltas de ortografía.'),

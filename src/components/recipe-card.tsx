@@ -3,16 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import type { Recipe } from '@/lib/recipes';
 
-export interface Recipe {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  tags?: string[];
-  href?: string;
-  dataAiHint?: string;
-}
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -47,5 +39,3 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     </Link>
   );
 }
-
-    

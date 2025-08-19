@@ -6,7 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { RecipeCard, Recipe } from "@/components/recipe-card";
+import { RecipeCard } from "@/components/recipe-card";
+import type { Recipe } from '@/lib/recipes';
 
 export default function FavoritesPage() {
   const [favoriteRecipes, setFavoriteRecipes] = useState<Recipe[]>([]);
@@ -65,5 +66,3 @@ export default function FavoritesPage() {
     </div>
   );
 }
-
-    
