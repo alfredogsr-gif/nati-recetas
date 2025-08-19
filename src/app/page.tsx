@@ -1,10 +1,13 @@
 
+'use client';
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, Dices, Sparkles, Flame, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Dices, Sparkles, Flame, Search, MessageSquareQuote } from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
 import { Input } from "@/components/ui/input";
+import { useEffect, useState } from "react";
 
 const mainFeatures = [
   {
@@ -21,6 +24,23 @@ const mainFeatures = [
     icon: <Dices className="w-8 h-8 text-primary" />,
     dataAiHint: "food roulette"
   },
+];
+
+const natiQuotes = [
+    "Advertencia: hoy la cocina echa chispas.",
+    "Si la vida te da limones, pide sal y tequila.",
+    "No cuento calorías, cuento recuerdos.",
+    "Mi cocina es un caos, pero un caos delicioso.",
+    "Cocinar es mi superpoder secreto. El otro es encontrar sitio para más tuppers.",
+    "La vida es corta. Relame el plato.",
+    "Sigue tus sueños. O la receta, que para el caso es lo mismo.",
+    "La única regla en mi cocina es que si se cae al suelo, la regla de los 5 segundos se alarga a 10.",
+    "El chocolate no hace preguntas tontas, el chocolate entiende.",
+    "Cocino con vino. A veces, incluso se lo echo a la comida.",
+    "No dejes para mañana lo que te puedes comer hoy. Y pasado. Y al otro.",
+    "¿Mi estado sentimental? En una relación seria con esta receta.",
+    "Que se te queme el agua es opcional. Hoy no, por favor.",
+    "La paciencia es una virtud. Sobre todo cuando esperas que se enfríe la tarta."
 ];
 
 const recipeSections = [
@@ -51,6 +71,13 @@ const recipeSections = [
 ]
 
 export default function Home() {
+  const [randomQuote, setRandomQuote] = useState('');
+
+  useEffect(() => {
+    // This runs only on the client, after hydration
+    setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
+  }, []);
+
   return (
     <div className="animate-fade-in-up space-y-8">
       {/* Welcome and Search */}
@@ -95,6 +122,19 @@ export default function Home() {
           </Link>
         ))}
       </div>
+      
+      {/* Nati's Quote of the day */}
+      {randomQuote && (
+        <Card className="bg-muted/50 border-primary/20 border-dashed shadow-none">
+          <CardContent className="p-6 flex items-center gap-6">
+            <MessageSquareQuote className="w-12 h-12 text-primary/80 shrink-0" />
+            <div>
+              <p className="font-semibold text-foreground text-lg">"{randomQuote}"</p>
+              <p className="text-sm text-muted-foreground mt-1">- Nati Recetas Caseras</p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Recipe Sections */}
       {recipeSections.map((section) => (
@@ -118,3 +158,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
