@@ -39,18 +39,18 @@ export default function AppHeader() {
       <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
             <Logo />
-            <span className="text-xl font-bold hidden sm:inline-block">
+            <span className="text-xl font-bold hidden md:inline-block">
               Nati Recetas
             </span>
           </Link>
       </div>
       
-      <div className="hidden md:flex items-center justify-center gap-2">
-          <span className="relative flex h-3 w-3 mr-2">
+      <div className="flex items-center justify-center gap-1 text-center">
+          <span className="relative flex h-3 w-3 mr-1">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
           </span>
-         <span className="text-sm text-muted-foreground text-center">
+         <span className="text-xs text-muted-foreground hidden sm:inline">
             {youtubePhrase}
          </span>
          <Button variant="ghost" size="icon" asChild>
@@ -66,4 +66,3 @@ export default function AppHeader() {
     </header>
   );
 }
-
