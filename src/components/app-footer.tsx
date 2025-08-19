@@ -2,8 +2,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Youtube, Instagram, Globe } from 'lucide-react';
-import { Button } from './ui/button';
+import { Youtube, Instagram, Globe, Facebook } from 'lucide-react';
+import { Card, CardContent } from './ui/card';
 
 const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -24,31 +24,36 @@ export default function AppFooter() {
     const currentYear = new Date().getFullYear();
 
     const socialLinks = [
-        { name: 'Website', href: 'https://natirecetascaseras.com', icon: <Globe className="h-6 w-6" /> },
-        { name: 'YouTube', href: 'https://youtube.com', icon: <Youtube className="h-6 w-6" /> },
-        { name: 'Instagram', href: 'https://instagram.com', icon: <Instagram className="h-6 w-6" /> },
-        { name: 'TikTok', href: 'https://tiktok.com', icon: <TikTokIcon className="h-6 w-6 fill-current" /> },
+        { name: 'Website', href: 'https://natirecetascaseras.com', icon: <Globe className="h-8 w-8 text-primary" />, phrase: "Mi casa digital" },
+        { name: 'YouTube', href: 'https://www.youtube.com/@natirecetascaseras', icon: <Youtube className="h-8 w-8 text-primary" />, phrase: "Recetas en movimiento" },
+        { name: 'Instagram', href: 'https://www.instagram.com/natirecetas/', icon: <Instagram className="h-8 w-8 text-primary" />, phrase: "Fotos que dan hambre" },
+        { name: 'TikTok', href: 'https://www.tiktok.com/@natirecetas?is_from_webapp=1&sender_device=pc', icon: <TikTokIcon className="h-8 w-8 fill-primary" />, phrase: "Cocina en 60 segundos" },
+        { name: 'Facebook', href: 'https://www.facebook.com/Natirecetascaseras', icon: <Facebook className="h-8 w-8 text-primary" />, phrase: "El salseo del día" },
     ]
 
     return (
-        <footer className="bg-muted/50 text-muted-foreground mt-auto py-8 px-4 md:px-6 no-print hidden md:block">
-            <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="text-center md:text-left">
-                    <p className="font-semibold text-foreground">Nati Recetas Caseras</p>
-                    <p className="text-sm">Creada con amor por Nati</p>
+        <footer className="bg-muted/50 text-muted-foreground mt-auto py-12 px-4 md:px-6 no-print hidden md:block">
+            <div className="container mx-auto text-center">
+                 <div className="mb-8">
+                    <h3 className="text-2xl font-bold text-foreground">¿Hablamos?</h3>
+                    <p>Me encontrarás en mis redes, ¡donde siempre se está cociendo algo!</p>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
                     {socialLinks.map(link => (
-                         <Button key={link.name} variant="ghost" size="icon" asChild>
-                            <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
-                                {link.icon}
-                            </a>
-                        </Button>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer" key={link.name} className="group">
+                            <Card className="bg-card hover:bg-accent hover:border-primary/30 transition-all duration-300 transform hover:-translate-y-1">
+                                <CardContent className="p-6 flex flex-col items-center justify-center gap-3">
+                                    {link.icon}
+                                    <span className="font-semibold text-foreground">{link.name}</span>
+                                    <p className="text-sm text-muted-foreground">{link.phrase}</p>
+                                </CardContent>
+                            </Card>
+                        </a>
                     ))}
                 </div>
-                 <div className="text-center md:text-right text-sm">
-                    <p>&copy; {currentYear} Nati Recetas Caseras.</p>
-                    <p>Todos los derechos reservados.</p>
+                 <div className="text-center md:text-center text-sm">
+                    <p className="font-semibold text-foreground mb-1">Nati Recetas Caseras</p>
+                    <p>&copy; {currentYear} Creada con amor por Nati. Todos los derechos reservados.</p>
                 </div>
             </div>
         </footer>
