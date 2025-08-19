@@ -32,7 +32,7 @@ const displayedPrizes: Prize[] = [
     allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado')!,
     allRecipes.find(r => r.id === 'cafe-dalgona')!,
     allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon')!,
-].map(p => ({ ...p, name: p.title }));
+].filter(Boolean).map(p => ({ ...p, name: p.title }));
 
 
 const segmentColors = [
@@ -62,9 +62,9 @@ export default function RoulettePage() {
     const prizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[prizeIndex];
 
-    const fullRotations = Math.floor(Math.random() * 3) + 5; 
+    const fullRotations = Math.floor(Math.random() * 4) + 4; // Entre 4 y 7 vueltas
     const prizeAngle = 360 / displayedPrizes.length * prizeIndex;
-    const randomOffsetInSegment = Math.random() * (360 / displayedPrizes.length - 20) + 10;
+    const randomOffsetInSegment = Math.random() * (360 / displayedPrizes.length - 10) + 5;
     
     const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
     
@@ -73,7 +73,7 @@ export default function RoulettePage() {
     setTimeout(() => {
       setSelectedPrize(prize);
 
-      if ('isStoreItem' in prize) {
+      if ('isStoreItem' in prize && prize.isStoreItem === false) { // Es un ebook de regalo
         const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
         if (!myEbookIds.includes(prize.id)) {
             myEbookIds.push(prize.id);
@@ -125,7 +125,7 @@ export default function RoulettePage() {
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transitionDuration: isSpinning ? '8s' : '0s',
-                transitionTimingFunction: 'cubic-bezier(0.1, 0.5, 0.2, 1)',
+                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
                 background: `conic-gradient(
                   from -${segmentAngle / 2}deg,
                   ${Array.from({ length: numSegments }).map((_, i) => 
@@ -135,27 +135,7 @@ export default function RoulettePage() {
                 boxShadow: '0 10px 25px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.25)'
               }}
             >
-              {displayedPrizes.map((prize, i) => {
-                const angle = i * segmentAngle;
-                const textRadius = 110; // Adjust this value if the size of the roulette changes
-                return (
-                    <div
-                        key={i}
-                        className="absolute top-0 left-0 w-full h-full"
-                        style={{ transform: `rotate(${angle}deg)`}}
-                    >
-                        <div 
-                           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] text-center text-white font-bold text-xs uppercase"
-                           style={{ 
-                             transform: `translateY(-${textRadius}px) rotate(${segmentAngle / 2}deg)`,
-                             filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))'
-                            }}
-                        >
-                            {prize.name.split(' ').slice(0, 3).join(' ')}
-                        </div>
-                    </div>
-                )
-              })}
+             {/* No icons or text here */}
             </div>
             
              <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
@@ -199,4 +179,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
