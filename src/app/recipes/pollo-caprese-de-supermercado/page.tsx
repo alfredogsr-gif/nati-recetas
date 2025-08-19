@@ -5,11 +5,13 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles, Wand2, Lightbulb } from 'lucide-react';
+import { ChefHat, Flame, Salad, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCross, CheckSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 const recipeInfo = {
   title: "Pollo Caprese de Supermercado",
@@ -25,6 +27,26 @@ const recipeInfo = {
     "1 cucharadita de miel (la que tengas a mano)"
   ]
 };
+
+const RecipeInfoBadges = () => (
+    <div className="flex flex-wrap items-center gap-4 my-6">
+        <div className="flex items-center gap-2 text-muted-foreground">
+            <Clock className="w-5 h-5 text-primary" />
+            <span>30 min</span>
+        </div>
+        <Separator orientation="vertical" className="h-6" />
+        <div className="flex items-center gap-2 text-muted-foreground">
+            <Award className="w-5 h-5 text-primary" />
+            <span>Fácil</span>
+        </div>
+        <Separator orientation="vertical" className="h-6" />
+        <div className="flex items-center gap-2 text-muted-foreground">
+            <Users className="w-5 h-5 text-primary" />
+            <span>4 personas</span>
+        </div>
+    </div>
+);
+
 
 export default function RecipePage() {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
@@ -77,25 +99,24 @@ export default function RecipePage() {
         </div>
 
         <CardContent className="p-6 md:p-8 lg:p-10">
-            <div className="flex flex-wrap gap-4 mb-8">
-                <Badge variant="secondary" className="px-4 py-2 text-base rounded-lg">
-                    <Award className="w-4 h-4 mr-2" /> Fácil
-                </Badge>
-                <Badge variant="secondary" className="px-4 py-2 text-base rounded-lg">
-                    <Clock className="w-4 h-4 mr-2" /> 30 min
-                </Badge>
-            </div>
-            <div className="prose prose-lg max-w-none text-foreground">
-                <p className="lead text-xl mb-8 text-muted-foreground">
+             <div className="prose prose-lg max-w-none text-foreground">
+                <p className="lead text-xl mb-4 text-muted-foreground">
                     ✨ Olvídate de complicaciones: este Pollo Caprese se hace con ingredientes que encuentras en cualquier supermercado y sigue siendo un plato elegante y sabroso. Jugoso por dentro, dorado por fuera, con tomate, mozzarella y albahaca fresca… y ese toque dulce de balsámico que hace que quieras mojar pan sin parar.
                 </p>
 
-                <div className="grid md:grid-cols-5 gap-8">
+                <RecipeInfoBadges />
+                
+                <Separator className="my-8" />
+
+                <div className="grid md:grid-cols-5 gap-12">
                     <div className="md:col-span-2">
-                        <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><ChefHat className="text-primary" />Ingredientes (para 4 personas)</h2>
-                        <ul className="space-y-3 list-disc pl-5">
+                        <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><CheckSquare className="text-primary" />Ingredientes</h2>
+                        <ul className="space-y-4">
                           {recipeInfo.ingredients.map((ingredient, index) => (
-                            <li key={index}>{ingredient}</li>
+                            <li key={index} className="flex items-center">
+                                <Checkbox id={`ingredient-${index}`} className="mr-3 w-5 h-5"/>
+                                <Label htmlFor={`ingredient-${index}`} className="text-base leading-snug">{ingredient}</Label>
+                            </li>
                           ))}
                         </ul>
                     </div>
@@ -126,14 +147,14 @@ export default function RecipePage() {
 
                 <Separator className="my-8" />
                 
-                <div className="grid md:grid-cols-2 gap-8 mb-8">
-                     <div>
-                        <h3 className="text-xl font-bold mb-3">Truquito de Nati 😉</h3>
+                <div className="space-y-8">
+                     <div className="p-6 rounded-2xl border border-dashed border-primary/30 bg-primary/5">
+                        <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><Lightbulb className="text-primary"/>Truquito de Nati 😉</h3>
                         <p className="text-muted-foreground">Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.</p>
                      </div>
-                     <div>
-                        <h3 className="text-xl font-bold mb-3">Sugerencias de acompañamiento</h3>
-                        <div className="flex flex-wrap gap-4">
+                     <div className="p-6 rounded-2xl border border-dashed border-secondary-foreground/20 bg-secondary/20">
+                        <h3 className="text-xl font-bold mb-3 flex items-center gap-2"><UtensilsCross className="text-secondary-foreground/80"/>Sugerencias de acompañamiento</h3>
+                        <div className="flex flex-wrap gap-3">
                             <Badge variant="outline" className="px-4 py-2 text-sm">Pan rústico para mojar</Badge>
                             <Badge variant="outline" className="px-4 py-2 text-sm">Ensalada verde rápida</Badge>
                             <Badge variant="outline" className="px-4 py-2 text-sm">Arroz o quinoa</Badge>
@@ -197,3 +218,5 @@ export default function RecipePage() {
     </div>
   );
 }
+
+    
