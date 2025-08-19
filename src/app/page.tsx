@@ -1,35 +1,36 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Dices, Flame, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from 'next/link';
+import Image from 'next/image';
 
 const features = [
   {
     title: "Virales",
-    description: "Las recetas más populares y recomendadas del momento.",
-    icon: <Flame className="w-8 h-8 text-primary" />,
+    description: "Las recetas más populares del momento.",
     href: "#",
-    hint: "popular food",
+    image: "https://placehold.co/600x400.png",
+    dataAiHint: "popular food",
   },
   {
     title: "Caja Mágica",
-    description: "Recetas sorpresa según tus gustos e ingredientes.",
-    icon: <Sparkles className="w-8 h-8 text-primary" />,
+    description: "Recetas sorpresa según tus gustos.",
     href: "#",
-    hint: "mystery box",
+    image: "https://placehold.co/600x400.png",
+    dataAiHint: "mystery box",
   },
   {
     title: "Ruleta",
-    description: "Deja que el azar elija tu próxima deliciosa comida.",
-    icon: <Dices className="w-8 h-8 text-primary" />,
+    description: "Deja que el azar elija por ti.",
     href: "#",
-    hint: "food roulette",
+    image: "https://placehold.co/600x400.png",
+    dataAiHint: "food roulette",
   },
   {
     title: "1000 Libros",
-    description: "Colección de recetas y tips de nuestros mejores chefs.",
-    icon: <BookOpen className="w-8 h-8 text-primary" />,
+    description: "Colección de nuestros mejores chefs.",
     href: "#",
-    hint: "recipe book",
+    image: "https://placehold.co/600x400.png",
+    dataAiHint: "recipe book",
   },
 ];
 
@@ -39,19 +40,27 @@ export default function Home() {
       <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Bienvenido a Recetas Mágicas</h1>
       <p className="text-muted-foreground mb-8">Descubre tu próxima aventura culinaria.</p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {features.map((feature) => (
           <Link href={feature.href} key={feature.title} className="group">
-            <Card className="h-full bg-card hover:bg-accent/50 transition-colors duration-300 shadow-md hover:shadow-xl rounded-2xl border-transparent hover:border-primary/20">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <div className="flex items-center gap-4">
-                  {feature.icon}
-                  <CardTitle className="text-2xl font-headline font-semibold text-card-foreground">{feature.title}</CardTitle>
+            <Card className="h-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+              <div className="relative h-48 w-full">
+                <Image 
+                  src={feature.image} 
+                  alt={feature.title} 
+                  layout="fill" 
+                  objectFit="cover"
+                  data-ai-hint={feature.dataAiHint}
+                  className="transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-0 left-0 p-4">
+                  <h3 className="text-2xl font-bold text-white">{feature.title}</h3>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-1" />
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base text-muted-foreground">{feature.description}</CardDescription>
+                <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-white/80 group-hover:text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+              <CardContent className="p-4 bg-card">
+                <p className="text-muted-foreground">{feature.description}</p>
               </CardContent>
             </Card>
           </Link>
