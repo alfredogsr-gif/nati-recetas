@@ -54,21 +54,30 @@ export default function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={isActive('/')}>
-              <Link href="/"><Home /><span>Inicio</span></Link>
+              <Link href="/">
+                <Home />
+                <span>Inicio</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Collapsible open={categoriesOpen} onOpenChange={setCategoriesOpen}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton isActive={isCategoryActive()} className="justify-between">
-                  <div className="flex items-center gap-2"><LayoutGrid /><span>Categorías</span></div>
+                    <div className="flex items-center gap-2">
+                        <LayoutGrid />
+                        <span>Categorías</span>
+                    </div>
                   <ChevronDown className={`h-4 w-4 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`} />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
               <CollapsibleContent className="pl-8 py-1 space-y-1 group-data-[collapsible=icon]:hidden">
                 {categories.map((category) => (
                   <SidebarMenuButton key={category.name} asChild isActive={isActive(category.href)} size="sm" variant="ghost">
-                    <Link href={category.href}>{category.icon}<span>{category.name}</span></Link>
+                    <Link href={category.href}>
+                        {category.icon}
+                        <span>{category.name}</span>
+                    </Link>
                   </SidebarMenuButton>
                 ))}
               </CollapsibleContent>
@@ -76,12 +85,18 @@ export default function AppSidebar() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={isActive('/favorites')}>
-              <Link href="/favorites"><Heart /><span>Favoritos</span></Link>
+              <Link href="/favorites">
+                <Heart />
+                <span>Favoritos</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={isActive('/shopping-list')}>
-              <Link href="/shopping-list"><ShoppingCart /><span>Lista de la compra</span></Link>
+                <Link href="/shopping-list">
+                    <ShoppingCart />
+                    <span>Lista de la compra</span>
+                </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -90,12 +105,18 @@ export default function AppSidebar() {
          <SidebarMenu>
             <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><Youtube /><span>Canal de YouTube</span></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                        <Youtube />
+                        <span>Canal de YouTube</span>
+                    </a>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={isActive('/add-recipe')}>
-                    <Link href="/add-recipe"><PlusCircle /><span>Añadir receta</span></Link>
+                    <Link href="/add-recipe">
+                        <PlusCircle />
+                        <span>Añadir receta</span>
+                    </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
          </SidebarMenu>
