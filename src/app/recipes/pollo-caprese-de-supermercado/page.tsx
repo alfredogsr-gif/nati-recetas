@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -36,6 +36,16 @@ const recipeInfo = {
   ]
 };
 
+const natiQuotes = [
+    "Advertencia: hoy la cocina echa chispas.",
+    "Si la vida te da limones, pide sal y tequila.",
+    "No cuento calorías, cuento recuerdos.",
+    "Mi cocina es un caos, pero un caos delicioso.",
+    "Cocinar es mi superpoder secreto. El otro es encontrar sitio para más tuppers.",
+    "La vida es corta. Relame el plato.",
+    "Sigue tus sueños. O la receta, que para el caso es lo mismo.",
+];
+
 const RecipeInfoBadges = () => (
     <div className="flex flex-wrap items-center gap-4 my-6">
         <div className="flex items-center gap-2 text-muted-foreground">
@@ -61,7 +71,13 @@ export default function RecipePage() {
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checkedIngredients, setCheckedIngredients] = useState<Set<string>>(new Set());
+  const [randomQuote, setRandomQuote] = useState('');
   const { toast } = useToast();
+
+  useEffect(() => {
+    // This runs only on the client, after hydration, to avoid mismatch
+    setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
+  }, []);
 
   const handleIngredientCheck = (ingredient: string, checked: boolean) => {
     const newCheckedIngredients = new Set(checkedIngredients);
@@ -231,6 +247,14 @@ export default function RecipePage() {
                                 data-ai-hint="chicken caprese ingredients"
                             />
                         </div>
+
+                        {randomQuote && (
+                           <div className="p-4 rounded-2xl border border-dashed border-accent/50 bg-accent/20 mb-6 flex items-start gap-4 no-print">
+                              <Sparkles className="w-10 h-10 text-accent-foreground/70 shrink-0 mt-1" />
+                              <p className="text-accent-foreground/90 italic">"{randomQuote}"</p>
+                           </div>
+                        )}
+
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Flame className="text-primary" />Paso a paso (a lo Nati, con gracia)</h2>
                         <ol className="space-y-4 list-decimal pl-5">
                             <li><strong>Prepara el pollo:</strong> Salpimienta las pechugas y míralas con orgullo. Este es tu lienzo, ¡así que dale amor!</li>
