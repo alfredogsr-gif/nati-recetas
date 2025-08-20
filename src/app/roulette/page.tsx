@@ -83,7 +83,7 @@ export default function RoulettePage() {
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
             {/* The spinner arrow */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
-              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-foreground"></div>
+              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
 
             {/* The roulette wheel itself */}
@@ -147,7 +147,7 @@ export default function RoulettePage() {
       {selectedPrize && !isSpinning && (
          <div className="mt-12 w-full max-w-md animate-fade-in-up">
             <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-                ¡La receta elegida es...!
+                ¡El premio elegido es...!
             </h2>
             {selectedPrize.type === 'recipe' ? (
                 <RecipeCard recipe={selectedPrize} />
@@ -159,4 +159,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
