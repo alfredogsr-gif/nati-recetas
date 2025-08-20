@@ -19,12 +19,6 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'natirecetascaseras.wordpress.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'i.imgur.com',
         port: '',
         pathname: '/**',
@@ -32,6 +26,12 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'natirecetascaseras.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'natirecetascaseras.wordpress.com',
         port: '',
         pathname: '/**',
       },
@@ -44,3 +44,5 @@ export default nextConfig;
     
 
     
+
+
