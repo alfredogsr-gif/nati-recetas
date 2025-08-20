@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { RecipeCard } from '@/components/recipe-card';
 import { NatiSignature } from '@/components/nati-signature';
 import type { Recipe } from '@/lib/recipes';
+import type { ShoppingListItem } from '@/lib/shopping';
 
 const recipe = {
   id: 'pollo-caprese-de-supermercado',
@@ -179,13 +180,28 @@ export default function RecipePage() {
   };
 
   const handleAddToShoppingList = () => {
-    const currentList: string[] = JSON.parse(localStorage.getItem('shoppingList') || '[]');
-    const newList = new Set([...currentList, ...Array.from(checkedIngredients)]);
-    localStorage.setItem('shoppingList', JSON.stringify(Array.from(newList)));
+    const currentList: Record<string, ShoppingListItem> = JSON.parse(localStorage.getItem('shoppingList') || '{}');
+    const ingredientsToAdd = Array.from(checkedIngredients);
+
+    if (currentList[recipe.id]) {
+      // Merge new ingredients with existing ones, avoiding duplicates
+      const existingIngredients = currentList[recipe.id].ingredients;
+      const newIngredients = new Set([...existingIngredients, ...ingredientsToAdd]);
+      currentList[recipe.id].ingredients = Array.from(newIngredients);
+    } else {
+      // Add a new entry for the recipe
+      currentList[recipe.id] = {
+        recipeId: recipe.id,
+        recipeTitle: recipe.title,
+        ingredients: ingredientsToAdd,
+      };
+    }
+    
+    localStorage.setItem('shoppingList', JSON.stringify(currentList));
     
     toast({
       title: "¡Éxito!",
-      description: `${checkedIngredients.size} ingrediente(s) añadido(s) a tu lista de la compra.`,
+      description: `${ingredientsToAdd.length} ingrediente(s) añadido(s) a tu lista de la compra.`,
     });
 
     setCheckedIngredients(new Set()); // Clear selection after adding
@@ -325,7 +341,7 @@ export default function RecipePage() {
                           className="mt-6 w-full no-print"
                         >
                           <ShoppingCart className="mr-2 h-4 w-4" />
-                          Añadir a la lista de la compra ({checkedIngredients.size})
+                          Añadir a la lista ({checkedIngredients.size})
                         </Button>
 
                          {recipe.image2 && (

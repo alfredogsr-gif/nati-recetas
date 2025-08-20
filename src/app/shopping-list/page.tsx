@@ -3,16 +3,18 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShoppingCart, Trash2 } from "lucide-react";
+import { ShoppingCart, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
+import type { ShoppingListItem } from "@/lib/shopping";
 
 export default function ShoppingListPage() {
-  const [shoppingList, setShoppingList] = useState<string[]>([]);
-  const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
+  const [shoppingList, setShoppingList] = useState<Record<string, ShoppingListItem>>({});
+  const [checkedItems, setCheckedItems] = useState<Record<string, Set<string>>>({});
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -21,29 +23,67 @@ export default function ShoppingListPage() {
     if (storedList) {
       setShoppingList(JSON.parse(storedList));
     }
+    // Initialize checked items from localStorage or as empty
+    const storedChecked = localStorage.getItem('shoppingListChecked');
+    if (storedChecked) {
+      const parsed = JSON.parse(storedChecked);
+      // Revive Sets from arrays
+      Object.keys(parsed).forEach(key => {
+        parsed[key] = new Set(parsed[key]);
+      });
+      setCheckedItems(parsed);
+    }
   }, []);
+
+  const saveCheckedItems = (newCheckedState: Record<string, Set<string>>) => {
+      const serializable = {};
+      Object.keys(newCheckedState).forEach(key => {
+        serializable[key] = Array.from(newCheckedState[key]);
+      });
+      localStorage.setItem('shoppingListChecked', JSON.stringify(serializable));
+  }
 
   const handleClearList = () => {
     localStorage.removeItem('shoppingList');
-    setShoppingList([]);
-    setCheckedItems(new Set());
+    localStorage.removeItem('shoppingListChecked');
+    setShoppingList({});
+    setCheckedItems({});
   };
 
-  const handleToggleItem = (item: string) => {
-    const newCheckedItems = new Set(checkedItems);
-    if (newCheckedItems.has(item)) {
-      newCheckedItems.delete(item);
+  const handleClearRecipe = (recipeId: string) => {
+    const newList = { ...shoppingList };
+    delete newList[recipeId];
+    setShoppingList(newList);
+    localStorage.setItem('shoppingList', JSON.stringify(newList));
+
+    const newChecked = { ...checkedItems };
+    delete newChecked[recipeId];
+    setCheckedItems(newChecked);
+    saveCheckedItems(newChecked);
+  }
+
+  const handleToggleItem = (recipeId: string, item: string) => {
+    const newCheckedItems = { ...checkedItems };
+    const recipeCheckedItems = new Set(newCheckedItems[recipeId] || []);
+
+    if (recipeCheckedItems.has(item)) {
+      recipeCheckedItems.delete(item);
     } else {
-      newCheckedItems.add(item);
+      recipeCheckedItems.add(item);
     }
+    
+    newCheckedItems[recipeId] = recipeCheckedItems;
     setCheckedItems(newCheckedItems);
+    saveCheckedItems(newCheckedItems);
   };
-
+  
   if (!mounted) {
     return null; // or a loading skeleton
   }
 
-  if (shoppingList.length === 0) {
+  const listItems = Object.values(shoppingList);
+
+  if (listItems.length === 0) {
     return (
       <div className="flex justify-center items-center h-full">
         <Card className="w-full max-w-md text-center shadow-lg rounded-2xl">
@@ -83,37 +123,48 @@ export default function ShoppingListPage() {
                 <CardDescription>Aquí tienes todo lo que necesitas.</CardDescription>
               </div>
             </div>
-            <Button variant="ghost" size="icon" onClick={handleClearList}>
-              <Trash2 className="h-5 w-5 text-muted-foreground" />
-              <span className="sr-only">Vaciar lista</span>
+            <Button variant="outline" size="sm" onClick={handleClearList}>
+              <Trash2 className="h-4 w-4 mr-2" />
+              Vaciar todo
             </Button>
           </div>
         </CardHeader>
-        <CardContent>
-          <ul className="space-y-4">
-            {shoppingList.map((item, index) => {
-              const isChecked = checkedItems.has(item);
-              return (
-                 <li key={index} className="flex items-center p-3 rounded-lg bg-muted/50">
-                    <Checkbox 
-                      id={`item-${index}`} 
-                      className="mr-4 w-5 h-5"
-                      checked={isChecked}
-                      onCheckedChange={() => handleToggleItem(item)}
-                    />
-                    <Label 
-                      htmlFor={`item-${index}`} 
-                      className={cn(
-                        "text-base leading-snug transition-all",
-                        isChecked && "line-through text-muted-foreground"
-                      )}
-                    >
-                      {item}
-                    </Label>
-                </li>
-              );
-            })}
-          </ul>
+        <CardContent className="space-y-6">
+            {listItems.map((recipeItem) => (
+                <div key={recipeItem.recipeId} className="p-4 border rounded-xl">
+                    <div className="flex justify-between items-center mb-4">
+                        <h3 className="font-bold text-lg text-primary">{recipeItem.recipeTitle}</h3>
+                        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleClearRecipe(recipeItem.recipeId)}>
+                            <X className="h-4 w-4 text-muted-foreground" />
+                            <span className="sr-only">Eliminar receta</span>
+                        </Button>
+                    </div>
+                    <ul className="space-y-3">
+                        {recipeItem.ingredients.map((item, index) => {
+                        const isChecked = checkedItems[recipeItem.recipeId]?.has(item) || false;
+                        return (
+                            <li key={index} className="flex items-center p-2 rounded-lg bg-muted/30">
+                                <Checkbox 
+                                id={`${recipeItem.recipeId}-${index}`} 
+                                className="mr-4 w-5 h-5"
+                                checked={isChecked}
+                                onCheckedChange={() => handleToggleItem(recipeItem.recipeId, item)}
+                                />
+                                <Label 
+                                htmlFor={`${recipeItem.recipeId}-${index}`} 
+                                className={cn(
+                                    "text-base leading-snug transition-all",
+                                    isChecked && "line-through text-muted-foreground"
+                                )}
+                                >
+                                {item}
+                                </Label>
+                            </li>
+                        );
+                        })}
+                    </ul>
+                </div>
+            ))}
         </CardContent>
       </Card>
     </div>
