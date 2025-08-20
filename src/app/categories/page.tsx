@@ -16,8 +16,8 @@ const categories = [
     icon: <Zap className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "quick pasta dish",
-    newRecipes: 3,
-    totalRecipes: 3,
+    newRecipes: 1,
+    totalRecipes: 1,
     href: "/categories/facil"
   },
   {
@@ -26,8 +26,8 @@ const categories = [
     icon: <HeartPulse className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "healthy quinoa salad",
-    newRecipes: 2,
-    totalRecipes: 2,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/saludable"
   },
   {
@@ -36,8 +36,8 @@ const categories = [
     icon: <IceCream className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "chocolate lava cake",
-    newRecipes: 3,
-    totalRecipes: 3,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/postre"
   },
   {
@@ -46,8 +46,8 @@ const categories = [
     icon: <Globe className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "thai green curry",
-    newRecipes: 2,
-    totalRecipes: 2,
+    newRecipes: 1,
+    totalRecipes: 1,
     href: "/categories/cocina-italiana"
   },
   {
@@ -56,8 +56,8 @@ const categories = [
     icon: <Vegan className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "vegan lentil soup",
-    newRecipes: 1,
-    totalRecipes: 1,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/vegano"
   },
   {
@@ -66,8 +66,8 @@ const categories = [
     icon: <WheatOff className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "gluten free bread",
-    newRecipes: 1,
-    totalRecipes: 1,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/sin-gluten"
   },
   {
