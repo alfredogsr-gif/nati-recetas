@@ -19,7 +19,11 @@ export function RouletteIcon({ size = 'sm' }: RouletteIconProps) {
 
   return (
     <div
-      className={cn("rounded-full flex items-center justify-center shrink-0", wrapper, padding)}
+      className={cn(
+        "rounded-full flex items-center justify-center shrink-0 animate-spin-slow", 
+        wrapper, 
+        padding
+      )}
       style={{
         background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
       }}
