@@ -29,14 +29,18 @@ export default function ShoppingListPage() {
       const parsed = JSON.parse(storedChecked);
       // Revive Sets from arrays
       Object.keys(parsed).forEach(key => {
-        parsed[key] = new Set(parsed[key]);
+        if (Array.isArray(parsed[key])) {
+          parsed[key] = new Set(parsed[key]);
+        } else {
+          parsed[key] = new Set();
+        }
       });
       setCheckedItems(parsed);
     }
   }, []);
 
   const saveCheckedItems = (newCheckedState: Record<string, Set<string>>) => {
-      const serializable = {};
+      const serializable: Record<string, string[]> = {};
       Object.keys(newCheckedState).forEach(key => {
         serializable[key] = Array.from(newCheckedState[key]);
       });
