@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Zap, HeartPulse, IceCream, Globe, Vegan, WheatOff, CookingPot, DollarSign } from 'lucide-react';
+import { Zap, HeartPulse, IceCream, Globe, Vegan, WheatOff, CookingPot, DollarSign, Drumstick } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -11,14 +11,14 @@ import { ArrowRight } from 'lucide-react';
 
 const categories = [
   {
-    name: "Rápidas",
-    description: "Para cuando no tienes tiempo.",
-    icon: <Zap className="w-6 h-6 text-primary" />,
+    name: "Pollo",
+    description: "Recetas con el ingrediente estrella.",
+    icon: <Drumstick className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
-    dataAiHint: "quick pasta dish",
+    dataAiHint: "roast chicken",
     newRecipes: 1,
     totalRecipes: 1,
-    href: "/categories/facil"
+    href: "/categories/pollo"
   },
   {
     name: "Saludables",
