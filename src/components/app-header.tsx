@@ -38,7 +38,7 @@ export default function AppHeader() {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-shrink-0">
           <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
             <Menu className="h-6 w-6" />
             <span className="sr-only">Abrir Menú</span>
@@ -51,29 +51,21 @@ export default function AppHeader() {
           </Link>
       </div>
       
-      {/* Desktop YouTube Link */}
-      <div className="hidden md:flex flex-1 items-center justify-center gap-1 text-center px-2">
-          <span className="relative flex h-3 w-3 mr-1 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-          </span>
-         <span className="text-xs text-muted-foreground truncate">
-            {youtubePhrase}
-         </span>
-         <Button variant="ghost" size="icon" asChild className="shrink-0">
-            <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
-              <Youtube className="h-5 w-5 text-red-600" />
-            </a>
-         </Button>
+      {/* Centered YouTube Link - Visible on all devices */}
+      <div className="flex flex-1 items-center justify-center gap-1 text-center px-2 overflow-hidden">
+          <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
+            <span className="relative flex h-3 w-3 mr-1 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+            </span>
+            <span className="text-xs text-muted-foreground truncate">
+                {youtubePhrase}
+            </span>
+            <Youtube className="h-5 w-5 text-red-600 shrink-0" />
+          </a>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
-        {/* Mobile YouTube Link */}
-        <Button variant="ghost" size="icon" asChild className="md:hidden">
-            <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
-              <Youtube className="h-6 w-6 text-red-600" />
-            </a>
-        </Button>
+      <div className="flex items-center justify-end gap-2 flex-shrink-0">
         <ThemeToggle />
       </div>
     </header>
