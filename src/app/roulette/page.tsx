@@ -24,7 +24,7 @@ const rouletteColors = [
 ];
 
 const segmentAngle = 360 / prizePool.length;
-const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.map((_, index) => `${rouletteColors[index % rouletteColors.length]} ${index * segmentAngle}deg, ${rouletteColors[index % roulette_colors.length]} ${(index + 1) * segmentAngle}deg`).join(', ')})`;
+const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.map((_, index) => `${rouletteColors[index % rouletteColors.length]} ${index * segmentAngle}deg, ${rouletteColors[index % rouletteColors.length]} ${(index + 1) * segmentAngle}deg`).join(', ')})`;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
