@@ -85,6 +85,18 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
+                {/* Test Image */}
+                <div className="absolute w-full h-full" style={{transform: 'rotate(0deg)'}}>
+                    <div className="absolute w-full h-full flex justify-center items-start pt-6">
+                        <Image
+                            src={prizePool[0].image}
+                            alt={prizePool[0].title}
+                            width={70}
+                            height={70}
+                            className="object-cover rounded-md"
+                        />
+                    </div>
+                </div>
             </div>
             
             {/* Center button */}
