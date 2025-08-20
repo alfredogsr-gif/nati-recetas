@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight } from "lucide-react";
+import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight, Dices } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { useSidebar } from "@/hooks/use-sidebar";
@@ -13,7 +13,7 @@ const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
   { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
-  { href: "/roulette", label: "Ruleta", icon: "🎲" },
+  { href: "/roulette", label: "Ruleta", icon: Dices },
 ];
 
 const myKitchenNavItems = [
@@ -92,7 +92,7 @@ function SidebarNavGroup({ items, title, isSidebarOpen }: { items: any[], title:
                         )}
                     >
                          {typeof Icon === 'string' ? 
-                            <span className="h-6 w-6">{Icon}</span> : 
+                            <span className="h-6 w-6 text-xl flex items-center justify-center">{Icon}</span> : 
                             <Icon className="h-6 w-6" />
                         }
                         <span className={cn("ml-3 transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>{label}</span>

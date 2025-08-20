@@ -148,7 +148,7 @@ export default function RoulettePage() {
             {isRecipe(selectedPrize) ? (
                 <RecipeCard recipe={selectedPrize} />
             ) : (
-                <EbookCard ebook={selectedPrize} />
+                <EbookCard ebook={selectedPrize as Ebook} />
             )}
         </div>
       )}
