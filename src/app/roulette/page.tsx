@@ -82,9 +82,17 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
 
+  const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
+    const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
+    setStats(newStats);
+    try {
+      localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+    } catch (error) {
+      console.error("Failed to save stats to localStorage", error);
+    }
+  };
+
   useEffect(() => {
-    // Generate stats on client mount to avoid hydration mismatch
-    // And make them persistent and increasing
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -96,14 +104,12 @@ export default function RoulettePage() {
     const oneDay = 24 * 60 * 60 * 1000;
 
     if (storedStats.timestamp && (now - storedStats.timestamp < oneDay)) {
-        // Less than a day, increment slowly
-        const hoursPassed = (now - storedStats.timestamp) / (1000 * 60 * 60);
+        const hoursPassed = Math.max(1, (now - storedStats.timestamp) / (1000 * 60 * 60));
         storedStats.spins += Math.floor(Math.random() * 5 * hoursPassed);
         storedStats.prizes += Math.floor(Math.random() * 1 * hoursPassed);
         storedStats.visits += Math.floor(Math.random() * 10 * hoursPassed);
         setStats(storedStats);
     } else {
-        // First visit or more than a day ago, generate new base stats
         const newStats = {
             spins: 1400 + Math.floor(Math.random() * 200),
             prizes: 150 + Math.floor(Math.random() * 50),
@@ -111,7 +117,11 @@ export default function RoulettePage() {
             timestamp: now,
         };
         setStats(newStats);
-        localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+         try {
+            localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+        } catch (error) {
+             console.error("Failed to save initial stats to localStorage", error);
+        }
     }
     
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
@@ -139,6 +149,8 @@ export default function RoulettePage() {
     setTimeout(() => {
       setSelectedPrize(prize);
       setIsSpinning(false);
+      // Update stats when spin is finished
+      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits);
     }, 8000); 
   };
   
