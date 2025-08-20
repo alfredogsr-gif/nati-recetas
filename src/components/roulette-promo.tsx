@@ -35,11 +35,34 @@ export function RoulettePromo() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
 
   useEffect(() => {
-    setStats({
-      spins: 1400 + Math.floor(Math.random() * 200),
-      prizes: 150 + Math.floor(Math.random() * 50),
-      visits: 8000 + Math.floor(Math.random() * 1000),
-    });
+     let storedStats;
+    try {
+      storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
+    } catch (e) {
+      storedStats = {};
+    }
+
+    const now = Date.now();
+    const oneDay = 24 * 60 * 60 * 1000;
+
+    if (storedStats.timestamp && (now - storedStats.timestamp < oneDay)) {
+        // Less than a day, increment slowly based on time passed
+        const hoursPassed = (now - storedStats.timestamp) / (1000 * 60 * 60);
+        storedStats.spins += Math.floor(Math.random() * 5 * hoursPassed);
+        storedStats.prizes += Math.floor(Math.random() * 1 * hoursPassed);
+        storedStats.visits += Math.floor(Math.random() * 10 * hoursPassed);
+        setStats(storedStats);
+    } else {
+        // First visit or more than a day ago, generate new base stats
+        const newStats = {
+            spins: 1400 + Math.floor(Math.random() * 200),
+            prizes: 150 + Math.floor(Math.random() * 50),
+            visits: 8000 + Math.floor(Math.random() * 1000),
+            timestamp: now,
+        };
+        setStats(newStats);
+        localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+    }
   }, []);
 
   if (stats.visits === 0 || !prizeEbook) {
