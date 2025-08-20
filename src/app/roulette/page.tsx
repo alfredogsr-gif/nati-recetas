@@ -24,8 +24,6 @@ const rouletteColors = [
 ];
 
 const segmentAngle = 360 / prizePool.length;
-const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.map((_, index) => `${rouletteColors[index % rouletteColors.length]} ${index * segmentAngle}deg, ${rouletteColors[index % rouletteColors.length]} ${(index + 1) * segmentAngle}deg`).join(', ')})`;
-
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -77,20 +75,38 @@ export default function RoulettePage() {
             <div 
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner overflow-hidden" 
               style={{ 
-                background: conicGradient,
                 transform: `rotate(${rotation}deg)`,
                 transition: 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)',
               }}
             >
-               <div className="absolute top-0 left-1/2 -translate-x-1/2" style={{ transformOrigin: 'bottom center', transform: 'translateY(15%)'}}>
-                    <Image
-                      src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pizza-ruleta-2.png"
-                      alt="Pizza"
-                      width={50}
-                      height={50}
-                      className="object-contain"
-                    />
+              {prizePool.map((prize, index) => (
+                <div
+                  key={prize.id}
+                  className="absolute w-full h-full"
+                  style={{
+                    transform: `rotate(${segmentAngle * index}deg)`,
+                    clipPath: `polygon(50% 50%, 100% 0, 100% 100%)`,
+                  }}
+                >
+                  <div
+                    className="absolute w-full h-full"
+                    style={{
+                      transformOrigin: '0 0',
+                      transform: `rotate(${segmentAngle}deg) skewY(-${90 - segmentAngle}deg)`,
+                      background: rouletteColors[index % rouletteColors.length],
+                    }}
+                  />
+                   <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{transformOrigin: '100% 100%', transform:`translateX(50%) translateY(-5%) rotate(${-90 + segmentAngle/2}deg)`}}>
+                     <Image
+                        src={prize.image}
+                        alt={prize.title}
+                        width={60}
+                        height={60}
+                        className="object-cover rounded-full"
+                     />
+                   </div>
                 </div>
+              ))}
             </div>
             
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
@@ -128,3 +144,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
