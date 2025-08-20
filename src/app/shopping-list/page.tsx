@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Separator } from "@/components/ui/separator";
 import type { ShoppingListItem } from "@/lib/shopping";
 
 export default function ShoppingListPage() {
@@ -21,9 +20,17 @@ export default function ShoppingListPage() {
     setMounted(true);
     const storedList = localStorage.getItem('shoppingList');
     if (storedList) {
-      setShoppingList(JSON.parse(storedList));
+        try {
+            const parsedList = JSON.parse(storedList);
+            if (typeof parsedList === 'object' && parsedList !== null && !Array.isArray(parsedList)) {
+                setShoppingList(parsedList);
+            }
+        } catch (e) {
+            console.error("Failed to parse shopping list, clearing.", e);
+            localStorage.removeItem('shoppingList');
+        }
     }
-    // Initialize checked items from localStorage or as empty
+    
     const storedChecked = localStorage.getItem('shoppingListChecked');
     if (storedChecked) {
       const parsed = JSON.parse(storedChecked);

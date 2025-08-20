@@ -180,7 +180,21 @@ export default function RecipePage() {
   };
 
   const handleAddToShoppingList = () => {
-    const currentList: Record<string, ShoppingListItem> = JSON.parse(localStorage.getItem('shoppingList') || '{}');
+    let currentList: Record<string, ShoppingListItem> = {};
+    try {
+      const storedList = localStorage.getItem('shoppingList');
+      if (storedList) {
+        currentList = JSON.parse(storedList);
+        // Basic validation to ensure it's an object, not an array from a previous buggy version
+        if (Array.isArray(currentList)) {
+            currentList = {};
+        }
+      }
+    } catch (error) {
+        console.error("Could not parse shopping list from localStorage", error);
+        currentList = {};
+    }
+
     const ingredientsToAdd = Array.from(checkedIngredients);
     
     if (currentList[recipe.id]) {
