@@ -4,35 +4,12 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award, Pizza } from "lucide-react";
+import { Dices, Loader2 } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
-import { EbookCard } from '@/components/ebook-card';
 import type { Recipe } from '@/lib/recipes';
-import type { Ebook } from '@/lib/ebooks';
-import { allEbooks } from '@/lib/ebooks';
-import { useToast } from '@/hooks/use-toast';
-import Image from 'next/image';
 
-const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
-const pizzaPrize: Prize = {
-    id: 'pizza-night',
-    name: '¡Noche de Pizza!',
-    title: '¡Noche de Pizza!',
-    image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pizza-ruleta-2.png',
-    description: 'El destino ha hablado. Esta noche, las reglas las pones tú (y tu pizzería de confianza). ¡A disfrutar sin cocinar!',
-    tags: ['Premio', 'Pizza', 'Relax'],
-    href: '#',
-};
-
-
-type Prize = (Recipe | Ebook | typeof pizzaPrize) & { name: string };
-
-const prizePool: Prize[] = [
-    ...(allRecipes.map(r => ({...r, name: r.title}))),
-    ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : []),
-    pizzaPrize
-];
+const prizePool: Recipe[] = [...allRecipes];
 
 const rouletteColors = [
     '#fde047', // yellow-300
@@ -51,8 +28,7 @@ const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.ma
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
-  const { toast } = useToast();
+  const [selectedPrize, setSelectedPrize] = useState<Recipe | null>(null);
 
   const handleSpin = () => {
     if (isSpinning) return;
@@ -73,37 +49,9 @@ export default function RoulettePage() {
 
     setTimeout(() => {
       setSelectedPrize(prize);
-
-      if ('isStoreItem' in prize && prize.isStoreItem === false) { // Es un ebook de regalo
-        const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-        if (!myEbookIds.includes(prize.id)) {
-            myEbookIds.push(prize.id);
-            localStorage.setItem('myEbooks', JSON.stringify(myEbookIds));
-            toast({
-                title: "¡Premio conseguido!",
-                description: `El e-book "${prize.title}" se ha añadido a "Mis Libros".`,
-            });
-        } else {
-             toast({
-                title: "¡Qué suerte!",
-                description: `Ya tenías el e-book "${prize.title}", ¡así que has ganado una tirada extra!`,
-            });
-        }
-      }
-
       setIsSpinning(false);
     }, 8000); 
   };
-  
-  const isRecipe = (prize: Prize): prize is Recipe => {
-    return 'tags' in prize && !('isStoreItem' in prize) && prize.id !== 'pizza-night';
-  }
-  const isEbook = (prize: Prize): prize is Ebook => {
-    return 'isStoreItem' in prize;
-  }
-   const isPizza = (prize: Prize): prize is typeof pizzaPrize => {
-    return prize.id === 'pizza-night';
-  }
   
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
@@ -114,7 +62,7 @@ export default function RoulettePage() {
           </div>
           <CardTitle className="text-3xl font-bold">La Ruleta de Nati</CardTitle>
           <CardDescription className="text-lg text-muted-foreground px-4">
-            ¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti! Pulsa el botón y prepárate para una sorpresa deliciosa... ¡quizás con premio!
+            ¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti! Pulsa el botón y prepárate para una sorpresa deliciosa.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
@@ -161,13 +109,9 @@ export default function RoulettePage() {
       {selectedPrize && !isSpinning && (
          <div className="mt-12 w-full max-w-md animate-fade-in-up">
             <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-                {isRecipe(selectedPrize) && "¡La receta elegida es...!"}
-                {isEbook(selectedPrize) && <><Award className="text-primary w-6 h-6"/> ¡Has ganado un E-book!</>}
-                {isPizza(selectedPrize) && <><Pizza className="text-primary w-6 h-6"/> ¡El destino ha hablado!</>}
+                ¡La receta elegida es...!
             </h2>
-            {isRecipe(selectedPrize) && <RecipeCard recipe={selectedPrize} />}
-            {isEbook(selectedPrize) && <EbookCard ebook={selectedPrize} />}
-            {isPizza(selectedPrize) && <RecipeCard recipe={selectedPrize as Recipe} />}
+            <RecipeCard recipe={selectedPrize} />
         </div>
       )}
     </div>
