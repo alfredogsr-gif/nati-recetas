@@ -4,12 +4,23 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2 } from "lucide-react";
+import { Dices, Loader2, Gift } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
+import { EbookCard } from '@/components/ebook-card';
+import { prizeEbooks } from '@/lib/ebooks';
+import type { Ebook } from '@/lib/ebooks';
+import Image from 'next/image';
 
-const prizePool: Recipe[] = [...allRecipes].slice(0, 8); // Limit to 8 for visual clarity
+type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
+
+const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
+const ebookPrize: Prize = { ...prizeEbooks[0], type: 'ebook' };
+
+// Create a pool of 7 recipes and 1 ebook
+const prizePool: Prize[] = [...recipePrizes, ebookPrize];
+
 
 const rouletteColors = [
     '#ffadad', // Light Red/Strawberry
@@ -30,7 +41,7 @@ const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.ma
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Recipe | null>(null);
+  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
 
   const handleSpin = () => {
     if (isSpinning) return;
@@ -84,6 +95,28 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
+               {prizePool.map((prize, index) => (
+                <div
+                  key={prize.id}
+                  className="absolute w-full h-full flex justify-center items-start"
+                  style={{ transform: `rotate(${index * segmentAngle}deg)` }}
+                >
+                  <div className="pt-5" style={{ transform: 'translateY(-5%)' }}>
+                     {prize.type === 'ebook' ? (
+                       <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
+                    ) : (
+                      <Image
+                        src={prize.image}
+                        alt={prize.title}
+                        width={60}
+                        height={60}
+                        className="object-cover rounded-full w-16 h-16 border-2 border-white/50 shadow-md"
+                        unoptimized
+                      />
+                     )}
+                  </div>
+                </div>
+              ))}
             </div>
             
             {/* Center button */}
@@ -116,9 +149,14 @@ export default function RoulettePage() {
             <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
                 ¡La receta elegida es...!
             </h2>
-            <RecipeCard recipe={selectedPrize} />
+            {selectedPrize.type === 'recipe' ? (
+                <RecipeCard recipe={selectedPrize} />
+            ) : (
+                <EbookCard ebook={selectedPrize} />
+            )}
         </div>
       )}
     </div>
   );
 }
+
