@@ -136,14 +136,6 @@ export default function RoulettePage() {
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
-           <Card className="w-full bg-muted/50 border-dashed">
-                <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4">
-                    <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
-                    <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
-                    <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
-                </CardContent>
-            </Card>
-
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
             {/* The spinner arrow */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
@@ -193,7 +185,7 @@ export default function RoulettePage() {
             </button>
           </div>
           
-          <div className="flex justify-center mt-8">
+          <div className="flex justify-center">
             <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
@@ -205,6 +197,15 @@ export default function RoulettePage() {
               )}
             </Button>
           </div>
+
+          <Card className="w-full bg-muted/50 border-dashed">
+              <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4">
+                  <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
+                  <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
+                  <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
+              </CardContent>
+          </Card>
+
         </CardContent>
       </Card>
       
