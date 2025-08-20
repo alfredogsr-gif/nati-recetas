@@ -51,14 +51,14 @@ const gradientParts = prizePool.map((_, index) => {
   const startAngle = index * segmentAngle;
   const endAngle = (index + 1) * segmentAngle;
   return `${color} ${startAngle}deg ${endAngle}deg`;
-});
+}).join(', ');
 
-const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts.join(', ')})`;
+const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
+  const [selectedPrize, setSelectedPrize] = useState<Prize | null>({ ...prizeEbooks[0], type: 'ebook' });
 
   const handleSpin = () => {
     if (isSpinning) return;
