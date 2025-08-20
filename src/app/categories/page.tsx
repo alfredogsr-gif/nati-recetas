@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Zap, HeartPulse, IceCream, Globe, Vegan, WheatOff, CookingPot, DollarSign, Drumstick } from 'lucide-react';
+import { Coffee, Soup, Moon, GlassOfWine, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, WheatOff, CookingPot as TraditionalIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -11,84 +11,114 @@ import { ArrowRight } from 'lucide-react';
 
 const categories = [
   {
+    name: "Desayunos",
+    description: "Empieza el día con energía y sabor.",
+    icon: <Coffee className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "healthy breakfast bowl",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/desayunos"
+  },
+  {
+    name: "Comidas",
+    description: "Platos completos para el mediodía.",
+    icon: <Soup className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "hearty lunch stew",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/comidas"
+  },
+  {
+    name: "Cenas",
+    description: "Ideas ligeras y deliciosas para la noche.",
+    icon: <Moon className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "light dinner salmon",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/cenas"
+  },
+  {
+    name: "Aperitivos",
+    description: "Para abrir boca y compartir con amigos.",
+    icon: <GlassOfWine className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "cheese board appetizer",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/aperitivos"
+  },
+  {
+    name: "Ensaladas",
+    description: "Opciones frescas, sanas y muy originales.",
+    icon: <LeafyGreen className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "fresh summer salad",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/ensaladas"
+  },
+  {
+    name: "Pescados",
+    description: "Recetas para disfrutar de los tesoros del mar.",
+    icon: <Fish className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "grilled fish herbs",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/pescados"
+  },
+  {
+    name: "Panes",
+    description: "El placer de hornear tu propio pan en casa.",
+    icon: <Sandwich className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "artisanal homemade bread",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/panes"
+  },
+  {
+    name: "La familia misú",
+    description: "Mis tiramisús más originales y atrevidos.",
+    icon: <Heart className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "gourmet tiramisu dessert",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/familia-misu"
+  },
+  {
+    name: "Freidora de Aire",
+    description: "Sácale todo el partido a tu airfryer.",
+    icon: <Wind className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "air fryer chicken wings",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/freidora-de-aire"
+  },
+  {
+    name: "Conservas",
+    description: "Aprovecha los sabores de temporada.",
+    icon: <CookingPot className="w-6 h-6 text-primary" />,
+    image: "https://placehold.co/400x300.png",
+    dataAiHint: "homemade fruit jam",
+    newRecipes: 0,
+    totalRecipes: 0,
+    href: "/categories/conservas"
+  },
+  {
     name: "Pollo",
     description: "Recetas con el ingrediente estrella.",
-    icon: <Drumstick className="w-6 h-6 text-primary" />,
+    icon: <TraditionalIcon className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "roast chicken",
     newRecipes: 1,
     totalRecipes: 1,
     href: "/categories/pollo"
-  },
-  {
-    name: "Saludables",
-    description: "Cuídate sin renunciar al sabor.",
-    icon: <HeartPulse className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "healthy quinoa salad",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/saludable"
-  },
-  {
-    name: "Postres",
-    description: "El toque dulce que no puede faltar.",
-    icon: <IceCream className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "chocolate lava cake",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/postre"
-  },
-  {
-    name: "Internacional",
-    description: "Viaja por el mundo desde tu cocina.",
-    icon: <Globe className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "thai green curry",
-    newRecipes: 1,
-    totalRecipes: 1,
-    href: "/categories/cocina-italiana"
-  },
-  {
-    name: "Veganas",
-    description: "Recetas 100% vegetales.",
-    icon: <Vegan className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "vegan lentil soup",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/vegano"
-  },
-  {
-    name: "Sin Gluten",
-    description: "Deliciosas opciones para celíacos.",
-    icon: <WheatOff className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "gluten free bread",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/sin-gluten"
-  },
-  {
-    name: "Tradicional",
-    description: "Los sabores de toda la vida.",
-    icon: <CookingPot className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "traditional spanish paella",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/tradicional"
-  },
-  {
-    name: "Económicas",
-    description: "Platos deliciosos sin gastar de más.",
-    icon: <DollarSign className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "budget friendly meal",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/economicas"
   },
 ];
 
