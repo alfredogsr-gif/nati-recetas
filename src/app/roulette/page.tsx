@@ -16,19 +16,18 @@ import Image from 'next/image';
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
 const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
-const ebookPrize: Prize = { ...prizeEbooks[0], type: 'ebook' };
+const ebookPrize: Prize | undefined = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' } : undefined;
 
 // Create a pool of prizes. Ensure we have 8 prizes if possible.
 const prizePool: Prize[] = [...recipePrizes];
-// Ensure there are at least 8 items for the roulette if possible
-if (prizePool.length < 8) {
+if (ebookPrize) {
     prizePool.push(ebookPrize);
-    // Fill up with more recipes if we still don't have 8
-    const needed = 8 - prizePool.length;
-    if (needed > 0 && allRecipes.length > recipePrizes.length) {
-       const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
-       prizePool.push(...moreRecipes);
-    }
+}
+// Fill up with more recipes if we still don't have enough prizes
+const needed = 8 - prizePool.length;
+if (needed > 0 && allRecipes.length > recipePrizes.length) {
+   const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
+   prizePool.push(...moreRecipes);
 }
 
 
@@ -58,7 +57,7 @@ const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientPa
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>({ ...prizeEbooks[0], type: 'ebook' });
+  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(ebookPrize || null);
 
   const handleSpin = () => {
     if (isSpinning) return;

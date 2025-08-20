@@ -48,7 +48,7 @@ export const allEbooks: Ebook[] = [
     title: "E-book Exclusivo: Las Recetas más Virales",
     description: "¡Premio! Has ganado este e-book exclusivo de la ruleta. Descubre los secretos detrás de los platos que arrasan en redes sociales y sorprende a todos.",
     image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/blue-modern-woman-fashion-magazine-covers.jpg",
-    href: "#", // Placeholder, you might want to link to a real download
+    href: "https://payhip.com/b/QsgBe", // Placeholder for actual download link
     dataAiHint: "viral recipes ebook",
     isStoreItem: false,
   },
@@ -65,4 +65,4 @@ export const allEbooks: Ebook[] = [
 
 export const storeEbooks = allEbooks.filter(ebook => ebook.isStoreItem);
 export const giftEbook = allEbooks.find(ebook => ebook.id === 'bizcochos-con-alma')!;
-export const prizeEbooks = allEbooks.filter(ebook => ['ebook-premio-ruleta'].includes(ebook.id));
+export const prizeEbooks = allEbooks.filter(ebook => ebook.id === 'ebook-premio-ruleta');
