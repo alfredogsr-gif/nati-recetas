@@ -10,11 +10,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { ShoppingListItem } from "@/lib/shopping";
+import { Separator } from "@/components/ui/separator";
+
+const shoppingQuotes = [
+    "La lista es tu mapa del tesoro. ¡Al abordaje del súper!",
+    "Que no se te olvide el capricho. Te lo mereces. 😉",
+    "Prohibido volver sin chocolate. Es una orden de la chef.",
+    "Recuerda: el carrito tiene un aguante, tu cartera no tanto. ¡Ojo!",
+    "Ve directa al grano... pero no te saltes el pasillo de los postres.",
+    "Comprar con hambre es un deporte de riesgo. ¡Tú verás!",
+];
 
 export default function ShoppingListPage() {
   const [shoppingList, setShoppingList] = useState<Record<string, ShoppingListItem>>({});
   const [checkedItems, setCheckedItems] = useState<Record<string, Set<string>>>({});
   const [mounted, setMounted] = useState(false);
+  const [randomQuote, setRandomQuote] = useState('');
 
   useEffect(() => {
     setMounted(true);
@@ -24,6 +35,9 @@ export default function ShoppingListPage() {
             const parsedList = JSON.parse(storedList);
             if (typeof parsedList === 'object' && parsedList !== null && !Array.isArray(parsedList)) {
                 setShoppingList(parsedList);
+            } else {
+                // Clear old, invalid data
+                localStorage.removeItem('shoppingList');
             }
         } catch (e) {
             console.error("Failed to parse shopping list, clearing.", e);
@@ -33,17 +47,25 @@ export default function ShoppingListPage() {
     
     const storedChecked = localStorage.getItem('shoppingListChecked');
     if (storedChecked) {
-      const parsed = JSON.parse(storedChecked);
-      // Revive Sets from arrays
-      Object.keys(parsed).forEach(key => {
-        if (Array.isArray(parsed[key])) {
-          parsed[key] = new Set(parsed[key]);
-        } else {
-          parsed[key] = new Set();
-        }
-      });
-      setCheckedItems(parsed);
+      try {
+        const parsed = JSON.parse(storedChecked);
+        // Revive Sets from arrays
+        Object.keys(parsed).forEach(key => {
+            if (Array.isArray(parsed[key])) {
+                parsed[key] = new Set(parsed[key]);
+            } else {
+                // Ensure it's a Set, even if data is corrupt
+                delete parsed[key]; 
+            }
+        });
+        setCheckedItems(parsed);
+      } catch (e) {
+        console.error("Failed to parse checked items, clearing.", e);
+        localStorage.removeItem('shoppingListChecked');
+      }
     }
+
+    setRandomQuote(shoppingQuotes[Math.floor(Math.random() * shoppingQuotes.length)]);
   }, []);
 
   const saveCheckedItems = (newCheckedState: Record<string, Set<string>>) => {
@@ -124,7 +146,7 @@ export default function ShoppingListPage() {
     <div className="animate-fade-in-up">
        <Card className="w-full max-w-2xl mx-auto shadow-lg rounded-2xl">
         <CardHeader>
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-start">
             <div className="flex items-center gap-4">
               <div className="bg-primary/10 p-3 rounded-full">
                 <ShoppingCart className="w-8 h-8 text-primary" />
@@ -136,13 +158,22 @@ export default function ShoppingListPage() {
             </div>
             <Button variant="outline" size="sm" onClick={handleClearList}>
               <Trash2 className="h-4 w-4 mr-2" />
-              Vaciar todo
+              Vaciar
             </Button>
           </div>
+          {randomQuote && (
+            <>
+                <Separator className="my-4" />
+                <div className="text-center pt-2">
+                    <p className="text-sm text-muted-foreground italic">"{randomQuote}"</p>
+                    <p className="text-primary text-lg" style={{ fontFamily: "'Dancing Script', cursive" }}>🍃</p>
+                </div>
+            </>
+          )}
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="pt-0 space-y-6">
             {listItems.map((recipeItem) => (
-                <div key={recipeItem.recipeId} className="p-4 border rounded-xl">
+                <div key={recipeItem.recipeId} className="p-4 border rounded-xl bg-muted/30">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="font-bold text-lg text-primary">{recipeItem.recipeTitle}</h3>
                         <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleClearRecipe(recipeItem.recipeId)}>
@@ -154,7 +185,7 @@ export default function ShoppingListPage() {
                         {recipeItem.ingredients.map((item, index) => {
                         const isChecked = checkedItems[recipeItem.recipeId]?.has(item) || false;
                         return (
-                            <li key={index} className="flex items-center p-2 rounded-lg bg-muted/30">
+                            <li key={index} className="flex items-center p-2 rounded-lg bg-background">
                                 <Checkbox 
                                 id={`${recipeItem.recipeId}-${index}`} 
                                 className="mr-4 w-5 h-5"
