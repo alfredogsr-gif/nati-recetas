@@ -151,7 +151,7 @@ export default function Home() {
             <MessageSquareQuote className="w-12 h-12 text-primary/80 shrink-0" />
             <div>
               <p className="font-semibold text-foreground text-lg">"{randomQuote}"</p>
-              <p className="text-sm text-muted-foreground mt-1">- Nati Recetas Caseras</p>
+              <p className="text-sm text-muted-foreground mt-1">🍃</p>
             </div>
           </CardContent>
         </Card>
