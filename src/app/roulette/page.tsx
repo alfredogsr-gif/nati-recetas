@@ -8,6 +8,7 @@ import { Dices, Loader2 } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
+import Image from 'next/image';
 
 const prizePool: Recipe[] = [...allRecipes];
 
@@ -73,13 +74,32 @@ export default function RoulettePage() {
             </div>
 
             <div 
-              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
+              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner overflow-hidden" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transition: 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)',
                 background: conicGradient,
               }}
             >
+               {/* Pizza Image on the first segment */}
+                <div 
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2"
+                  style={{
+                      transformOrigin: 'bottom center',
+                      transform: `rotate(${segmentAngle / 2}deg) translateY(-20%)`
+                  }}
+                >
+                    <Image
+                      src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pizza-ruleta-2.png"
+                      alt="Pizza"
+                      width={80}
+                      height={80}
+                      className="object-contain"
+                      style={{
+                          transform: `rotate(${-segmentAngle / 2}deg)`
+                      }}
+                    />
+                </div>
             </div>
             
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
