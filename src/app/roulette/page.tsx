@@ -86,7 +86,7 @@ export default function RoulettePage() {
                   className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2"
                   style={{
                       transformOrigin: 'bottom center',
-                      transform: `rotate(${segmentAngle / 2}deg) translateY(25%)`
+                      transform: `rotate(90deg) translateY(35%)`
                   }}
                 >
                     <Image
@@ -96,7 +96,7 @@ export default function RoulettePage() {
                       height={60}
                       className="object-contain"
                       style={{
-                          transform: `rotate(${-segmentAngle / 2}deg)`
+                          transform: `rotate(-90deg)`
                       }}
                     />
                 </div>
