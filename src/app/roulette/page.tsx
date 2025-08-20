@@ -10,7 +10,7 @@ import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
 import Image from 'next/image';
 
-const prizePool: Recipe[] = [...allRecipes];
+const prizePool: Recipe[] = [...allRecipes].slice(0, 8); // Limit to 8 for visual clarity
 
 const rouletteColors = [
     '#fde047', // yellow-300
@@ -89,20 +89,29 @@ export default function RoulettePage() {
                   }}
                 >
                   <div
-                    className="absolute w-full h-full"
+                    className="absolute w-full h-full flex items-center justify-center"
                     style={{
                       transformOrigin: '0 0',
                       transform: `rotate(${segmentAngle}deg) skewY(-${90 - segmentAngle}deg)`,
                       background: rouletteColors[index % rouletteColors.length],
                     }}
                   />
-                   <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{transformOrigin: '100% 100%', transform:`translateX(50%) translateY(-5%) rotate(${-90 + segmentAngle/2}deg)`}}>
+                   <div 
+                     className="absolute top-0 left-1/2 w-1/2 h-1/2 flex items-center justify-center"
+                     style={{
+                        transformOrigin: '0% 100%',
+                        transform: `rotate(${segmentAngle/2}deg) translateY(-25%)`
+                     }}
+                    >
                      <Image
                         src={prize.image}
                         alt={prize.title}
                         width={60}
                         height={60}
-                        className="object-cover rounded-full"
+                        className="object-cover rounded-full shadow-lg"
+                        style={{
+                            transform: `rotate(${-90 - segmentAngle/2}deg)`
+                        }}
                      />
                    </div>
                 </div>
@@ -144,4 +153,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
