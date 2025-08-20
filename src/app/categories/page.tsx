@@ -16,9 +16,9 @@ const categories = [
     icon: <Zap className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "quick pasta dish",
-    newRecipes: 15,
-    totalRecipes: 50,
-    href: "/categories/rapidas"
+    newRecipes: 3,
+    totalRecipes: 3,
+    href: "/categories/facil"
   },
   {
     name: "Saludables",
@@ -26,9 +26,9 @@ const categories = [
     icon: <HeartPulse className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "healthy quinoa salad",
-    newRecipes: 25,
-    totalRecipes: 110,
-    href: "/categories/saludables"
+    newRecipes: 2,
+    totalRecipes: 2,
+    href: "/categories/saludable"
   },
   {
     name: "Postres",
@@ -36,9 +36,9 @@ const categories = [
     icon: <IceCream className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "chocolate lava cake",
-    newRecipes: 18,
-    totalRecipes: 80,
-    href: "/categories/postres"
+    newRecipes: 3,
+    totalRecipes: 3,
+    href: "/categories/postre"
   },
   {
     name: "Internacional",
@@ -46,9 +46,9 @@ const categories = [
     icon: <Globe className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "thai green curry",
-    newRecipes: 22,
-    totalRecipes: 95,
-    href: "/categories/internacional"
+    newRecipes: 2,
+    totalRecipes: 2,
+    href: "/categories/cocina-italiana"
   },
   {
     name: "Veganas",
@@ -56,9 +56,9 @@ const categories = [
     icon: <Vegan className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "vegan lentil soup",
-    newRecipes: 12,
-    totalRecipes: 60,
-    href: "/categories/veganas"
+    newRecipes: 1,
+    totalRecipes: 1,
+    href: "/categories/vegano"
   },
   {
     name: "Sin Gluten",
@@ -66,8 +66,8 @@ const categories = [
     icon: <WheatOff className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "gluten free bread",
-    newRecipes: 9,
-    totalRecipes: 45,
+    newRecipes: 1,
+    totalRecipes: 1,
     href: "/categories/sin-gluten"
   },
   {
@@ -76,8 +76,8 @@ const categories = [
     icon: <CookingPot className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "traditional spanish paella",
-    newRecipes: 14,
-    totalRecipes: 75,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/tradicional"
   },
   {
@@ -86,8 +86,8 @@ const categories = [
     icon: <DollarSign className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "budget friendly meal",
-    newRecipes: 20,
-    totalRecipes: 90,
+    newRecipes: 0,
+    totalRecipes: 0,
     href: "/categories/economicas"
   },
 ];
@@ -112,12 +112,12 @@ export default function CategoriesPage() {
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   data-ai-hint={category.dataAiHint}
                 />
-                <Badge 
+                 {category.newRecipes > 0 && <Badge 
                   variant="default" 
                   className="absolute top-3 right-3 bg-primary/90 backdrop-blur-sm"
                 >
                   ✨ {category.newRecipes} Nuevas
-                </Badge>
+                </Badge>}
               </div>
               <CardHeader>
                 <div className="flex items-center justify-between">
