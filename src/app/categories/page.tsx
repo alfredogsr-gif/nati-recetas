@@ -3,21 +3,36 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, WheatOff, CookingPot as TraditionalIcon } from 'lucide-react';
+import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight } from 'lucide-react';
+import { allRecipes } from "@/lib/recipes";
 
-const categories = [
+const getCategoryCounts = () => {
+  const counts: { [key: string]: number } = {};
+  allRecipes.forEach(recipe => {
+    recipe.tags?.forEach(tag => {
+      const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
+      if (counts[normalizedTag]) {
+        counts[normalizedTag]++;
+      } else {
+        counts[normalizedTag] = 1;
+      }
+    });
+  });
+  return counts;
+};
+
+
+const categoryList = [
   {
     name: "Desayunos",
     description: "Empieza el día con energía y sabor.",
     icon: <Coffee className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "healthy breakfast bowl",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/desayunos"
   },
   {
@@ -26,8 +41,6 @@ const categories = [
     icon: <Soup className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "hearty lunch stew",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/comidas"
   },
   {
@@ -36,8 +49,6 @@ const categories = [
     icon: <Moon className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "light dinner salmon",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/cenas"
   },
   {
@@ -46,8 +57,6 @@ const categories = [
     icon: <Martini className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "cheese board appetizer",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/aperitivos"
   },
   {
@@ -56,8 +65,6 @@ const categories = [
     icon: <LeafyGreen className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "fresh summer salad",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/ensaladas"
   },
   {
@@ -66,8 +73,6 @@ const categories = [
     icon: <Fish className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "grilled fish herbs",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/pescados"
   },
   {
@@ -76,8 +81,6 @@ const categories = [
     icon: <Sandwich className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "artisanal homemade bread",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/panes"
   },
   {
@@ -86,9 +89,7 @@ const categories = [
     icon: <Heart className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "gourmet tiramisu dessert",
-    newRecipes: 0,
-    totalRecipes: 0,
-    href: "/categories/familia-misu"
+    href: "/categories/la-familia-misu"
   },
   {
     name: "Freidora de Aire",
@@ -96,8 +97,6 @@ const categories = [
     icon: <Wind className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "air fryer chicken wings",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/freidora-de-aire"
   },
   {
@@ -106,23 +105,23 @@ const categories = [
     icon: <CookingPot className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "homemade fruit jam",
-    newRecipes: 0,
-    totalRecipes: 0,
     href: "/categories/conservas"
-  },
-    {
-    name: "Pollo",
-    description: "Recetas con el ingrediente estrella.",
-    icon: <TraditionalIcon className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "roast chicken",
-    newRecipes: 1,
-    totalRecipes: 1,
-    href: "/categories/pollo"
   },
 ];
 
 export default function CategoriesPage() {
+  const categoryCounts = getCategoryCounts();
+
+  const categories = categoryList.map(category => {
+    const totalRecipes = categoryCounts[category.name.toLowerCase()] || 0;
+    return {
+      ...category,
+      totalRecipes,
+      // For now, let's assume new recipes are not tracked dynamically yet
+      newRecipes: totalRecipes > 0 ? totalRecipes : 0, 
+    };
+  });
+
   return (
     <div className="animate-fade-in-up">
       <div className="text-center mb-12">
