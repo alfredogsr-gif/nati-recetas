@@ -8,9 +8,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 export default function ShoppingListPage() {
   const [shoppingList, setShoppingList] = useState<string[]>([]);
+  const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -24,10 +26,17 @@ export default function ShoppingListPage() {
   const handleClearList = () => {
     localStorage.removeItem('shoppingList');
     setShoppingList([]);
+    setCheckedItems(new Set());
   };
 
   const handleToggleItem = (item: string) => {
-    // This is for visual marking, doesn't change data yet
+    const newCheckedItems = new Set(checkedItems);
+    if (newCheckedItems.has(item)) {
+      newCheckedItems.delete(item);
+    } else {
+      newCheckedItems.add(item);
+    }
+    setCheckedItems(newCheckedItems);
   };
 
   if (!mounted) {
@@ -82,21 +91,28 @@ export default function ShoppingListPage() {
         </CardHeader>
         <CardContent>
           <ul className="space-y-4">
-            {shoppingList.map((item, index) => (
-               <li key={index} className="flex items-center p-3 rounded-lg bg-muted/50">
-                  <Checkbox 
-                    id={`item-${index}`} 
-                    className="mr-4 w-5 h-5"
-                    onCheckedChange={(checked) => handleToggleItem(item)}
-                  />
-                  <Label 
-                    htmlFor={`item-${index}`} 
-                    className="text-base leading-snug data-[state=checked]:line-through data-[state=checked]:text-muted-foreground"
-                  >
-                    {item}
-                  </Label>
-              </li>
-            ))}
+            {shoppingList.map((item, index) => {
+              const isChecked = checkedItems.has(item);
+              return (
+                 <li key={index} className="flex items-center p-3 rounded-lg bg-muted/50">
+                    <Checkbox 
+                      id={`item-${index}`} 
+                      className="mr-4 w-5 h-5"
+                      checked={isChecked}
+                      onCheckedChange={() => handleToggleItem(item)}
+                    />
+                    <Label 
+                      htmlFor={`item-${index}`} 
+                      className={cn(
+                        "text-base leading-snug transition-all",
+                        isChecked && "line-through text-muted-foreground"
+                      )}
+                    >
+                      {item}
+                    </Label>
+                </li>
+              );
+            })}
           </ul>
         </CardContent>
       </Card>
