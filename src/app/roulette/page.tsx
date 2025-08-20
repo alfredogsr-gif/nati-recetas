@@ -8,7 +8,6 @@ import { Dices, Loader2 } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
-import Image from 'next/image';
 
 const prizePool: Recipe[] = [...allRecipes].slice(0, 8); // Limit to 8 for visual clarity
 
