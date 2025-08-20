@@ -20,11 +20,11 @@ const Logo = () => (
 );
 
 const youtubePhrases = [
-  "¿Has visto ya la última receta en YouTube? 👀",
-  "Mis recetas, pero en vídeo. ¡Dale al play! 🎬",
-  "Spoiler: en YouTube me mancho más las manos. 😉",
-  "Si una imagen vale más que mil palabras, un vídeo ya ni te cuento.",
-  "¡Recetas en vídeo! Míralas, no muerden."
+  "¡Recetas en vídeo en mi canal! 👀",
+  "Nuevos vídeos en YouTube 🎬",
+  "En YouTube me mancho las manos 😉",
+  "¿Prefieres vídeo? ¡Al canal!",
+  "¡Recetas en vídeo! Míralas."
 ];
 
 
