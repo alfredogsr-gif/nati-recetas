@@ -13,14 +13,14 @@ import Image from 'next/image';
 const prizePool: Recipe[] = [...allRecipes].slice(0, 8); // Limit to 8 for visual clarity
 
 const rouletteColors = [
-    'hsl(var(--primary))',
-    'hsl(var(--accent))',
-    'hsl(var(--secondary))',
-    'hsl(35, 92%, 85%)', // Soft orange
-    'hsl(10, 80%, 90%)', // Lighter peach
-    'hsl(130, 40%, 88%)',// Light mint
-    'hsl(45, 100%, 85%)',// Soft yellow
-    'hsl(340, 80%, 90%)', // Soft pink
+    '#ffadad', // Light Red/Strawberry
+    '#ffd6a5', // Light Orange/Mango
+    '#fdffb6', // Light Yellow/Lemon
+    '#caffbf', // Light Green/Mint
+    '#9bf6ff', // Light Blue/Blueberry
+    '#a0c4ff', // Deeper Blue
+    '#bdb2ff', // Light Purple/Grape
+    '#ffc6ff', // Light Pink/Raspberry
 ];
 
 const segmentAngle = 360 / prizePool.length;
