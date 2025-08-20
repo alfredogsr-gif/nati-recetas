@@ -16,11 +16,11 @@ const rouletteColors = [
     'hsl(var(--primary))',
     'hsl(var(--accent))',
     'hsl(var(--secondary))',
-    'hsl(33, 97%, 73%)',
-    'hsl(54, 96%, 62%)',
-    'hsl(326, 85%, 78%)',
-    'hsl(212, 98%, 78%)',
-    'hsl(150, 77%, 75%)',
+    'hsl(35, 92%, 85%)', // Soft orange
+    'hsl(10, 80%, 90%)', // Lighter peach
+    'hsl(130, 40%, 88%)',// Light mint
+    'hsl(45, 100%, 85%)',// Soft yellow
+    'hsl(340, 80%, 90%)', // Soft pink
 ];
 
 const segmentAngle = 360 / prizePool.length;
