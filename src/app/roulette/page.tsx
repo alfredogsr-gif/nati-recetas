@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Gift } from "lucide-react";
+import { Dices, Loader2, Gift, Users, Eye } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
@@ -12,34 +12,26 @@ import { EbookCard } from '@/components/ebook-card';
 import { prizeEbooks } from '@/lib/ebooks';
 import type { Ebook } from '@/lib/ebooks';
 import Image from 'next/image';
+import { Separator } from '@/components/ui/separator';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
 const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
 const ebookPrize: Prize | undefined = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' } : undefined;
 
-// Create a pool of prizes. Ensure we have 8 prizes if possible.
 const prizePool: Prize[] = [...recipePrizes];
 if (ebookPrize) {
     prizePool.push(ebookPrize);
 }
-// Fill up with more recipes if we still don't have enough prizes
 const needed = 8 - prizePool.length;
 if (needed > 0 && allRecipes.length > recipePrizes.length) {
    const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
    prizePool.push(...moreRecipes);
 }
 
-
 const rouletteColors = [
-    '#ffadad', // Light Red/Strawberry
-    '#ffd6a5', // Light Orange/Mango
-    '#fdffb6', // Light Yellow/Lemon
-    '#caffbf', // Light Green/Mint
-    '#9bf6ff', // Light Blue/Blueberry
-    '#a0c4ff', // Deeper Blue
-    '#bdb2ff', // Light Purple/Grape
-    '#ffc6ff', // Light Pink/Raspberry
+    '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf',
+    '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff',
 ];
 
 const segmentAngle = 360 / prizePool.length;
@@ -53,10 +45,33 @@ const gradientParts = prizePool.map((_, index) => {
 
 const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
 
+const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
+    <div className="flex items-center gap-3">
+        <div className="bg-primary/10 p-2 rounded-lg">
+            {icon}
+        </div>
+        <div>
+            <p className="font-bold text-lg text-foreground">{value}</p>
+            <p className="text-xs text-muted-foreground">{label}</p>
+        </div>
+    </div>
+);
+
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
+  const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
+
+  useEffect(() => {
+    // Generate fake stats on client mount to avoid hydration mismatch
+    setStats({
+      spins: 1400 + Math.floor(Math.random() * 200),
+      prizes: 150 + Math.floor(Math.random() * 50),
+      visits: 8000 + Math.floor(Math.random() * 1000),
+    });
+  }, []);
+
 
   const handleSpin = () => {
     if (isSpinning) return;
@@ -94,6 +109,14 @@ export default function RoulettePage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
+
+           <Card className="w-full bg-muted/50 border-dashed">
+                <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4">
+                    <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
+                    <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
+                    <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
+                </CardContent>
+            </Card>
 
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
             {/* The spinner arrow */}
