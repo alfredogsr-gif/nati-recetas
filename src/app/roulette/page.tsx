@@ -96,7 +96,7 @@ export default function RoulettePage() {
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
-    return 'tags' in prize && prize.id !== 'pizza-night';
+    return 'tags' in prize && !('isStoreItem' in prize) && prize.id !== 'pizza-night';
   }
   const isEbook = (prize: Prize): prize is Ebook => {
     return 'isStoreItem' in prize;
@@ -167,11 +167,9 @@ export default function RoulettePage() {
             </h2>
             {isRecipe(selectedPrize) && <RecipeCard recipe={selectedPrize} />}
             {isEbook(selectedPrize) && <EbookCard ebook={selectedPrize} />}
-            {isPizza(selectedPrize) && <RecipeCard recipe={selectedPrize} />}
+            {isPizza(selectedPrize) && <RecipeCard recipe={selectedPrize as Recipe} />}
         </div>
       )}
     </div>
   );
 }
-
-    
