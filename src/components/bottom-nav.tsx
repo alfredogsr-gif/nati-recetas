@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, Dices } from "lucide-react";
+import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, Dices, Youtube } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -19,8 +19,8 @@ import { Button } from "./ui/button";
 const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
-  { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
   { href: "/roulette", label: "Ruleta", icon: Dices },
+  { href: "https://www.youtube.com/@natirecetascaseras", label: "YouTube", icon: Youtube },
 ];
 
 const myKitchenNavItems = [
@@ -31,6 +31,7 @@ const myKitchenNavItems = [
 
 const storeNavItems = [
     { href: "/ebooks", label: "Tienda", icon: Store },
+    { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
 ]
 
 export function BottomNav() {
@@ -39,22 +40,27 @@ export function BottomNav() {
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-16 bg-background border-t z-50 md:hidden">
       <div className="grid h-full grid-cols-5">
-        {mainNavItems.slice(0, 4).map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
+        {mainNavItems.map(({ href, label, icon: Icon }) => {
+          const isActive = pathname === href;
+          const isExternal = href.startsWith('http');
+          const Component = isExternal ? 'a' : Link;
+
           return (
-            <Link
+            <Component
               key={label}
               href={href}
+              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className={cn(
                 "flex flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
                 isActive
                   ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+                label === 'YouTube' && 'text-red-600'
               )}
             >
               <Icon className="h-6 w-6" />
               <span>{label}</span>
-            </Link>
+            </Component>
           );
         })}
         <Sheet>
@@ -72,7 +78,7 @@ export function BottomNav() {
               </SheetDescription>
             </SheetHeader>
             <div className="grid grid-cols-3 gap-4">
-                 {[...mainNavItems, ...myKitchenNavItems, ...storeNavItems].map(({ href, label, icon: Icon }) => {
+                 {[...myKitchenNavItems, ...storeNavItems].map(({ href, label, icon: Icon }) => {
                     const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
                     return (
                         <Link

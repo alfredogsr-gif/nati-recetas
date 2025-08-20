@@ -51,7 +51,7 @@ export default function AppHeader() {
           </Link>
       </div>
       
-      <div className="flex flex-1 items-center justify-center gap-1 text-center px-2">
+      <div className="hidden md:flex flex-1 items-center justify-center gap-1 text-center px-2">
           <span className="relative flex h-3 w-3 mr-1 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
