@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Gift, Users, Eye } from "lucide-react";
+import { Loader2, Gift, Users, Eye, Sparkles } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
@@ -14,6 +14,7 @@ import type { Ebook } from '@/lib/ebooks';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import { RouletteIcon } from '@/components/roulette-icon';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
@@ -78,6 +79,7 @@ export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
+  const [isPrizeModalOpen, setIsPrizeModalOpen] = useState(false);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
@@ -148,8 +150,8 @@ export default function RoulettePage() {
 
     setTimeout(() => {
       setSelectedPrize(prize);
+      setIsPrizeModalOpen(true);
       setIsSpinning(false);
-      // Update stats when spin is finished
       updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits);
     }, 8000); 
   };
@@ -241,18 +243,29 @@ export default function RoulettePage() {
         </CardContent>
       </Card>
       
-      {selectedPrize && !isSpinning && (
-         <div className="mt-12 w-full max-w-md animate-fade-in-up">
-            <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-                ¡El premio elegido es...!
-            </h2>
-            {selectedPrize.type === 'recipe' ? (
-                <RecipeCard recipe={selectedPrize} />
-            ) : (
-                <EbookCard ebook={selectedPrize} />
-            )}
-        </div>
-      )}
+       <Dialog open={isPrizeModalOpen} onOpenChange={setIsPrizeModalOpen}>
+        <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl shadow-2xl">
+          {selectedPrize && (
+            <>
+              <DialogHeader className="p-6 pb-0">
+                <div className="flex items-center gap-3 mb-2">
+                    <Sparkles className="w-6 h-6 text-primary" />
+                    <DialogTitle className="text-2xl font-bold text-left !m-0">¡Y el premio es...!</DialogTitle>
+                </div>
+              </DialogHeader>
+              <div className="p-6 pt-2">
+                {selectedPrize.type === 'recipe' ? (
+                    <RecipeCard recipe={selectedPrize} />
+                ) : (
+                    <EbookCard ebook={selectedPrize} />
+                )}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
+
+    
