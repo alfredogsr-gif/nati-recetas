@@ -56,7 +56,7 @@ const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientPa
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(ebookPrize || null);
+  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
 
   const handleSpin = () => {
     if (isSpinning) return;
@@ -174,3 +174,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
