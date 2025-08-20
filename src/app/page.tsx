@@ -12,6 +12,7 @@ import type { Recipe } from "@/lib/recipes";
 import WelcomeGift from "@/components/welcome-gift";
 import { allRecipes } from "@/lib/recipes";
 import { RecipeCard } from "@/components/recipe-card";
+import { RoulettePromo } from "@/components/roulette-promo";
 
 
 const mainFeatures = [
@@ -127,6 +128,8 @@ export default function Home() {
         </div>
       </Link>
       
+      <RoulettePromo />
+
       {/* Quick Access Buttons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {mainFeatures.map((feature) => (
