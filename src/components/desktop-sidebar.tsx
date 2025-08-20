@@ -10,13 +10,21 @@ import { useSidebar } from "@/hooks/use-sidebar";
 import Image from "next/image";
 
 const RouletteIcon = () => (
-    <Image 
-        src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
-        alt="Ruleta"
-        width={24}
-        height={24}
-        className="rounded-full"
-    />
+    <div 
+      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+      style={{
+        padding: '2px',
+        background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
+      }}
+    >
+        <Image 
+            src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
+            alt="Ruleta"
+            width={20}
+            height={20}
+            className="rounded-full bg-background"
+        />
+    </div>
 );
 
 const mainNavItems = [
@@ -103,7 +111,7 @@ function SidebarNavGroup({ items, title, isSidebarOpen }: { items: any[], title:
                     >
                          {typeof Icon === 'string' ? 
                             <span className="h-6 w-6 text-xl flex items-center justify-center">{Icon}</span> : 
-                            <Icon className="h-6 w-6" />
+                            <Icon />
                         }
                         <span className={cn("ml-3 transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>{label}</span>
                     </Link>
