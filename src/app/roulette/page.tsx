@@ -57,11 +57,30 @@ const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string
     </div>
 );
 
+const rouletteTitles = [
+    "La Ruleta de Nati",
+    "¿Qué cocino hoy?",
+    "¡Gira y a cocinar!",
+    "La Rueda de la Fortuna... y del Hambre",
+    "El Oráculo de las Recetas"
+];
+
+const rouletteDescriptions = [
+    "¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti! Pulsa el botón y prepárate para una sorpresa deliciosa.",
+    "Si tu nevera es un misterio y tu inspiración está de vacaciones, estás en el lugar correcto. ¡Gira la ruleta y que la suerte te acompañe!",
+    "Advertencia: esta ruleta puede causar antojos repentinos y ganas de liarla en la cocina. ¡Gira bajo tu propia responsabilidad!",
+    "Dale un giro a tu menú diario. Literalmente. Pulsa el botón y descubre tu próxima receta estrella.",
+    "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
+];
+
+
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
+  const [randomTitle, setRandomTitle] = useState('');
+  const [randomDescription, setRandomDescription] = useState('');
 
   useEffect(() => {
     // Generate fake stats on client mount to avoid hydration mismatch
@@ -70,6 +89,13 @@ export default function RoulettePage() {
       prizes: 150 + Math.floor(Math.random() * 50),
       visits: 8000 + Math.floor(Math.random() * 1000),
     });
+    
+    setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
+    setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
+
+    // This is for testing purposes, to show the prize card by default
+    // setSelectedPrize(prizeEbooks[0] ? { ...prizeEbooks[0], type: 'ebook' } : null);
+
   }, []);
 
 
@@ -103,9 +129,9 @@ export default function RoulettePage() {
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
             <Dices className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="text-3xl font-bold">La Ruleta de Nati</CardTitle>
+          <CardTitle className="text-3xl font-bold">{randomTitle || 'La Ruleta de Nati'}</CardTitle>
           <CardDescription className="text-lg text-muted-foreground px-4">
-            ¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti! Pulsa el botón y prepárate para una sorpresa deliciosa.
+            {randomDescription || '¿No sabes qué cocinar? ¡Deja que el destino (y yo) decidamos por ti!'}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
@@ -197,5 +223,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
