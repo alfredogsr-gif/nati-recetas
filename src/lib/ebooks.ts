@@ -44,15 +44,6 @@ export const allEbooks: Ebook[] = [
   },
   // --- Ebooks de regalo / exclusivos ---
   {
-    id: 'bizcochos-con-alma',
-    title: "8 Bizcochos Caseros con Alma",
-    description: "¡Gracias por unirte a mi locura culinaria! Aquí tienes tu regalo de bienvenida: un e-book con 8 de mis bizcochos caseros preferidos. ¡Espero que los disfrutes!",
-    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/8-bizcochos-caseros-con-alma-que-no-puedes-dejar-de-probar-1.jpg",
-    href: "https://payhip.com/b/QsgBe",
-    dataAiHint: "homemade sponge cake ebook",
-    isStoreItem: false,
-  },
-  {
     id: 'recetas-virales-tiktok',
     title: "Las 10 Recetas más Virales de TikTok",
     description: "¡Premio! Has ganado este e-book exclusivo de la ruleta. Descubre los secretos detrás de los platos que arrasan en redes sociales y sorprende a todos.",
@@ -61,8 +52,17 @@ export const allEbooks: Ebook[] = [
     dataAiHint: "viral tiktok recipes",
     isStoreItem: false,
   },
+  {
+    id: 'bizcochos-con-alma',
+    title: "8 Bizcochos Caseros con Alma",
+    description: "¡Gracias por unirte a mi locura culinaria! Aquí tienes tu regalo de bienvenida: un e-book con 8 de mis bizcochos caseros preferidos. ¡Espero que los disfrutes!",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/8-bizcochos-caseros-con-alma-que-no-puedes-dejar-de-probar-1.jpg",
+    href: "https://payhip.com/b/QsgBe",
+    dataAiHint: "homemade sponge cake ebook",
+    isStoreItem: false,
+  },
 ];
 
 export const storeEbooks = allEbooks.filter(ebook => ebook.isStoreItem);
 export const giftEbook = allEbooks.find(ebook => ebook.id === 'bizcochos-con-alma')!;
-export const prizeEbooks = allEbooks.filter(ebook => ['bizcochos-con-alma', 'recetas-virales-tiktok'].includes(ebook.id));
+export const prizeEbooks = allEbooks.filter(ebook => ['recetas-virales-tiktok', 'bizcochos-con-alma'].includes(ebook.id));

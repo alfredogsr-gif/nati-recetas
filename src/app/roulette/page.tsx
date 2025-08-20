@@ -20,13 +20,15 @@ const ebookPrize: Prize = { ...prizeEbooks[0], type: 'ebook' };
 
 // Create a pool of prizes. Ensure we have 8 prizes if possible.
 const prizePool: Prize[] = [...recipePrizes];
+// Ensure there are at least 8 items for the roulette if possible
 if (prizePool.length < 8) {
     prizePool.push(ebookPrize);
-}
-// Fill up with more recipes if we still don't have 8
-if (prizePool.length < 8 && allRecipes.length > recipePrizes.length) {
-    const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + (8 - prizePool.length)).map(r => ({ ...r, type: 'recipe' as const }));
-    prizePool.push(...moreRecipes);
+    // Fill up with more recipes if we still don't have 8
+    const needed = 8 - prizePool.length;
+    if (needed > 0 && allRecipes.length > recipePrizes.length) {
+       const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
+       prizePool.push(...moreRecipes);
+    }
 }
 
 
