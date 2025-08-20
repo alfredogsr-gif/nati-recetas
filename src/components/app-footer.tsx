@@ -52,7 +52,7 @@ export default function AppFooter() {
                     ))}
                 </div>
                  <div className="text-center md:text-center text-sm space-y-2">
-                    <p className="font-semibold text-foreground mb-1">Nati Recetas Caseras</p>
+                    <p className="font-semibold text-foreground mb-1">Nati Recetas Caseras 🍃</p>
                     <p>&copy; {currentYear} Creada con amor por Nati. Todos los derechos reservados.</p>
                     <div className="flex justify-center items-center gap-4 text-xs text-muted-foreground/80">
                         <Link href="/privacy-policy" className="hover:text-primary transition-colors">Política de Privacidad</Link>
