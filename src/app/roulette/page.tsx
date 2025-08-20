@@ -89,8 +89,8 @@ export default function RoulettePage() {
                 <div className="absolute w-full h-full" style={{transform: 'rotate(0deg)'}}>
                     <div className="absolute w-full h-full flex justify-center items-start pt-6">
                         <Image
-                            src={prizePool[0].image}
-                            alt={prizePool[0].title}
+                            src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pechugas-de-pollo-jugosas-al-horno-faciles-y-rapidas-de-nati-2.jpg"
+                            alt="Pechugas de pollo jugosas al horno"
                             width={70}
                             height={70}
                             className="object-cover rounded-md"
