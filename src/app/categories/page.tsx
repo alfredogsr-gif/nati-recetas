@@ -10,19 +10,19 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight } from 'lucide-react';
 import { allRecipes } from "@/lib/recipes";
 
-const getCategoryCounts = () => {
-  const counts: { [key: string]: number } = {};
+const getCategoryData = () => {
+  const categoryMap: { [key: string]: { totalRecipes: number; image?: string; dataAiHint?: string } } = {};
+
   allRecipes.forEach(recipe => {
     recipe.tags?.forEach(tag => {
       const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
-      if (counts[normalizedTag]) {
-        counts[normalizedTag]++;
-      } else {
-        counts[normalizedTag] = 1;
+      if (!categoryMap[normalizedTag]) {
+        categoryMap[normalizedTag] = { totalRecipes: 0, image: recipe.image, dataAiHint: recipe.dataAiHint || recipe.title };
       }
+      categoryMap[normalizedTag].totalRecipes++;
     });
   });
-  return counts;
+  return categoryMap;
 };
 
 
@@ -110,15 +110,16 @@ const categoryList = [
 ];
 
 export default function CategoriesPage() {
-  const categoryCounts = getCategoryCounts();
+  const categoryData = getCategoryData();
 
   const categories = categoryList.map(category => {
-    const totalRecipes = categoryCounts[category.name.toLowerCase()] || 0;
+    const data = categoryData[category.name.toLowerCase()];
     return {
       ...category,
-      totalRecipes,
-      // For now, let's assume new recipes are not tracked dynamically yet
-      newRecipes: totalRecipes > 0 ? totalRecipes : 0, 
+      totalRecipes: data?.totalRecipes || 0,
+      image: data?.image || category.image,
+      dataAiHint: data?.dataAiHint || category.dataAiHint,
+      newRecipes: data?.totalRecipes || 0, // Placeholder for now
     };
   });
 
