@@ -211,11 +211,7 @@ export default function RoulettePage() {
             
             {/* Center button */}
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
-                <img
-                    src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
-                    alt="Nati Recetas Logo"
-                    className="object-cover w-full h-full scale-105"
-                />
+                <RouletteIcon size="lg" />
             </button>
           </div>
           
@@ -267,5 +263,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
