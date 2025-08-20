@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart } from 'lucide-react';
 import Image from 'next/image';
@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight } from 'lucide-react';
 import { allRecipes } from "@/lib/recipes";
+import { NatiSignature } from "@/components/nati-signature";
 
 const getCategoryData = () => {
   const categoryMap: { [key: string]: { totalRecipes: number; image?: string; dataAiHint?: string } } = {};
@@ -142,8 +143,8 @@ export default function CategoriesPage() {
   return (
     <div className="animate-fade-in-up">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-foreground">Explora por Categoría</h1>
-        <p className="text-xl text-muted-foreground mt-2">Encuentra la receta perfecta para cada ocasión.</p>
+        <h1 className="text-4xl font-bold text-foreground">Elige tu aventura culinaria</h1>
+        <p className="text-xl text-muted-foreground mt-2">Aquí hay de todo, menos recetas aburridas. ¡Vamos al lío!</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {categories.map((category) => (
@@ -177,15 +178,20 @@ export default function CategoriesPage() {
               <CardContent className="flex-grow">
                 <p className="text-muted-foreground">{category.description}</p>
               </CardContent>
-              <div className="p-6 pt-0">
+              <CardFooter className="p-6 pt-0">
                 <Button className="w-full group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
                   Ver recetas <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </div>
+              </CardFooter>
             </Card>
           </Link>
         ))}
       </div>
+      <div className="mt-16">
+        <NatiSignature />
+      </div>
     </div>
   );
 }
+
+    
