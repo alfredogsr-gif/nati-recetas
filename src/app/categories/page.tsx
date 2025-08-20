@@ -23,14 +23,12 @@ const getCategoryData = () => {
       }
       categoryMap[normalizedTag].totalRecipes++;
       
-      // Assign image only if the category doesn't have one yet
       if (!categoryMap[normalizedTag].image) {
         if (recipe.image && !usedImages.has(recipe.image)) {
           categoryMap[normalizedTag].image = recipe.image;
           categoryMap[normalizedTag].dataAiHint = recipe.dataAiHint || recipe.title;
           usedImages.add(recipe.image);
         } else if (recipe.image2 && !usedImages.has(recipe.image2)) {
-          // If primary image is used, try the secondary image
           categoryMap[normalizedTag].image = recipe.image2;
           categoryMap[normalizedTag].dataAiHint = recipe.dataAiHint || recipe.title;
           usedImages.add(recipe.image2);
@@ -136,7 +134,6 @@ export default function CategoriesPage() {
       totalRecipes: data?.totalRecipes || 0,
       image: data?.image || category.image,
       dataAiHint: data?.dataAiHint || category.dataAiHint,
-      newRecipes: data?.totalRecipes || 0, // Placeholder for now
     };
   });
 
@@ -159,12 +156,6 @@ export default function CategoriesPage() {
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   data-ai-hint={category.dataAiHint}
                 />
-                 {category.newRecipes > 0 && <Badge 
-                  variant="default" 
-                  className="absolute top-3 right-3 bg-primary/90 backdrop-blur-sm"
-                >
-                  ✨ {category.newRecipes} Nuevas
-                </Badge>}
               </div>
               <CardHeader>
                 <div className="flex items-center justify-between">
