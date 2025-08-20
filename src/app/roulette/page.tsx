@@ -13,20 +13,20 @@ import Image from 'next/image';
 const prizePool: Recipe[] = [...allRecipes].slice(0, 8); // Limit to 8 for visual clarity
 
 const rouletteColors = [
-    'hsl(54, 96%, 62%)', // yellow-300ish
-    'hsl(326, 85%, 78%)', // pink-300ish
-    'hsl(212, 98%, 78%)', // blue-300ish
-    'hsl(150, 77%, 75%)', // green-200ish
-    'hsl(0, 95%, 78%)', // red-300ish
-    'hsl(256, 96%, 82%)', // violet-300ish
-    'hsl(33, 97%, 73%)', // orange-300ish
-    'hsl(82, 91%, 74%)', // lime-200ish
+    'hsl(var(--primary))',
+    'hsl(var(--accent))',
+    'hsl(var(--secondary))',
+    'hsl(33, 97%, 73%)',
+    'hsl(54, 96%, 62%)',
+    'hsl(326, 85%, 78%)',
+    'hsl(212, 98%, 78%)',
+    'hsl(150, 77%, 75%)',
 ];
 
 const segmentAngle = 360 / prizePool.length;
-// The clip path for a single segment (a triangle pointing outwards from the center)
-const segmentClipPath = `polygon(50% 50%, 100% 0, 100% 100%)`;
 
+// We create the conic gradient background based on the colors and angles
+const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.map((_, index) => `${rouletteColors[index % rouletteColors.length]} ${index * segmentAngle}deg, ${rouletteColors[index % rouletteColors.length]} ${(index + 1) * segmentAngle}deg`).join(', ')})`;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -78,48 +78,13 @@ export default function RoulettePage() {
 
             {/* The roulette wheel itself */}
             <div 
-              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner overflow-hidden" 
+              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
                 transition: 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)',
+                background: conicGradient,
               }}
             >
-              {prizePool.map((prize, index) => (
-                <div
-                  key={prize.id}
-                  className="absolute w-full h-full"
-                  style={{
-                    transform: `rotate(${segmentAngle * index}deg)`,
-                    clipPath: segmentClipPath,
-                  }}
-                >
-                  <div
-                    className="absolute w-full h-full"
-                    style={{
-                      transformOrigin: '0 0',
-                      // Skew is used to "un-distort" the content inside the clipped triangle
-                      transform: `skewY(-${90 - segmentAngle}deg) rotate(${segmentAngle / 2}deg)`,
-                      background: rouletteColors[index % rouletteColors.length],
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      paddingLeft: '50%', // Push content to the outer half
-                    }}
-                  >
-                     <Image
-                        src={prize.image}
-                        alt={prize.title}
-                        width={60}
-                        height={60}
-                        className="object-cover rounded-full shadow-lg"
-                        style={{
-                            // Rotate the image back to be upright
-                            transform: `skewY(${90 - segmentAngle}deg) rotate(-${segmentAngle / 2}deg)`
-                        }}
-                     />
-                  </div>
-                </div>
-              ))}
             </div>
             
             {/* Center button */}
