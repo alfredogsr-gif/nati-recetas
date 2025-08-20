@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Gift, Users, Eye } from "lucide-react";
+import { Loader2, Gift, Users, Eye } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import type { Recipe } from '@/lib/recipes';
@@ -158,8 +158,14 @@ export default function RoulettePage() {
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
         <CardHeader>
-          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
-            <Dices className="w-12 h-12 text-primary" />
+          <div className="mx-auto w-fit mb-4">
+            <Image
+                src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
+                alt="Logo de Nati Recetas"
+                width={64}
+                height={64}
+                className="rounded-full shadow-lg"
+            />
           </div>
           <CardTitle className="text-3xl font-bold">{randomTitle || 'La Ruleta de Nati'}</CardTitle>
           <CardDescription className="text-lg text-muted-foreground px-4">

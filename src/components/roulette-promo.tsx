@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dices, ArrowRight, Users, Gift, Eye, ZoomIn } from "lucide-react";
+import { ArrowRight, Users, Gift, Eye, ZoomIn } from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
 import { prizeEbooks } from '@/lib/ebooks';
@@ -18,6 +18,16 @@ import {
 } from "@/components/ui/dialog";
 
 const prizeEbook = prizeEbooks[0];
+
+const RouletteIcon = () => (
+    <Image 
+        src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
+        alt="Ruleta"
+        width={48}
+        height={48}
+        className="rounded-full shrink-0"
+    />
+);
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
     <div className="flex items-center gap-3">
@@ -75,7 +85,7 @@ export function RoulettePromo() {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="flex items-center gap-4">
-              <Dices className="w-12 h-12 text-primary/80 shrink-0" />
+              <RouletteIcon />
               <div>
                 <h3 className="text-lg font-bold text-foreground">¡La Ruleta está que arde!</h3>
                 <p className="text-muted-foreground text-sm">¿Te atreves a probar suerte? ¡Hay premios esperándote!</p>
@@ -134,8 +144,8 @@ export function RoulettePromo() {
             </DialogHeader>
             <Link href="/roulette" className="mt-4 block">
                 <Button className="w-full">
-                    <Dices className="mr-2 h-4 w-4" />
-                    Probar suerte en la ruleta
+                    <RouletteIcon />
+                    <span className="ml-2">Probar suerte en la ruleta</span>
                 </Button>
             </Link>
           </div>

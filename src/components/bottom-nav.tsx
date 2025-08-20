@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, Dices } from "lucide-react";
+import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -14,12 +14,23 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Button } from "./ui/button";
+import Image from "next/image";
 
+
+const RouletteIcon = () => (
+    <Image 
+        src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
+        alt="Ruleta"
+        width={24}
+        height={24}
+        className="rounded-full"
+    />
+);
 
 const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
-  { href: "/roulette", label: "Ruleta", icon: Dices },
+  { href: "/roulette", label: "Ruleta", icon: RouletteIcon },
 ];
 
 const myKitchenNavItems = [
