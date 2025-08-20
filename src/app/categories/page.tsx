@@ -12,16 +12,32 @@ import { allRecipes } from "@/lib/recipes";
 
 const getCategoryData = () => {
   const categoryMap: { [key: string]: { totalRecipes: number; image?: string; dataAiHint?: string } } = {};
+  const usedImages = new Set<string>();
 
   allRecipes.forEach(recipe => {
     recipe.tags?.forEach(tag => {
       const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
       if (!categoryMap[normalizedTag]) {
-        categoryMap[normalizedTag] = { totalRecipes: 0, image: recipe.image, dataAiHint: recipe.dataAiHint || recipe.title };
+        categoryMap[normalizedTag] = { totalRecipes: 0 };
       }
       categoryMap[normalizedTag].totalRecipes++;
+      
+      // Assign image only if the category doesn't have one yet
+      if (!categoryMap[normalizedTag].image) {
+        if (recipe.image && !usedImages.has(recipe.image)) {
+          categoryMap[normalizedTag].image = recipe.image;
+          categoryMap[normalizedTag].dataAiHint = recipe.dataAiHint || recipe.title;
+          usedImages.add(recipe.image);
+        } else if (recipe.image2 && !usedImages.has(recipe.image2)) {
+          // If primary image is used, try the secondary image
+          categoryMap[normalizedTag].image = recipe.image2;
+          categoryMap[normalizedTag].dataAiHint = recipe.dataAiHint || recipe.title;
+          usedImages.add(recipe.image2);
+        }
+      }
     });
   });
+
   return categoryMap;
 };
 
