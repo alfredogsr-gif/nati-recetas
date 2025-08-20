@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coffee, Soup, Moon, GlassOfWine, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, WheatOff, CookingPot as TraditionalIcon } from 'lucide-react';
+import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, WheatOff, CookingPot as TraditionalIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +43,7 @@ const categories = [
   {
     name: "Aperitivos",
     description: "Para abrir boca y compartir con amigos.",
-    icon: <GlassOfWine className="w-6 h-6 text-primary" />,
+    icon: <Martini className="w-6 h-6 text-primary" />,
     image: "https://placehold.co/400x300.png",
     dataAiHint: "cheese board appetizer",
     newRecipes: 0,
@@ -110,7 +110,7 @@ const categories = [
     totalRecipes: 0,
     href: "/categories/conservas"
   },
-  {
+    {
     name: "Pollo",
     description: "Recetas con el ingrediente estrella.",
     icon: <TraditionalIcon className="w-6 h-6 text-primary" />,

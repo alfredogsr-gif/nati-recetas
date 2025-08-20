@@ -27,7 +27,7 @@ export const allRecipes: Recipe[] = [
         description: "El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg", 
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati.jpg",
-        tags: ["Pollo", "Cocina Italiana", "Plato principal", "Fácil", "Cena Rápida"],
+        tags: ["Pollo", "Comidas", "Cenas", "Fácil"],
         ingredients: [
           "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
           "250 g de tomates cherry (fáciles, frescos o en cajita)",
