@@ -23,13 +23,6 @@ const mainFeatures = [
     icon: <Sparkles className="w-8 h-8 text-primary" />,
     dataAiHint: "mystery box"
   },
-  {
-    title: "Ruleta",
-    description: "Deja que el azar elija por ti.",
-    href: "/roulette",
-    icon: <Dices className="w-8 h-8 text-primary" />,
-    dataAiHint: "food roulette"
-  },
 ];
 
 const natiQuotes = [
@@ -131,7 +124,7 @@ export default function Home() {
       <RoulettePromo />
 
       {/* Quick Access Buttons */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {mainFeatures.map((feature) => (
           <Link href={feature.href} key={feature.title} className="group">
             <Card className="h-full bg-card hover:bg-card/80 transition-colors duration-300 shadow-md hover:shadow-xl rounded-2xl border-transparent hover:border-primary/20">
