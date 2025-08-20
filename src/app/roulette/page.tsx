@@ -18,8 +18,16 @@ type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
 const ebookPrize: Prize = { ...prizeEbooks[0], type: 'ebook' };
 
-// Create a pool of 7 recipes and 1 ebook
-const prizePool: Prize[] = [...recipePrizes, ebookPrize];
+// Create a pool of prizes. Ensure we have 8 prizes if possible.
+const prizePool: Prize[] = [...recipePrizes];
+if (prizePool.length < 8) {
+    prizePool.push(ebookPrize);
+}
+// Fill up with more recipes if we still don't have 8
+if (prizePool.length < 8 && allRecipes.length > recipePrizes.length) {
+    const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + (8 - prizePool.length)).map(r => ({ ...r, type: 'recipe' as const }));
+    prizePool.push(...moreRecipes);
+}
 
 
 const rouletteColors = [
