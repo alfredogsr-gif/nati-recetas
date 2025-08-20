@@ -12,16 +12,24 @@ import { allRecipes } from "@/lib/recipes";
 import { NatiSignature } from "@/components/nati-signature";
 
 const getCategoryData = () => {
-  const categoryMap: { [key: string]: { totalRecipes: number; image?: string; dataAiHint?: string } } = {};
+  const categoryMap: { [key: string]: { totalRecipes: number; image?: string; dataAiHint?: string, hasNewRecipes?: boolean } } = {};
   const usedImages = new Set<string>();
+
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
   allRecipes.forEach(recipe => {
     recipe.tags?.forEach(tag => {
       const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
       if (!categoryMap[normalizedTag]) {
-        categoryMap[normalizedTag] = { totalRecipes: 0 };
+        categoryMap[normalizedTag] = { totalRecipes: 0, hasNewRecipes: false };
       }
       categoryMap[normalizedTag].totalRecipes++;
+      
+      const recipeDate = new Date(recipe.publishedAt);
+      if (recipeDate >= sevenDaysAgo) {
+          categoryMap[normalizedTag].hasNewRecipes = true;
+      }
       
       if (!categoryMap[normalizedTag].image) {
         if (recipe.image && !usedImages.has(recipe.image)) {
@@ -134,6 +142,7 @@ export default function CategoriesPage() {
       totalRecipes: data?.totalRecipes || 0,
       image: data?.image || category.image,
       dataAiHint: data?.dataAiHint || category.dataAiHint,
+      hasNewRecipes: data?.hasNewRecipes || false,
     };
   });
 
@@ -156,6 +165,9 @@ export default function CategoriesPage() {
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   data-ai-hint={category.dataAiHint}
                 />
+                {category.hasNewRecipes && (
+                    <Badge className="absolute top-3 right-3 text-sm animate-fade-in-up bg-primary shadow-lg">¡NUEVO!</Badge>
+                )}
               </div>
               <CardHeader>
                 <div className="flex items-center justify-between">

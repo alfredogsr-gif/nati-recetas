@@ -18,6 +18,7 @@ export interface Recipe {
   servings?: string;
   href: string;
   dataAiHint?: string;
+  publishedAt: string; // ISO 8601 format: YYYY-MM-DD
 }
 
 export const allRecipes: Recipe[] = [
@@ -60,5 +61,6 @@ export const allRecipes: Recipe[] = [
         servings: "4 personas",
         dataAiHint: "chicken caprese", 
         href: "/recipes/pollo-caprese-de-supermercado",
+        publishedAt: '2024-01-01', // Past date, so it won't show as new
     },
 ];
