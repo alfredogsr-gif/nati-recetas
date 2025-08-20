@@ -44,7 +44,6 @@ const rouletteColors = [
 
 const segmentAngle = 360 / prizePool.length;
 
-// We create the conic gradient background based on the colors and angles
 const gradientParts = prizePool.map((_, index) => {
   const color = rouletteColors[index % rouletteColors.length];
   const startAngle = index * segmentAngle;

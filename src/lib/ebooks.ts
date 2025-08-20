@@ -45,11 +45,11 @@ export const allEbooks: Ebook[] = [
   // --- Ebooks de regalo / exclusivos ---
   {
     id: 'ebook-premio-ruleta',
-    title: "E-book Exclusivo: Las Recetas más Virales",
-    description: "¡Premio! Has ganado este e-book exclusivo de la ruleta. Descubre los secretos detrás de los platos que arrasan en redes sociales y sorprende a todos.",
+    title: "E-book Exclusivo: Galletas Irresistibles",
+    description: "¡Premio! Has ganado este e-book exclusivo con mis mejores recetas de galletas. ¡A hornear se ha dicho!",
     image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/blue-modern-woman-fashion-magazine-covers.jpg",
-    href: "https://payhip.com/b/QsgBe", // Placeholder for actual download link
-    dataAiHint: "viral recipes ebook",
+    href: "https://payhip.com/b/Pdjiy",
+    dataAiHint: "cookie recipes ebook",
     isStoreItem: false,
   },
   {
