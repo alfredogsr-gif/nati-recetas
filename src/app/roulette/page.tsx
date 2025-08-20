@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dices, Loader2, Award } from "lucide-react";
+import { Dices, Loader2, Award, Pizza } from "lucide-react";
 import { allRecipes } from '@/lib/recipes';
 import { RecipeCard } from '@/components/recipe-card';
 import { EbookCard } from '@/components/ebook-card';
@@ -15,12 +15,23 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 
 const rouletteEbookPrize = allEbooks.find(e => e.id === 'recetas-virales-tiktok');
+const pizzaPrize: Prize = {
+    id: 'pizza-night',
+    name: '¡Noche de Pizza!',
+    title: '¡Noche de Pizza!',
+    image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/pizza-ruleta-2.png',
+    description: 'El destino ha hablado. Esta noche, las reglas las pones tú (y tu pizzería de confianza). ¡A disfrutar sin cocinar!',
+    tags: ['Premio', 'Pizza', 'Relax'],
+    href: '#',
+};
 
-type Prize = (Recipe | Ebook) & { name: string };
+
+type Prize = (Recipe | Ebook | typeof pizzaPrize) & { name: string };
 
 const prizePool: Prize[] = [
     ...(allRecipes.map(r => ({...r, name: r.title}))),
-    ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : [])
+    ...(rouletteEbookPrize ? [{...rouletteEbookPrize, name: rouletteEbookPrize.title}] : []),
+    pizzaPrize
 ];
 
 const rouletteColors = [
@@ -34,7 +45,8 @@ const rouletteColors = [
     '#d9f99d', // lime-200
 ];
 
-const conicGradient = `conic-gradient(from 157.5deg, ${rouletteColors.map((color, index) => `${color} ${index * 45}deg, ${color} ${(index + 1) * 45}deg`).join(', ')})`;
+const segmentAngle = 360 / prizePool.length;
+const conicGradient = `conic-gradient(from ${-segmentAngle/2}deg, ${prizePool.map((_, index) => `${rouletteColors[index % rouletteColors.length]} ${index * segmentAngle}deg, ${rouletteColors[index % rouletteColors.length]} ${(index + 1) * segmentAngle}deg`).join(', ')})`;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -52,10 +64,10 @@ export default function RoulettePage() {
     const prize = prizePool[prizeIndex];
 
     const fullRotations = Math.floor(Math.random() * 3) + 4; // Entre 4 y 6 vueltas
-    const prizeAngle = 360 / prizePool.length * prizeIndex;
-    const randomOffsetInSegment = Math.random() * (360 / prizePool.length - 10) + 5;
+    const prizeAngle = 360 - (segmentAngle * prizeIndex);
+    const randomOffsetInSegment = Math.random() * (segmentAngle - 10) + 5;
     
-    const newRotation = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
+    const newRotation = (360 * fullRotations) + prizeAngle - (segmentAngle/2) - randomOffsetInSegment;
     
     setRotation(prevRotation => prevRotation + newRotation);
 
@@ -84,7 +96,13 @@ export default function RoulettePage() {
   };
   
   const isRecipe = (prize: Prize): prize is Recipe => {
-    return 'tags' in prize;
+    return 'tags' in prize && prize.id !== 'pizza-night';
+  }
+  const isEbook = (prize: Prize): prize is Ebook => {
+    return 'isStoreItem' in prize;
+  }
+   const isPizza = (prize: Prize): prize is typeof pizzaPrize => {
+    return prize.id === 'pizza-night';
   }
   
   return (
@@ -143,15 +161,17 @@ export default function RoulettePage() {
       {selectedPrize && !isSpinning && (
          <div className="mt-12 w-full max-w-md animate-fade-in-up">
             <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-                {isRecipe(selectedPrize) ? "¡La receta elegida es...!" : <><Award className="text-primary w-6 h-6"/> ¡Has ganado un premio!</>}
+                {isRecipe(selectedPrize) && "¡La receta elegida es...!"}
+                {isEbook(selectedPrize) && <><Award className="text-primary w-6 h-6"/> ¡Has ganado un E-book!</>}
+                {isPizza(selectedPrize) && <><Pizza className="text-primary w-6 h-6"/> ¡El destino ha hablado!</>}
             </h2>
-            {isRecipe(selectedPrize) ? (
-                <RecipeCard recipe={selectedPrize} />
-            ) : (
-                <EbookCard ebook={selectedPrize as Ebook} />
-            )}
+            {isRecipe(selectedPrize) && <RecipeCard recipe={selectedPrize} />}
+            {isEbook(selectedPrize) && <EbookCard ebook={selectedPrize} />}
+            {isPizza(selectedPrize) && <RecipeCard recipe={selectedPrize} />}
         </div>
       )}
     </div>
   );
 }
+
+    
