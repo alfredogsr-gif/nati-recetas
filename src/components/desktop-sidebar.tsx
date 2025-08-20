@@ -8,30 +8,13 @@ import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { useSidebar } from "@/hooks/use-sidebar";
 import Image from "next/image";
-
-const RouletteIcon = () => (
-    <div 
-      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
-      style={{
-        padding: '2px',
-        background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
-      }}
-    >
-        <Image 
-            src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
-            alt="Ruleta"
-            width={20}
-            height={20}
-            className="rounded-full bg-background"
-        />
-    </div>
-);
+import { RouletteIcon } from "./roulette-icon";
 
 const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
   { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
-  { href: "/roulette", label: "Ruleta", icon: RouletteIcon },
+  { href: "/roulette", label: "Ruleta", icon: () => <RouletteIcon size="sm" /> },
 ];
 
 const myKitchenNavItems = [
@@ -110,7 +93,7 @@ function SidebarNavGroup({ items, title, isSidebarOpen }: { items: any[], title:
                         )}
                     >
                          {typeof Icon === 'string' ? 
-                            <span className="h-6 w-6 text-xl flex items-center justify-center">{Icon}</span> : 
+                            <span className="h-6 w-6 text-xl flex items-center justify-center shrink-0">{Icon}</span> : 
                             <Icon />
                         }
                         <span className={cn("ml-3 transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>{label}</span>

@@ -13,6 +13,7 @@ import { prizeEbooks } from '@/lib/ebooks';
 import type { Ebook } from '@/lib/ebooks';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
+import { RouletteIcon } from '@/components/roulette-icon';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
@@ -72,25 +73,6 @@ const rouletteDescriptions = [
     "Dale un giro a tu menú diario. Literalmente. Pulsa el botón y descubre tu próxima receta estrella.",
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
-
-const RouletteIcon = () => (
-    <div 
-      className="w-16 h-16 rounded-full flex items-center justify-center"
-      style={{
-        padding: '4px',
-        background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
-      }}
-    >
-        <Image 
-            src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
-            alt="Ruleta"
-            width={56}
-            height={56}
-            className="rounded-full bg-background"
-        />
-    </div>
-);
-
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -177,7 +159,7 @@ export default function RoulettePage() {
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
         <CardHeader>
           <div className="mx-auto w-fit mb-4">
-            <RouletteIcon />
+            <RouletteIcon size="lg" />
           </div>
           <CardTitle className="text-3xl font-bold">{randomTitle || 'La Ruleta de Nati'}</CardTitle>
           <CardDescription className="text-lg text-muted-foreground px-4">

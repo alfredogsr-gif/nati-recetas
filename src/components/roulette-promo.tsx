@@ -16,26 +16,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { RouletteIcon } from './roulette-icon';
 
 const prizeEbook = prizeEbooks[0];
-
-const RouletteIcon = () => (
-    <div 
-      className="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
-      style={{
-        padding: '4px',
-        background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
-      }}
-    >
-        <Image 
-            src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
-            alt="Ruleta"
-            width={40}
-            height={40}
-            className="rounded-full bg-background"
-        />
-    </div>
-);
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
     <div className="flex items-center gap-3">
@@ -93,7 +76,7 @@ export function RoulettePromo() {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="flex items-center gap-4">
-              <RouletteIcon />
+              <RouletteIcon size="md" />
               <div>
                 <h3 className="text-lg font-bold text-foreground">¡La Ruleta está que arde!</h3>
                 <p className="text-muted-foreground text-sm">¿Te atreves a probar suerte? ¡Hay premios esperándote!</p>
@@ -153,22 +136,8 @@ export function RoulettePromo() {
             <Link href="/roulette" className="mt-4 block">
                 <Button className="w-full" asChild>
                     <div className="flex items-center">
-                        <div 
-                        className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mr-2"
-                        style={{
-                            padding: '2px',
-                            background: 'conic-gradient(from 180deg at 50% 50%, #ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)',
-                        }}
-                        >
-                            <Image 
-                                src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png" 
-                                alt="Ruleta"
-                                width={20}
-                                height={20}
-                                className="rounded-full bg-background"
-                            />
-                        </div>
-                        <span>Probar suerte en la ruleta</span>
+                       <RouletteIcon size="sm" />
+                        <span className='ml-2'>Probar suerte en la ruleta</span>
                     </div>
                 </Button>
             </Link>
