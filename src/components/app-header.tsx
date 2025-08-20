@@ -20,11 +20,11 @@ const Logo = () => (
 );
 
 const youtubePhrases = [
-  "¡Recetas en vídeo en mi canal! 👀",
-  "Nuevos vídeos en YouTube 🎬",
-  "En YouTube me mancho las manos 😉",
-  "¿Prefieres vídeo? ¡Al canal!",
-  "¡Recetas en vídeo! Míralas."
+  "¡Recetas en vídeo!",
+  "Nuevos vídeos 🎬",
+  "Canal de YouTube 😉",
+  "¿Prefieres vídeo?",
+  "¡Directo a YouTube!"
 ];
 
 
@@ -51,6 +51,7 @@ export default function AppHeader() {
           </Link>
       </div>
       
+      {/* Desktop YouTube Link */}
       <div className="hidden md:flex flex-1 items-center justify-center gap-1 text-center px-2">
           <span className="relative flex h-3 w-3 mr-1 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
@@ -67,6 +68,12 @@ export default function AppHeader() {
       </div>
 
       <div className="flex items-center justify-end gap-2">
+        {/* Mobile YouTube Link */}
+        <Button variant="ghost" size="icon" asChild className="md:hidden">
+            <a href="https://www.youtube.com/@natirecetascaseras" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube">
+              <Youtube className="h-6 w-6 text-red-600" />
+            </a>
+        </Button>
         <ThemeToggle />
       </div>
     </header>

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, Dices, Youtube } from "lucide-react";
+import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, Dices } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,6 @@ const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
   { href: "/roulette", label: "Ruleta", icon: Dices },
-  { href: "https://www.youtube.com/@natirecetascaseras", label: "YouTube", icon: Youtube },
 ];
 
 const myKitchenNavItems = [
@@ -39,28 +38,23 @@ export function BottomNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-16 bg-background border-t z-50 md:hidden">
-      <div className="grid h-full grid-cols-5">
+      <div className="grid h-full grid-cols-4">
         {mainNavItems.map(({ href, label, icon: Icon }) => {
           const isActive = pathname === href;
-          const isExternal = href.startsWith('http');
-          const Component = isExternal ? 'a' : Link;
-
           return (
-            <Component
+            <Link
               key={label}
               href={href}
-              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className={cn(
                 "flex flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
                 isActive
                   ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground",
-                label === 'YouTube' && 'text-red-600'
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Icon className="h-6 w-6" />
               <span>{label}</span>
-            </Component>
+            </Link>
           );
         })}
         <Sheet>
