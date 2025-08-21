@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu } from "lucide-react";
+import { Heart, Home, Soup, Sparkles, BookHeart, Store, ShoppingCart, Menu, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,7 @@ const myKitchenNavItems = [
 const storeNavItems = [
     { href: "/ebooks", label: "Tienda", icon: Store },
     { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
+    { href: "/add-recipe", label: "Añadir", icon: PlusCircle },
 ]
 
 export function BottomNav() {
@@ -85,7 +86,7 @@ export function BottomNav() {
                                 isActive ? "bg-primary/10 text-primary" : "bg-muted"
                             )}
                         >
-                            {typeof Icon === 'string' ? <span className="h-6 w-6 text-2xl">{Icon}</span> : <Icon className="h-6 w-6" />}
+                            <Icon className="h-6 w-6" />
                             <span className="text-xs text-center font-semibold">{label}</span>
                         </Link>
                     )

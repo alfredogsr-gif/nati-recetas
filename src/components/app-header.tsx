@@ -7,6 +7,8 @@ import { Youtube, Menu } from "lucide-react";
 import { Button } from "./ui/button";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useSidebar } from "@/hooks/use-sidebar";
+import { cn } from "@/lib/utils";
 
 const Logo = () => (
   <Image
@@ -29,6 +31,7 @@ const youtubePhrases = [
 
 export default function AppHeader() {
   const [youtubePhrase, setYoutubePhrase] = useState('');
+  const { toggleSidebar, isSidebarOpen } = useSidebar();
 
   useEffect(() => {
     setYoutubePhrase(youtubePhrases[Math.floor(Math.random() * youtubePhrases.length)]);
@@ -37,10 +40,16 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <div className="flex items-center gap-2 flex-shrink-0">
-          {/* El botón de menú se gestiona desde el sidebar en desktop, no es necesario aquí */}
+          <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu />
+              <span className="sr-only">Toggle Menu</span>
+          </Button>
           <Link href="/" className="flex items-center gap-2">
             <Logo />
-            <span className="text-xl font-bold hidden md:inline-block">
+            <span className={cn(
+              "text-xl font-bold hidden",
+              isSidebarOpen ? 'md:hidden' : 'md:inline-block'
+            )}>
               Nati Recetas 🍃
             </span>
           </Link>

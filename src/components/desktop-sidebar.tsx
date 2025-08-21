@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight } from "lucide-react";
+import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight, PlusCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { useSidebar } from "@/hooks/use-sidebar";
@@ -21,7 +21,7 @@ const myKitchenNavItems = [
   { href: "/favorites", label: "Favoritos", icon: Heart },
   { href: "/shopping-list", label: "Lista de la Compra", icon: ShoppingCart },
   { href: "/my-books", label: "Mis Libros", icon: BookHeart },
-  { href: "/add-recipe", label: "Añadir Receta", icon: "➕" },
+  { href: "/add-recipe", label: "Añadir Receta", icon: PlusCircle },
 ];
 
 const storeNavItems = [
@@ -30,14 +30,18 @@ const storeNavItems = [
 
 export function DesktopSidebar() {
     const { isSidebarOpen, toggleSidebar } = useSidebar();
+    const pathname = usePathname();
 
     return (
         <aside className={cn(
             "hidden md:flex flex-col border-r bg-background transition-all duration-300 ease-in-out",
             isSidebarOpen ? "w-64" : "w-20"
         )}>
-            <div className="flex items-center h-16 border-b px-4 shrink-0">
-                <Link href="/" className="flex items-center gap-2">
+            <div className={cn(
+                "flex items-center h-16 border-b px-4 shrink-0",
+                 isSidebarOpen ? "justify-between" : "justify-center"
+                )}>
+                <Link href="/" className={cn("flex items-center gap-2", !isSidebarOpen && "hidden")}>
                      <Image
                         src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
                         alt="Nati Recetas Logo"
@@ -49,26 +53,23 @@ export function DesktopSidebar() {
                         Nati Recetas 🍃
                     </span>
                 </Link>
+                <Button variant="ghost" size="icon" onClick={toggleSidebar} className="shrink-0">
+                    {isSidebarOpen ? <PanelLeft className="h-5 w-5" /> : <PanelRight className="h-5 w-5" />}
+                    <span className="sr-only">Toggle Sidebar</span>
+                </Button>
             </div>
             <div className="flex-1 overflow-y-auto">
                 <nav className="flex flex-col p-4 space-y-4">
-                    <SidebarNavGroup items={mainNavItems} title="Menú" isSidebarOpen={isSidebarOpen} />
-                    <SidebarNavGroup items={myKitchenNavItems} title="Mi Cocina" isSidebarOpen={isSidebarOpen} />
-                    <SidebarNavGroup items={storeNavItems} title="Tienda" isSidebarOpen={isSidebarOpen} />
+                    <SidebarNavGroup items={mainNavItems} title="Menú" isSidebarOpen={isSidebarOpen} pathname={pathname} />
+                    <SidebarNavGroup items={myKitchenNavItems} title="Mi Cocina" isSidebarOpen={isSidebarOpen} pathname={pathname}/>
+                    <SidebarNavGroup items={storeNavItems} title="Tienda" isSidebarOpen={isSidebarOpen} pathname={pathname}/>
                 </nav>
-            </div>
-            <div className="p-4 border-t mt-auto">
-                <Button variant="ghost" onClick={toggleSidebar} className="w-full justify-start">
-                    {isSidebarOpen ? <PanelLeft className="h-5 w-5 mr-2" /> : <PanelRight className="h-5 w-5" />}
-                    <span className={cn(isSidebarOpen ? "opacity-100" : "opacity-0")}>Cerrar menú</span>
-                </Button>
             </div>
         </aside>
     )
 }
 
-function SidebarNavGroup({ items, title, isSidebarOpen }: { items: any[], title: string, isSidebarOpen: boolean}) {
-  const pathname = usePathname();
+function SidebarNavGroup({ items, title, isSidebarOpen, pathname }: { items: any[], title: string, isSidebarOpen: boolean, pathname: string}) {
 
   return (
     <div>
@@ -92,10 +93,7 @@ function SidebarNavGroup({ items, title, isSidebarOpen }: { items: any[], title:
                             !isSidebarOpen && "justify-center"
                         )}
                     >
-                         {typeof Icon === 'string' ? 
-                            <span className="h-6 w-6 text-xl flex items-center justify-center shrink-0">{Icon}</span> : 
-                            <Icon />
-                        }
+                         <Icon className="h-6 w-6 shrink-0"/>
                         <span className={cn("ml-3 transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>{label}</span>
                     </Link>
                 );
