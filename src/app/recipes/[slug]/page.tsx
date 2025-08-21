@@ -3,13 +3,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -49,8 +49,10 @@ const AdPlaceholderCard = () => (
   </Card>
 );
 
-export default function RecipePage({ params }: { params: { slug: string } }) {
-  const recipe = allRecipes.find(r => r.id === params.slug);
+export default function RecipePage({ params: initialParams }: { params: { slug: string } }) {
+  const params = useParams();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const recipe = useMemo(() => allRecipes.find(r => r.id === slug), [slug]);
   
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
@@ -242,7 +244,7 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
           />
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
-                {params.slug === 'pollo-caprese-de-supermercado' && <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>}
+                {slug === 'pollo-caprese-de-supermercado' && <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>}
                 <h1 className="text-4xl font-bold print-h1">{recipe.title}</h1>
                  {recipe.quote ? (
                     <p className="mt-2 text-lg max-w-3xl print-p italic text-white/90">{recipe.quote}</p>
@@ -459,3 +461,5 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
     </div>
   );
 }
+
+    
