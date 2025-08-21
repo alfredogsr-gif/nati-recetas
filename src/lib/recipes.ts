@@ -80,18 +80,41 @@ export const allRecipes: Recipe[] = [
     },
     {
         id: 'ensalada-cesar-con-pollo-crujiente',
-        title: 'Ensalada César con Pollo Crujiente',
-        description: 'La reina de las ensaladas con un toque crujiente que la lleva a otro nivel. ¡Ideal para una comida completa!',
-        image: 'https://i.imgur.com/e3I6L1b.jpeg',
-        tags: ['Ensaladas', 'Pollo', 'Comidas', 'Cenas'],
-        ingredients: [ '1 lechuga romana', '2 pechugas de pollo', 'Pan para picatostes', 'Queso parmesano en lascas', 'Salsa César' ],
-        steps: [ 'Corta el pollo en tiras, empanalo y fríelo hasta que esté dorado y crujiente.', 'Tuesta el pan con ajo y aceite para hacer los picatostes.', 'Lava y corta la lechuga.', 'Mezcla la lechuga con la salsa César, el pollo, los picatostes y el queso parmesano.' ],
-        prepTime: '25 min',
+        title: 'Ensalada César con Pollo',
+        quote: "Si algo funciona, no lo toques… solo ponle un pollo jugoso y un buen parmesano.",
+        description: 'Hay recetas que no pasan de moda, y esta es una de ellas. La ensalada César con pollo, hecha en casa con picatostes de verdad, una salsa cremosa con chispa y un pollo bien jugoso, es de esas que salvan cenas, comidas familiares o el tupper del trabajo. Una receta sencilla, sin complicaciones, que demuestra que lo de siempre sigue funcionando… y bien.',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes-1.jpg',
+        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes.jpg',
+        tags: ['Ensaladas', 'Pollo', 'Comidas', 'Cenas', 'Fácil'],
+        ingredients: [
+            '1 pechuga de pollo grande, cocida y desmenuzada o en tiras',
+            '1 corazón de lechuga romana, lavada y troceada',
+            '2 rebanadas de pan de molde (para hacer picatostes caseros)',
+            '1/4 taza de queso parmesano rallado',
+            '2 cucharadas de aceite de oliva',
+            '1 diente de ajo, picado fino',
+            '1/2 taza de mayonesa',
+            '2 cucharadas de zumo de limón',
+            '1 cucharadita de mostaza de Dijon',
+            '1 cucharadita de salsa Perrins (Worcestershire)',
+            '1 filete de anchoa en aceite, muy picado (opcional)',
+            'Pimienta negra al gusto',
+        ],
+        steps: [
+            'Corta el pan de molde en cuadraditos. En una sartén con 1 cucharada de aceite, sofríe el ajo y dora los cubitos hasta que queden crujientes. Reserva.',
+            'En un bol, mezcla la mayonesa, el zumo de limón, la mostaza, la Perrins, la anchoa (si quieres) y pimienta negra. Añade 1 cucharada de aceite y mezcla hasta que quede cremoso.',
+            'En un bol grande, coloca la lechuga troceada y añade el pollo desmenuzado.',
+            'Incorpora los picatostes y el parmesano.',
+            'Añade la salsa César por encima y mezcla con suavidad hasta que todo quede impregnado.',
+            'Termina con un poco más de pimienta negra recién molida y, si te gusta, un chorrito de limón.',
+        ],
+        natiTip: "Si quieres el pollo jugoso, cocínalo en agua con sal, un diente de ajo y una hoja de laurel, o a la plancha con sal y unas gotas de limón. Así queda con más sabor y no seco.",
+        prepTime: '20 min',
         difficulty: 'Fácil',
         servings: '2 personas',
         href: '/recipes/ensalada-cesar-con-pollo-crujiente',
         dataAiHint: "caesar salad",
-        publishedAt: '2024-07-10',
+        publishedAt: '2024-07-25',
     },
     {
         id: 'tacos-de-carnitas',
@@ -199,3 +222,5 @@ export const allRecipes: Recipe[] = [
         publishedAt: '2024-06-10'
     }
 ];
+
+    
