@@ -159,8 +159,9 @@ export default function RoulettePage() {
 
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const winningPrize = prizePool[winningPrizeIndex];
-
+    
     const fullRotations = 5 * 360;
+    // The stop angle should point to the middle of the winning segment
     const stopAngle = winningPrizeIndex * segmentAngle;
     const targetRotation = fullRotations + (360 - stopAngle);
 
@@ -171,7 +172,7 @@ export default function RoulettePage() {
         rouletteRef.current.style.transition = 'none';
         rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`;
         
-        // Force a reflow
+        // Force a reflow to apply the reset
         rouletteRef.current.offsetHeight; 
         
         // Apply the new spin animation
@@ -220,10 +221,10 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute w-full h-full"
-                  style={{ transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)` }}
+                  className="absolute w-full h-full flex justify-center"
+                  style={{ transform: `rotate(${index * segmentAngle}deg)` }}
                 >
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 pt-5">
+                  <div className="absolute top-0 pt-5">
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
                     ) : (
@@ -301,3 +302,6 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+
+    
