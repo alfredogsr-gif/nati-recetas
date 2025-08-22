@@ -51,14 +51,16 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
+    const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
+    
     const fixedRecipeIds = [
-        'pollo-caprese-de-supermercado',
+        'vasitos-yogur-melocoton-asado',
         'tacos-de-carnitas-caseros',
         'ensalada-cesar-con-pollo-crujiente',
         'melomisu',
         'tosta-de-pollo-a-limon',
         'peras-asadas-queso-azul',
-        'vasitos-yogur-melocoton-asado'
+        'pollo-caprese-de-supermercado'
     ];
     
     const fixedRecipes = fixedRecipeIds
@@ -66,15 +68,14 @@ const getPrizes = (): Prize[] => {
         .filter((r): r is Recipe => !!r)
         .map(r => ({ ...r, type: 'recipe' as const }));
 
-    const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
-
     const prizes: Prize[] = [];
     if (ebookPrize) {
         prizes.push(ebookPrize);
     }
     prizes.push(...fixedRecipes);
     
-    return prizes;
+    // Ensure we always have exactly 8 prizes to match the colors
+    return prizes.slice(0, 8);
 };
 
 
@@ -219,15 +220,15 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-start items-center"
+                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left"
                   style={{
                     transform: `rotate(${index * segmentAngle}deg)`,
                   }}
                 >
                   <div
-                    className="flex flex-col items-center justify-center"
+                    className="flex flex-col items-center justify-center w-full h-full"
                     style={{
-                      transform: `rotate(${segmentAngle / 2}deg) translateY(-60%)`,
+                      transform: `rotate(${segmentAngle / 2}deg) translateY(-50%)`,
                     }}
                   >
                      {prize.type === 'ebook' ? (
