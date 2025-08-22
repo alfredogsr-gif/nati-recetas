@@ -12,6 +12,7 @@ import { useMemo } from "react";
 
 // Helper function to normalize strings (remove accents, to lower case)
 const normalizeString = (str: string) => {
+  if (!str) return '';
   return str
     .toLowerCase()
     .normalize("NFD")
@@ -24,21 +25,23 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
 
   const recipes = useMemo(() => {
     const normalizedCategorySlug = normalizeString(categorySlug);
+    if (!normalizedCategorySlug) return [];
     return allRecipes.filter(recipe => 
       recipe.tags?.some(tag => normalizeString(tag) === normalizedCategorySlug)
     );
   }, [categorySlug]);
   
   const categoryName = useMemo(() => {
-    if (recipes.length > 0) {
-      const normalizedCategorySlug = normalizeString(categorySlug);
-      // Find the tag that matches the slug and return its original form (with accents)
-      const matchingTag = recipes[0].tags?.find(tag => normalizeString(tag) === normalizedCategorySlug);
+    const normalizedSlug = normalizeString(categorySlug);
+    // Find a recipe to get the original tag name with accents
+    const recipeWithTag = allRecipes.find(r => r.tags?.some(tag => normalizeString(tag) === normalizedSlug));
+    if (recipeWithTag) {
+      const matchingTag = recipeWithTag.tags?.find(tag => normalizeString(tag) === normalizedSlug);
       if (matchingTag) return matchingTag;
     }
     // Fallback to the slug if no recipes are found or tag doesn't match
     return categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
-  }, [recipes, categorySlug]);
+  }, [categorySlug]);
 
 
   return (
