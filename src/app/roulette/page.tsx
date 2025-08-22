@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Gift, Users, Eye, Sparkles } from "lucide-react";
@@ -19,34 +19,10 @@ import { cn } from '@/lib/utils';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
-const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
-const ebookPrize: Prize | undefined = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' } : undefined;
-
-const prizePool: Prize[] = [...recipePrizes];
-if (ebookPrize) {
-    prizePool.push(ebookPrize);
-}
-const needed = 8 - prizePool.length;
-if (needed > 0 && allRecipes.length > recipePrizes.length) {
-   const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
-   prizePool.push(...moreRecipes);
-}
-
 const rouletteColors = [
     '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf',
     '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff',
 ];
-
-const segmentAngle = 360 / prizePool.length;
-
-const gradientParts = prizePool.map((_, index) => {
-  const color = rouletteColors[index % rouletteColors.length];
-  const startAngle = index * segmentAngle;
-  const endAngle = (index + 1) * segmentAngle;
-  return `${color} ${startAngle}deg ${endAngle}deg`;
-}).join(', ');
-
-const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
     <div className="flex items-center gap-3">
@@ -88,6 +64,33 @@ export default function RoulettePage() {
   const wheelRef = useRef<HTMLDivElement>(null);
   const currentRotation = useRef(0);
   const prizeIndexRef = useRef<number | null>(null);
+
+  const prizePool: Prize[] = useMemo(() => {
+    const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
+    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' } : undefined;
+
+    const pool: Prize[] = [...recipePrizes];
+    if (ebookPrize) {
+        pool.push(ebookPrize);
+    }
+    const needed = 8 - pool.length;
+    if (needed > 0 && allRecipes.length > recipePrizes.length) {
+      const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
+      pool.push(...moreRecipes);
+    }
+    return pool;
+  }, []);
+
+  const segmentAngle = 360 / prizePool.length;
+
+  const gradientParts = prizePool.map((_, index) => {
+    const color = rouletteColors[index % rouletteColors.length];
+    const startAngle = index * segmentAngle;
+    const endAngle = (index + 1) * segmentAngle;
+    return `${color} ${startAngle}deg ${endAngle}deg`;
+  }).join(', ');
+
+  const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
 
   const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
     const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
