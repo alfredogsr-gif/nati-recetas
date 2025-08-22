@@ -24,6 +24,45 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'pan-rustico-arandanos-pistachos',
+        title: "Pan Rústico con Arándanos y Pistachos: Receta Fácil",
+        description: "Deleita tus sentidos con este pan rústico, una combinación exquisita de la dulzura jugosa de los arándanos y el toque crujiente y ligeramente salado de los pistachos. Su miga tierna y su corteza dorada lo convierten en el acompañamiento perfecto para tus desayunos, meriendas o incluso como un regalo horneado con cariño.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_lopcgolopcgolopc.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_kw3qcukw3qcukw3q.jpeg",
+        tags: ["Panes", "Fácil", "Arándanos", "Pistachos"],
+        ingredients: [
+            "300 g de harina de trigo de fuerza",
+            "7 g de levadura seca de panadero",
+            "1 cucharadita de sal",
+            "200 ml de agua tibia (aproximadamente 30-35°C)",
+            "50 g de arándanos frescos o congelados (si son congelados, no los descongeles)",
+            "50 g de pistachos pelados y ligeramente picados",
+            "1 cucharada de aceite de oliva virgen extra (para engrasar)"
+        ],
+        steps: [
+            "Activar la levadura: En un bol pequeño, disuelve la levadura seca en el agua tibia con una pizca de azúcar. Deja reposar durante 5-10 minutos hasta que se forme una espuma en la superficie.",
+            "Mezclar los ingredientes secos: En un bol grande, mezcla la harina de trigo y la sal.",
+            "Incorporar los líquidos: Vierte la mezcla de levadura activada en el bol con la harina y mezcla hasta que no queden restos de harina seca.",
+            "Añadir los frutos: Incorpora los arándanos y los pistachos picados a la masa, mezclando suavemente para distribuirlos.",
+            "Primer levado: Cubre el bol y deja reposar en un lugar cálido durante 1-1.5 horas, o hasta que haya duplicado su tamaño.",
+            "Dar forma al pan: Vuelca la masa en una superficie enharinada y dale forma redonda o alargada.",
+            "Segundo levado: Coloca la masa en una olla de hierro engrasada o en una bandeja de horno. Cubre y deja reposar durante 30-45 minutos.",
+            "Hornear: Precalienta el horno a 220°C. Si usas olla, hornea 30 min tapado y 15-20 min destapado. Si usas bandeja, hornea 30-35 min. El pan debe estar dorado y sonar hueco.",
+            "Enfriar: Deja enfriar completamente sobre una rejilla antes de cortarlo."
+        ],
+        accompanimentSuggestions: [
+            { text: "Mantequilla simple o aromatizada", href: "#" },
+            { text: "Queso crema", href: "#" },
+            { text: "Mermelada de frutos rojos", href: "#" }
+        ],
+        prepTime: "2.5h",
+        difficulty: "Fácil",
+        servings: "1 pan",
+        href: "/recipes/pan-rustico-arandanos-pistachos",
+        dataAiHint: "cranberry pistachio bread",
+        publishedAt: "2025-05-03"
+    },
+    {
         id: 'pan-de-semillas-miel-frutos-secos',
         title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
         quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
@@ -1030,6 +1069,7 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
 
