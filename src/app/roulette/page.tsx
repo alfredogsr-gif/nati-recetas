@@ -153,31 +153,33 @@ export default function RoulettePage() {
 
   const handleSpin = () => {
     if (isSpinning || prizePool.length === 0) return;
-    
+
     setIsSpinning(true);
     setSelectedPrize(null);
 
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const winningPrize = prizePool[winningPrizeIndex];
-    
+
     const fullRotations = 5 * 360;
     const stopAngle = winningPrizeIndex * segmentAngle;
-    // The final rotation should point to the middle of the winning segment
-    const targetRotation = fullRotations + (360 - stopAngle) - (segmentAngle / 2);
-    
-    if (rouletteRef.current) {
-        rouletteRef.current.style.transition = 'none'; // Remove transition to reset
-        rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`; // Reset to a normalized angle
-        
-        // Force a reflow to apply the reset before adding the new transition
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-        rouletteRef.current.offsetHeight; 
+    const targetRotation = fullRotations + (360 - stopAngle);
 
+    const finalRotation = currentRotation.current + targetRotation;
+
+    if (rouletteRef.current) {
+        // Reset animation for a clean start
+        rouletteRef.current.style.transition = 'none';
+        rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`;
+        
+        // Force a reflow
+        rouletteRef.current.offsetHeight; 
+        
+        // Apply the new spin animation
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
-        rouletteRef.current.style.transform = `rotate(${currentRotation.current + targetRotation}deg)`;
+        rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
-    
-    currentRotation.current += targetRotation;
+
+    currentRotation.current = finalRotation;
     
     setTimeout(() => {
       setSelectedPrize(winningPrize);
@@ -218,10 +220,10 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute w-full h-full flex justify-center items-start"
-                  style={{ transform: `rotate(${index * segmentAngle}deg)` }}
+                  className="absolute w-full h-full"
+                  style={{ transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)` }}
                 >
-                  <div className="pt-5" style={{ transform: 'translateY(-5%) rotate(180deg)' }}>
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 pt-5">
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
                     ) : (
@@ -299,5 +301,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
