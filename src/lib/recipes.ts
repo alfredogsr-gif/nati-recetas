@@ -24,6 +24,51 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'bizcocho-de-higos-y-naranja-con-crumble',
+        title: "Bizcocho de Higos y Naranja con Crumble de Almendras",
+        quote: "¿Te apetece un bizcocho con un sabor mediterráneo y una textura irresistible?",
+        description: "Este bizcocho de higos, horneado en un molde redondo, te sorprenderá con la dulzura de los higos, el toque cítrico de la naranja y la textura crujiente del crumble de almendras. Cada bocado es una explosión de sabores que evocan las cálidas tardes de verano.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_awjqhbawjqhbawjq.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_6vqe5q6vqe5q6vqe.jpeg",
+        tags: ["Bizcochos", "Postres", "Fruta", "Naranja"],
+        ingredients: [
+            "3 huevos grandes",
+            "200 g de azúcar",
+            "120 ml de aceite de girasol o oliva suave",
+            "400 g de higos frescos, lavados y cortados en cuartos",
+            "El zumo y la ralladura de 1 naranja mediana",
+            "250 g de harina de trigo",
+            "1 sobre (16 g) de levadura química",
+            "Para el crumble: 75 g de harina de trigo",
+            "Para el crumble: 50 g de azúcar moreno",
+            "Para el crumble: 75 g de mantequilla fría",
+            "Para el crumble: 75 g de almendras laminadas"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C (calor arriba y abajo). Engrasa y enharina un molde redondo de 20 cm de diámetro.",
+            "Prepara el crumble: En un bol, mezcla la harina, el azúcar moreno y la mantequilla fría cortada en dados. Con las yemas de los dedos, trabaja la mezcla hasta obtener una textura arenosa. Agrega las almendras laminadas y mezcla. Reserva.",
+            "Bate los huevos y el azúcar: En un bol grande, bate los huevos junto con el azúcar hasta obtener una mezcla pálida y espumosa.",
+            "Incorpora el aceite, la naranja y los higos: Agrega el aceite, el zumo y la ralladura de naranja a la mezcla de huevos y azúcar. Bate suavemente hasta integrar. Incorpora los higos cortados.",
+            "Añade los ingredientes secos: En otro bol, tamiza la harina junto con la levadura. Incorpora gradualmente los ingredientes secos a la mezcla líquida, batiendo a velocidad baja o con movimientos envolventes hasta que no queden grumos.",
+            "Vierte en el molde: Vierte la masa en el molde preparado y extiéndela de manera uniforme.",
+            "Añade el crumble: Esparce el crumble de almendras sobre la masa.",
+            "Hornea: Hornea en el horno precalentado durante unos 40-50 minutos, o hasta que al insertar un palillo en el centro salga limpio.",
+            "Enfría: Retira el bizcocho del horno y déjalo enfriar en el molde durante unos minutos antes de desmoldarlo sobre una rejilla para que se enfríe por completo."
+        ],
+        natiTip: "Al servirlo, puedes acompañarlo con un poco de helado de vainilla o una cucharada de crema fresca, elevando aún más la experiencia.",
+        variations: [
+            "Si no tienes higos frescos, puedes usar higos secos rehidratados en un poco de zumo de naranja.",
+            "Sustituye las almendras del crumble por nueces o avellanas troceadas.",
+            "Añade una pizca de canela a la masa del bizcocho para un toque más especiado."
+        ],
+        prepTime: "1h 15min",
+        difficulty: "Fácil",
+        servings: "8-10 porciones",
+        href: "/recipes/bizcocho-de-higos-y-naranja-con-crumble",
+        dataAiHint: "fig orange cake",
+        publishedAt: "2024-08-21",
+    },
+    {
         id: 'melocotones-a-la-plancha-apio-y-burrata',
         title: "Melocotones a la Plancha, Apio y Burrata con Aceite de Albahaca y Sal Negra",
         quote: "Hay frutas que nacen para el postre… hasta que alguien como tú se las lleva al lado salvaje.” 🔥",
