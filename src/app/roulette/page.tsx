@@ -54,13 +54,13 @@ export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [isPrizeModalOpen, setIsPrizeModalOpen] = useState(false);
+  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   const [transitionEnabled, setTransitionEnabled] = useState(true);
   
   const currentRotation = useRef(0);
-  const prizeIndexRef = useRef<number | null>(null);
 
   const prizePool: Prize[] = useMemo(() => {
     const recipeIds = [
@@ -69,8 +69,8 @@ export default function RoulettePage() {
       'tosta-de-pollo-a-limon',
       'tarta-de-queso-la-vina',
       'mini-cheesecakes-de-yogur',
-      'melomisu',
-      'pollo-caprese-de-supermercado',
+      'mug-cake-de-chocolate',
+      'cloud-bread',
     ];
 
     const recipePrizes: Prize[] = recipeIds
@@ -84,18 +84,9 @@ export default function RoulettePage() {
 
     const pool = [...recipePrizes];
     if (ebookPrize) {
-        pool.splice(3, 0, ebookPrize);
+        pool.splice(3, 0, ebookPrize); // Insert ebook in a fixed position
     }
     
-    while (pool.length < 8 && allRecipes.length > pool.filter(p => p.type === 'recipe').length) {
-      const nextRecipe = allRecipes.find(r => !pool.some(p => p.id === r.id));
-      if (nextRecipe) {
-        pool.push({ ...nextRecipe, type: 'recipe' });
-      } else {
-        break;
-      }
-    }
-
     return pool.slice(0, 8);
   }, []);
 
@@ -173,11 +164,12 @@ export default function RoulettePage() {
       setTransitionEnabled(true); 
 
       const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
-      prizeIndexRef.current = newPrizeIndex;
+      const prize = prizePool[newPrizeIndex];
+      setSelectedPrize(prize);
 
       const fullRotations = Math.floor(Math.random() * 3) + 4;
-      const prizeAngle = 360 - (segmentAngle * newPrizeIndex);
-      const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8);
+      const prizeAngle = 360 - (segmentAngle * newPrizeIndex) - (segmentAngle / 2);
+      const randomOffsetInSegment = (Math.random() * 0.8 - 0.4) * segmentAngle;
       
       const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
       currentRotation.current = newRotationValue;
@@ -191,8 +183,6 @@ export default function RoulettePage() {
       }, 8000); 
     }, 50); 
   };
-  
-  const selectedPrize = prizeIndexRef.current !== null ? prizePool[prizeIndexRef.current] : null;
 
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
@@ -233,14 +223,20 @@ export default function RoulettePage() {
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
                     ) : (
-                      <Image
-                        src={prize.image}
-                        alt={prize.title}
-                        width={60}
-                        height={60}
-                        className="object-cover rounded-full w-16 h-16 border-2 border-white/50 shadow-md"
-                        unoptimized
-                      />
+                      prize.image ? (
+                        <Image
+                          src={prize.image}
+                          alt={prize.title}
+                          width={60}
+                          height={60}
+                          className="object-cover rounded-full w-16 h-16 border-2 border-white/50 shadow-md"
+                          unoptimized
+                        />
+                      ) : (
+                        <div className='w-16 h-16 rounded-full bg-muted/50 flex items-center justify-center text-primary-foreground/80 font-bold text-xs p-1'>
+                          {prize.title.split(' ').slice(0,2).join(' ')}
+                        </div>
+                      )
                      )}
                   </div>
                 </div>
@@ -249,7 +245,9 @@ export default function RoulettePage() {
             
             {/* Center button */}
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
-                <RouletteIcon size="lg" />
+                <div className="text-center">
+                    <p className="font-bold text-lg leading-tight">GIRAR</p>
+                </div>
             </button>
           </div>
           
