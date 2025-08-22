@@ -20,7 +20,7 @@ export function RouletteIcon({ size = 'sm' }: RouletteIconProps) {
   return (
     <div
       className={cn(
-        "rounded-full flex items-center justify-center shrink-0 animate-spin-slow", 
+        "rounded-full flex items-center justify-center shrink-0 animate-spin-slow bg-background", 
         wrapper, 
         padding
       )}
