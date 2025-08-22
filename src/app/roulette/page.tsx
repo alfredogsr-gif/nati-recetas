@@ -50,9 +50,15 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-const getPrizes = (): Prize[] => {
-  // Return an empty array for now, we will add prizes one by one.
-  return [];
+const getPrizes = (): (Prize | null)[] => {
+  const prizes: (Prize | null)[] = Array(8).fill(null);
+  
+  const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+  if (melomisuRecipe) {
+    prizes[3] = { ...melomisuRecipe, type: 'recipe' };
+  }
+
+  return prizes;
 };
 
 
@@ -64,15 +70,14 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const currentRotation = useRef(0);
 
   useEffect(() => {
-    // We create a dummy prize pool just to draw the segments, but we won't show the prizes.
-    const dummyPrizes = Array.from({ length: 8 }, (_, i) => ({ id: `dummy-${i}` } as any));
-    setPrizePool(dummyPrizes);
+    // We create the prize pool to draw the segments
+    setPrizePool(getPrizes());
 
     let storedStats;
     try {
@@ -112,7 +117,7 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
   }, []);
 
-  const segments = 8;
+  const segments = prizePool.length > 0 ? prizePool.length : 8;
   const segmentAngle = 360 / segments;
 
   const gradientParts = Array.from({ length: segments }).map((_, index) => {
@@ -136,19 +141,14 @@ export default function RoulettePage() {
 
 
   const handleSpin = () => {
-    if (isSpinning || prizePool.length === 0) return;
+    const realPrizes = prizePool.filter(p => p !== null) as Prize[];
+    if (isSpinning || realPrizes.length === 0) return;
 
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const realPrizes = getPrizes();
-    if(realPrizes.length === 0) {
-        setIsSpinning(false);
-        return;
-    };
-
-    const winningPrizeIndex = Math.floor(Math.random() * realPrizes.length);
-    const winningPrize = realPrizes[winningPrizeIndex];
+    const winningPrize = realPrizes[Math.floor(Math.random() * realPrizes.length)];
+    const winningPrizeIndex = prizePool.findIndex(p => p?.id === winningPrize.id);
     
     const fullRotations = 5 * 360;
     const stopAngle = winningPrizeIndex * segmentAngle;
@@ -211,17 +211,37 @@ export default function RoulettePage() {
                         }}
                     />
                 ))}
+                 {prizePool.map((prize, index) => {
+                    if (!prize) return null;
+                    const rotation = index * segmentAngle;
+                    return (
+                        <div
+                            key={index}
+                            className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex items-center justify-center"
+                            style={{
+                                transform: `rotate(${rotation}deg)`,
+                            }}
+                        >
+                            <span 
+                                className="text-sm font-bold text-foreground/70 -rotate-90 origin-center translate-y-[-70px] md:translate-y-[-80px] whitespace-nowrap"
+                                style={{ transform: `rotate(${-90 + segmentAngle/2}deg) translateY(-80px)` }}
+                            >
+                                {prize.title}
+                            </span>
+                        </div>
+                    );
+                })}
               </div>
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || getPrizes().length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
           
           <div className="flex justify-center">
-            <Button onClick={handleSpin} disabled={isSpinning || getPrizes().length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
+            <Button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -268,3 +288,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
