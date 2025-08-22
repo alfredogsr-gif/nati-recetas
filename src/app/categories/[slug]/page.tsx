@@ -8,7 +8,7 @@ import { RecipeCard } from "@/components/recipe-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, use } from "react";
 import { notFound } from 'next/navigation';
 
 // Helper function to normalize strings (remove accents, to lower case)
@@ -20,7 +20,8 @@ const normalizeString = (str: string) => {
     .replace(/[\u0300-\u036f]/g, "");
 };
 
-export default function CategoryPage({ params }: { params: { slug: string } }) {
+export default function CategoryPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = use(paramsPromise);
   const categorySlug = decodeURIComponent(params.slug).replace(/-/g, ' ');
 
   const recipes = useMemo(() => {
