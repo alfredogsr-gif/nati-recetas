@@ -9,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useMemo } from "react";
-import { notFound } from "next/navigation";
 
 // Helper function to normalize strings (remove accents, to lower case)
 const normalizeString = (str: string) => {
@@ -38,7 +37,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       if (matchingTag) return matchingTag;
     }
     // Fallback to the slug if no recipes are found or tag doesn't match
-    return categorySlug;
+    return categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
   }, [recipes, categorySlug]);
 
 
