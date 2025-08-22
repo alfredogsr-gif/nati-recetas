@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight, Youtube, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, use } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -20,7 +20,7 @@ import { NatiSignature } from '@/components/nati-signature';
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
 import type { ShoppingListItem } from '@/lib/shopping';
-import { notFound, usePathname } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 const natiQuotes = [
     "Advertencia: hoy la cocina echa chispas.",
@@ -73,18 +73,64 @@ const YoutubeEmbed = ({ videoUrl }: { videoUrl: string }) => {
     );
 };
 
+function RecipeSkeleton() {
+  return (
+    <div className="animate-fade-in-up">
+      <Card className="overflow-hidden rounded-3xl shadow-2xl print-container">
+        <Skeleton className="w-full h-80" />
+        <CardContent className="p-6 md:p-8 lg:p-10">
+          <Skeleton className="h-10 w-3/4 mb-4" />
+          <Skeleton className="h-6 w-full mb-2" />
+          <Skeleton className="h-6 w-1/2" />
+          <Separator className="my-8" />
+          <div className="grid md:grid-cols-5 gap-12">
+            <div className="md:col-span-2 space-y-4">
+              <Skeleton className="h-8 w-1/2" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-10 w-full mt-2" />
+            </div>
+            <div className="md:col-span-3 space-y-4">
+              <Skeleton className="h-8 w-1/2" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// Main component that fetches data
+export default function RecipePage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+    const params = use(paramsPromise);
+    const recipe = allRecipes.find((r) => r.id === params.slug);
+
+    if (!recipe) {
+        notFound();
+    }
+
+    return <RecipeContent recipe={recipe} />;
+}
+
+
 // This component remains a client component for interactivity
-export default function RecipeContent({ recipe }: { recipe: Recipe }) {
+export function RecipeContent({ recipe }: { recipe: Recipe }) {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checkedIngredients, setCheckedIngredients] = useState<Set<string>>(new Set());
   const [randomQuote, setRandomQuote] = useState('');
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const { toast } = useToast();
   
   useEffect(() => {
-    if (!recipe) return;
+    setIsMounted(true);
     setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
     const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
     if (favorites[recipe.id]) {
@@ -92,36 +138,8 @@ export default function RecipeContent({ recipe }: { recipe: Recipe }) {
     }
   }, [recipe]);
 
-  if (!recipe) {
-    return (
-      <div className="animate-fade-in-up">
-        <Card className="overflow-hidden rounded-3xl shadow-2xl print-container">
-          <Skeleton className="w-full h-80" />
-          <CardContent className="p-6 md:p-8 lg:p-10">
-            <Skeleton className="h-10 w-3/4 mb-4" />
-            <Skeleton className="h-6 w-full mb-2" />
-            <Skeleton className="h-6 w-1/2" />
-            <Separator className="my-8" />
-            <div className="grid md:grid-cols-5 gap-12">
-              <div className="md:col-span-2 space-y-4">
-                <Skeleton className="h-8 w-1/2" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-10 w-full mt-2" />
-              </div>
-              <div className="md:col-span-3 space-y-4">
-                <Skeleton className="h-8 w-1/2" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
+  if (!isMounted) {
+    return <RecipeSkeleton />;
   }
 
   const RecipeInfoBadges = () => (
