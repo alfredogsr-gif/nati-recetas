@@ -159,17 +159,15 @@ export default function RoulettePage() {
     
     const fullRotations = 5 * 360;
     // The target angle should point the winning segment to the top (at 270 degrees in the CSS coordinate system)
-    const targetAngle = 270 - (winningPrizeIndex * segmentAngle);
+    const targetAngle = 270 - (winningPrizeIndex * segmentAngle) - (segmentAngle / 2);
 
     const finalRotation = currentRotation.current + fullRotations + targetAngle;
+    currentRotation.current = finalRotation;
 
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
-
-    // We don't update currentRotation.current here to avoid compounding rotations issues
-    // Instead we can use finalRotation % 360 if we need to chain spins, but for now this is fine.
     
     setTimeout(() => {
       setSelectedPrize(winningPrize);
@@ -194,16 +192,11 @@ export default function RoulettePage() {
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
-            {/* The spinner arrow */}
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
-              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
-            </div>
+            
+            {/* The roulette wheel container - THIS IS THE MAIN POSITIONING CONTEXT */}
+            <div className="absolute w-full h-full">
 
-            {/* The roulette wheel container */}
-            <div 
-              className="absolute w-full h-full"
-            >
-              {/* This part rotates */}
+              {/* Layer 1: The spinning background with colors */}
               <div 
                 ref={rouletteRef}
                 className="w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
@@ -213,7 +206,7 @@ export default function RoulettePage() {
                   {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
                       <div
                           key={index}
-                          className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
+                          className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-10"
                           style={{
                               transform: `rotate(${index * segmentAngle}deg)`,
                           }}
@@ -221,8 +214,8 @@ export default function RoulettePage() {
                   ))}
               </div>
               
-              {/* This part for prizes DOES NOT rotate */}
-              <div className="absolute w-full h-full">
+              {/* Layer 2: The prize images (static position) */}
+              <div className="absolute w-full h-full z-0">
                  {prizePool.map((prize, index) => {
                     if (!prize) return null;
                     const rotation = index * segmentAngle;
@@ -230,17 +223,15 @@ export default function RoulettePage() {
                     return (
                         <div
                             key={index}
-                            className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex items-center justify-center"
-                            style={{
-                                transform: `rotate(${rotation}deg)`,
-                            }}
+                            className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left"
+                            style={{ transform: `rotate(${rotation}deg)` }}
                         >
                              <div 
                                 className="absolute rounded-full overflow-hidden shadow-lg p-1"
                                 style={{ 
-                                    transform: `rotate(${segmentAngle / 2}deg) translateY(-60%)`,
-                                    top: '50%',
-                                    right: '25%',
+                                    top: '25%',
+                                    left: '50%',
+                                    transform: 'translate(-50%, -50%)',
                                     backgroundColor: prizeColor,
                                  }}
                             >
@@ -256,10 +247,16 @@ export default function RoulettePage() {
                     );
                 })}
               </div>
+
             </div>
             
-            {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+            {/* Layer 3: The spinner arrow */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
+              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
+            </div>
+            
+            {/* Layer 4: Center button */}
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-30 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
@@ -312,5 +309,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
