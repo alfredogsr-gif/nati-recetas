@@ -24,6 +24,128 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'trenza-de-frutas-y-queso-crema',
+        title: "Trenza de Frutas y Queso Crema: Delicia de Hojaldre Fresca y Colorida",
+        description: "Una exquisita trenza de hojaldre rellena de una suave y dulce crema de queso y una variedad de frutas frescas y jugosas, como fresas, kiwis y arándanos, que añaden un toque vibrante y lleno de sabor. Ideal para desayunos, meriendas o como postre ligero.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_tux7xwtux7xwtux7.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_7jzquw7jzquw7jzq-1.jpeg",
+        tags: ["Postres", "Desayunos", "Fruta", "Hojaldre"],
+        ingredients: [
+            "1 lámina de hojaldre rectangular (230-250 g)",
+            "250 g de queso crema (tipo Philadelphia)",
+            "80 g de azúcar glas",
+            "1 cucharadita de extracto de vainilla",
+            "200-250 g de frutas frescas variadas (fresas, arándanos, kiwi, etc.)",
+            "1 huevo batido (para pincelar)",
+            "Opcional: Azúcar glas para espolvorear, mermelada de albaricoque para dar brillo"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C. Prepara una bandeja con papel de hornear.",
+            "En un bol, bate el queso crema con el azúcar glas y la vainilla hasta obtener una crema suave.",
+            "Extiende el hojaldre. Coloca la crema de queso en el centro a lo largo, dejando márgenes.",
+            "Reparte las frutas cortadas sobre la crema.",
+            "Corta tiras diagonales en ambos lados del relleno. Trenza la masa, alternando las tiras de cada lado sobre el relleno.",
+            "Pincela la trenza con huevo batido.",
+            "Hornea durante 20-25 minutos, o hasta que esté dorada.",
+            "Opcional: Pincela con mermelada de albaricoque caliente y espolvorea con azúcar glas antes de servir."
+        ],
+        variations: [
+            "Frutas de Verano: Fresas, melocotón, albaricoque, arándanos.",
+            "Frutas Tropicales: Mango, kiwi, piña.",
+            "Frutos del Bosque: Frambuesas, moras, arándanos.",
+            "Añadir un toque cítrico: Ralladura de limón o naranja a la crema de queso."
+        ],
+        accompanimentSuggestions: [
+            { text: "Nata montada o crema batida", href: "#" },
+            { text: "Yogur natural o griego", href: "#" },
+            { text: "Helado de vainilla", href: "#" }
+        ],
+        prepTime: "40 min",
+        difficulty: "Fácil",
+        servings: "6-8 porciones",
+        href: "/recipes/trenza-de-frutas-y-queso-crema",
+        dataAiHint: "fruit cheese pastry braid",
+        publishedAt: "2025-04-30"
+    },
+    {
+        id: 'zumo-verde-refrescante-menta-lima',
+        title: "Zumo Verde Refrescante con Menta y Lima",
+        description: "Dale un toque fresco y cítrico a tu zumo verde matutino. Esta deliciosa variación incorpora menta refrescante y un toque de lima para una experiencia revitalizante y llena de sabor. ¡Una manera diferente y deliciosa de obtener tus dosis diarias de vitaminas y energía!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras-2.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras.jpeg",
+        tags: ["Desayunos", "Bebidas", "Saludable", "Vegano"],
+        ingredients: [
+            "60 g de espinacas frescas",
+            "1/2 manzana verde mediana",
+            "2 tallos de apio medianos",
+            "1/2 lima (pelada, sin la parte blanca)",
+            "5-6 hojas de menta fresca",
+            "1 cucharadita de semillas de chía (opcional)",
+            "50-100 ml de agua de coco (opcional)"
+        ],
+        steps: [
+            "Lava cuidadosamente todos los ingredientes.",
+            "Corta la manzana y el apio en trozos más pequeños.",
+            "Pela la lima, retirando la parte blanca.",
+            "Introduce las espinacas, la manzana, el apio, la lima y las hojas de menta en la licuadora.",
+            "Si lo deseas, añade las semillas de chía y el agua de coco.",
+            "Licua hasta obtener una consistencia suave. Si es necesario, añade un poco de agua filtrada.",
+            "Prueba y ajusta el sabor añadiendo un poco más de lima o menta si lo prefieres.",
+            "Sirve inmediatamente para disfrutar de su frescura."
+        ],
+        accompanimentSuggestions: [
+            { text: "Unas almendras o nueces", href: "#" },
+            { text: "Un yogur natural", href: "#" },
+            { text: "Unas rodajas de naranja", href: "#" }
+        ],
+        prepTime: "10 min",
+        difficulty: "Muy fácil",
+        servings: "1-2 personas",
+        href: "/recipes/zumo-verde-refrescante-menta-lima",
+        dataAiHint: "green juice mint lime",
+        publishedAt: "2025-05-01"
+    },
+    {
+        id: 'pan-de-espinacas-esponjoso',
+        title: "Pan de Espinacas Esponjoso",
+        description: "Un pan original y delicioso con un color vibrante y textura esponjosa. Perfecto para un brunch, acompañar tus comidas o simplemente disfrutar de un bocado diferente y nutritivo.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_rgz6strgz6strgz6.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_vz446gvz446gvz44.jpg",
+        tags: ["Panes", "Vegano", "Fácil"],
+        ingredients: [
+            "400 g de harina de fuerza",
+            "150 g de espinacas frescas",
+            "10 g de levadura fresca (o 3.5 g de seca)",
+            "200 ml de agua tibia",
+            "1 cucharadita de sal",
+            "1 cucharadita de azúcar",
+            "30 ml de aceite de oliva virgen extra",
+            "Opcional: Semillas de sésamo o chía"
+        ],
+        steps: [
+            "Escalda y tritura las espinacas hasta obtener un puré fino. Escúrrelas muy bien.",
+            "Activa la levadura en agua tibia con azúcar durante 5-10 minutos.",
+            "En un bol, mezcla harina y sal. Añade la levadura, el puré de espinacas y el aceite. Amasa 10-15 min hasta que esté elástica.",
+            "Forma una bola, ponla en un bol aceitado, tapa y deja levar 1 hora o hasta que duplique su tamaño.",
+            "Desgasifica la masa, dale forma y colócala en un molde o bandeja.",
+            "Cubre y deja levar otros 30-45 minutos.",
+            "Precalienta el horno a 200°C. Pincela con agua y espolvorea semillas (opcional).",
+            "Hornea 25-35 minutos. Deja enfriar completamente sobre una rejilla."
+        ],
+        accompanimentSuggestions: [
+            { text: "Tostadas con aceite y tomate", href: "#" },
+            { text: "Sandwiches con hummus o aguacate", href: "#" },
+            { text: "Para mojar en sopas o cremas", href: "#" },
+            { text: "Con huevos revueltos o salmón ahumado", href: "#" }
+        ],
+        prepTime: "2.5h",
+        difficulty: "Media",
+        servings: "1 pan",
+        href: "/recipes/pan-de-espinacas-esponjoso",
+        dataAiHint: "spinach bread",
+        publishedAt: "2025-06-16"
+    },
+    {
         id: 'pan-rustico-arandanos-pistachos',
         title: "Pan Rústico con Arándanos y Pistachos: Receta Fácil",
         description: "Deleita tus sentidos con este pan rústico, una combinación exquisita de la dulzura jugosa de los arándanos y el toque crujiente y ligeramente salado de los pistachos. Su miga tierna y su corteza dorada lo convierten en el acompañamiento perfecto para tus desayunos, meriendas o incluso como un regalo horneado con cariño.",
@@ -1069,6 +1191,7 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
 
