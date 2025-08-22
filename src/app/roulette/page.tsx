@@ -50,6 +50,16 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
+// Helper function to shuffle an array
+function shuffleArray<T>(array: T[]): T[] {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -63,31 +73,20 @@ export default function RoulettePage() {
   const currentRotation = useRef(0);
 
   const prizePool: Prize[] = useMemo(() => {
-    const recipeIds = [
-      'tacos-de-carnitas-caseros',
-      'ensalada-cesar-con-pollo-crujiente',
-      'tosta-de-pollo-a-limon',
-      'tarta-de-queso-la-vina',
-      'mini-cheesecakes-de-yogur',
-      'mug-cake-de-chocolate',
-      'cloud-bread',
-    ];
+    // Get 7 random recipes
+    const randomRecipes = shuffleArray(allRecipes).slice(0, 7).map(r => ({ ...r, type: 'recipe' as const }));
 
-    const recipePrizes: Prize[] = recipeIds
-      .map(id => allRecipes.find(r => r.id === id))
-      .filter((r): r is Recipe => !!r)
-      .map(r => ({ ...r, type: 'recipe' }));
-      
     const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
-      ? { ...prizeEbooks[0], type: 'ebook' } 
+      ? { ...prizeEbooks[0], type: 'ebook' as const } 
       : undefined;
 
-    const pool = [...recipePrizes];
+    let pool: Prize[] = [...randomRecipes];
     if (ebookPrize) {
-        pool.splice(3, 0, ebookPrize); // Insert ebook in a fixed position
+      pool.push(ebookPrize);
     }
     
-    return pool.slice(0, 8);
+    // Shuffle the final pool to randomize the ebook position
+    return shuffleArray(pool).slice(0, 8);
   }, []);
 
   const segmentAngle = 360 / prizePool.length;
