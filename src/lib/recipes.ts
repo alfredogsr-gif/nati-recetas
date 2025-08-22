@@ -24,6 +24,38 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'vasitos-yogur-melocoton-asado',
+        title: "Vasitos de Yogur Griego, Melocotón Asado y Crocante de Avena",
+        quote: "¡Un postre fresquito, dulce y con un toque crujiente que te va a dejar flipando!",
+        description: "Un postre fresquito, dulce y con un toque crujiente que te va a dejar flipando. Ideal para una merienda especial o un postre ligero.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/portada-de-album-de-musica-electronica-en-negro-verde-neon-estilo-tipografico-web.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/vasitos-de-yogur-griego-melocoton-asado-y-crocante-de-avena.jpg",
+        tags: ["Postres", "Yogur", "Fruta", "Fácil"],
+        ingredients: [
+            "400 g de yogur griego natural",
+            "2 melocotones maduros",
+            "2 cucharadas de miel de flores",
+            "60 g de copos de avena",
+            "30 g de mantequilla",
+            "1 cucharada de azúcar moreno",
+            "Una pizca de canela en polvo (opcional)",
+            "Un puñado de nueces o almendras picadas"
+        ],
+        steps: [
+            "Asar los melocotones: Precalienta el horno a 180°C. Corta los melocotones por la mitad, quita el hueso y colócalos en una bandeja para horno con la piel hacia abajo. Rocíalos con una cucharada de miel y espolvorea un poco de canela si quieres. Hornea durante 20 minutos o hasta que estén tiernos y doraditos.",
+            "Preparar el crocante de avena: En una sartén, derrite la mantequilla a fuego medio. Añade los copos de avena, el azúcar moreno y las nueces picadas. Cocina, moviendo constantemente, hasta que la mezcla esté dorada y crujiente. Ojo que no se queme.",
+            "Montar los vasitos: En cada vasito o copa, pon una base de yogur griego, luego añade trozos del melocotón asado y termina con una buena capa de crocante de avena. Repite capas si te apetece.",
+            "El toque final: Riega con la cucharada de miel que queda y, si quieres, añade una hojita de menta para dar frescura."
+        ],
+        natiTip: "Si quieres un puntito más goloso y adulto, un chorrito de licor de melocotón o incluso un poco de vermut rojo infusionado va de lujo. Pero ojo, solo para mayores de 18 y con cabeza, que aquí no estamos para desmadrarnos.",
+        prepTime: "30 min",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/vasitos-yogur-melocoton-asado",
+        dataAiHint: "yogurt peach cups",
+        publishedAt: "2025-06-27",
+    },
+    {
         id: 'tarta-horchata-fartons',
         title: "Tarta de Horchata y Fartons: La Valenciana Canalla (y con Flow)",
         quote: "“Porque la horchata no solo se bebe, se celebra. Y con fartons crujientes por encima, aún mejor.”",
@@ -220,7 +252,7 @@ export const allRecipes: Recipe[] = [
         ingredients: [
             "400 g de harina de fuerza",
             "150 g de espinacas frescas",
-            "10 g de levadura fresca (o 3.5 g de seca)",
+            "10 g de levadura fresca (o 3.5 g de levadura seca)",
             "200 ml de agua tibia",
             "1 cucharadita de sal",
             "1 cucharadita de azúcar",
@@ -1433,3 +1465,5 @@ export const allRecipes: Recipe[] = [
 
 
   
+
+    
