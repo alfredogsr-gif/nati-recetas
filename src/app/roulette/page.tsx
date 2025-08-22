@@ -55,7 +55,7 @@ const getPrizes = (): (Prize | null)[] => {
   
   const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
   if (melomisuRecipe) {
-    prizes[3] = { ...melomisuRecipe, type: 'recipe' };
+    prizes[0] = { ...melomisuRecipe, type: 'recipe' };
   }
 
   return prizes;
