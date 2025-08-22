@@ -51,7 +51,6 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
-    // Use a fixed list of recipes to ensure consistency and avoid sync issues.
     const fixedRecipeIds = [
         'pollo-caprese-de-supermercado',
         'tacos-de-carnitas-caseros',
@@ -64,7 +63,7 @@ const getPrizes = (): Prize[] => {
     
     const fixedRecipes = fixedRecipeIds
         .map(id => allRecipes.find(r => r.id === id))
-        .filter((r): r is Recipe => !!r) // Filter out any undefined recipes
+        .filter((r): r is Recipe => !!r)
         .map(r => ({ ...r, type: 'recipe' as const }));
 
     const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
@@ -74,7 +73,6 @@ const getPrizes = (): Prize[] => {
         prizes.push(ebookPrize);
     }
     
-    // Do NOT shuffle the prizes. The order must be consistent.
     return prizes;
 };
 
@@ -220,15 +218,15 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center items-center"
+                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center"
                   style={{
-                    transform: `rotate(${index * segmentAngle}deg)`,
+                    transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)`,
                   }}
                 >
                   <div
-                    className="flex flex-col items-center justify-center"
+                    className="flex flex-col items-center justify-start pt-4"
                     style={{
-                      transform: `translateY(-50%) rotate(${segmentAngle / 2}deg)`,
+                      transform: `rotate(-90deg)`,
                     }}
                   >
                      {prize.type === 'ebook' ? (
