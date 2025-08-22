@@ -24,6 +24,48 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'muffins-zanahoria-jengibre-coco',
+        title: "Muffins de Zanahoria, Jengibre y Coco: ¡Un Desayuno Tropical y Especiado!",
+        description: "Comienza tu día con una cálida explosión de sabor tropical y especiado que seguramente alegrará tu mañana. Estos muffins de zanahoria, jengibre y coco son una deliciosa reinterpretación del clásico muffin de zanahoria, ofreciéndote un toque exótico que probablemente adorarás. La zanahoria no solo aporta humedad y dulzor, sino que también simboliza un comienzo fresco, mientras que el jengibre añade un suave picante, y el coco rallado brinda una textura que te abrazará con cada bocado. ¡Prepara estos muffins y regálate un desayuno o merienda que será realmente inolvidable!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_jbhyynjbhyynjbhy.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_cp05qfcp05qfcp05.jpg",
+        tags: ["Desayunos", "Postres", "Zanahoria", "Fácil"],
+        ingredients: [
+            "2 tazas de harina de trigo",
+            "2 cucharaditas de polvo de hornear",
+            "1 cucharadita de bicarbonato de sodio",
+            "1/2 cucharadita de sal",
+            "2 cucharaditas de canela en polvo",
+            "1/2 cucharadita de jengibre en polvo",
+            "1/4 cucharadita de nuez moscada en polvo",
+            "1 taza de zanahoria rallada",
+            "1/2 taza de coco rallado",
+            "1/2 taza de nueces pecanas picadas (opcional)",
+            "1/2 taza de azúcar moreno",
+            "1/2 taza de aceite vegetal",
+            "2 huevos",
+            "1/2 taza de leche de coco"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C. Engrasa y enharina un molde para muffins.",
+            "En un tazón grande, mezcla la harina, el polvo de hornear, el bicarbonato de sodio, la sal, la canela, el jengibre y la nuez moscada.",
+            "En otro tazón, mezcla la zanahoria rallada, el coco rallado y las nueces pecanas (si las usas).",
+            "En un tercer tazón, bate el azúcar moreno, el aceite, los huevos y la leche de coco.",
+            "Vierte los ingredientes húmedos sobre los secos y mezcla hasta que estén combinados.",
+            "Agrega la mezcla de zanahoria y coco y mezcla suavemente.",
+            "Vierte la masa en los moldes para muffins y hornea durante 20-25 minutos, o hasta que estén dorados.",
+            "Deja enfriar los muffins en el molde durante unos minutos antes de transferirlos a una rejilla para que se enfríen por completo."
+        ],
+        accompanimentSuggestions: [
+            { text: "Glaseado de queso crema y coco rallado", href: "#" },
+            { text: "Yogur griego con frutas frescas", href: "#" },
+            { text: "Mantequilla de manzana", href: "#" }
+        ],
+        href: "/recipes/muffins-zanahoria-jengibre-coco",
+        dataAiHint: "carrot ginger muffins",
+        publishedAt: "2024-03-24"
+    },
+    {
         id: 'shakshuka-mediterranea',
         title: "Shakshuka Mediterránea: Un desayuno con carácter",
         description: "Un desayuno contundente y lleno de sabor, perfecto para un fin de semana relajado. Huevos pochados en una salsa de tomate especiada con pimientos, cebolla y aceitunas, una explosión de sabores mediterráneos. Este plato, que combina la suavidad de los huevos con la acidez del tomate y la riqueza de las aceitunas, no solo satisface el paladar, sino que también trae consigo un aire de celebración, recordándonos las cálidas mañanas en un café al aire libre. Acompañado de pan crujiente y quizás un toque de queso fresco, cada bocado se convierte en una experiencia que despierta los sentidos y invita a disfrutar de la vida con más calma y alegría.",
