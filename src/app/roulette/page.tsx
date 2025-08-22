@@ -51,17 +51,18 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
-    const fixedRecipes = [
-        allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
-        allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
-        allRecipes.find(r => r.id === 'ensalada-cesar-con-pollo-crujiente'),
-    ].filter((r): r is Recipe => !!r);
+    // Shuffle all recipes and take the first 7
+    const shuffledRecipes = [...allRecipes].sort(() => 0.5 - Math.random());
+    const randomRecipes = shuffledRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' as const }));
 
+    // Get the fixed ebook prize
     const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
 
-    const prizes: Prize[] = fixedRecipes.map(r => ({ ...r, type: 'recipe' as const }));
+    const prizes: Prize[] = [...randomRecipes];
     if (ebookPrize) {
+        // Add ebook and shuffle the final pool so the ebook position is random
         prizes.push(ebookPrize);
+        return prizes.sort(() => 0.5 - Math.random());
     }
     
     return prizes;
@@ -76,12 +77,16 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  const prizePool = getPrizes();
+  // Store the prize pool in state to keep it consistent for the entire session
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const currentRotation = useRef(0);
 
   useEffect(() => {
+    // Generate prizes only once on component mount
+    setPrizePool(getPrizes());
+
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -157,17 +162,22 @@ export default function RoulettePage() {
     
     const fullRotations = 5 * 360;
     const stopAngle = winningPrizeIndex * segmentAngle;
-    const targetRotation = fullRotations + (360 - stopAngle) + (segmentAngle / 2);
+    // The final rotation should point to the middle of the winning segment
+    const targetRotation = fullRotations + (360 - stopAngle) - (segmentAngle / 2);
     
-    // Add a random offset within the segment for variability
-    const finalRotation = currentRotation.current + targetRotation;
-
     if (rouletteRef.current) {
-      rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
-      rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
+        rouletteRef.current.style.transition = 'none'; // Remove transition to reset
+        rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`; // Reset to a normalized angle
+        
+        // Force a reflow to apply the reset before adding the new transition
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        rouletteRef.current.offsetHeight; 
+
+        rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
+        rouletteRef.current.style.transform = `rotate(${currentRotation.current + targetRotation}deg)`;
     }
     
-    currentRotation.current = finalRotation;
+    currentRotation.current += targetRotation;
     
     setTimeout(() => {
       setSelectedPrize(winningPrize);
@@ -289,3 +299,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
