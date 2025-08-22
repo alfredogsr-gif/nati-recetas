@@ -86,8 +86,8 @@ const categoryList = [
     name: "Ensaladas",
     description: "Opciones frescas, sanas y muy originales.",
     icon: <LeafyGreen className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "fresh summer salad",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes-1.jpg",
+    dataAiHint: "caesar salad",
     href: "/categories/ensaladas"
   },
   {
