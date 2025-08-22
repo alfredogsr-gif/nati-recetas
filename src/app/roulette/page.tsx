@@ -84,7 +84,8 @@ export default function RoulettePage() {
   // The prize pool is now fixed for reliability
   const [prizePool] = useState<Prize[]>(getFixedPrizes());
   
-  const currentRotationRef = useRef(0);
+  const rouletteRef = useRef<HTMLDivElement>(null);
+  const [isResetting, setIsResetting] = useState(false);
 
   useEffect(() => {
     let storedStats;
@@ -155,6 +156,7 @@ export default function RoulettePage() {
     if (isSpinning || prizePool.length === 0) return;
     
     setIsSpinning(true);
+    setSelectedPrize(null);
     
     // 1. Determine the winning prize FIRST
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
@@ -162,19 +164,26 @@ export default function RoulettePage() {
     
     // 2. Calculate the exact angle to stop at for that prize
     const baseAngle = winningPrizeIndex * segmentAngle;
-    // Add some random offset to land within the segment, not on the line
-    const offsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8);
+    const offsetInSegment = (Math.random() * 0.8 + 0.1) * segmentAngle; 
     const targetStopAngle = baseAngle + offsetInSegment;
     
     // 3. Calculate how many times to spin around
     const fullRotations = (Math.floor(Math.random() * 3) + 5) * 360;
     
-    // 4. The final rotation value is the sum of previous spins, new full spins, and the negative target angle
-    // We use negative because the pointer is at the top (0 degrees) and the segments are laid out clockwise.
-    const finalRotation = currentRotationRef.current + fullRotations + (360 - targetStopAngle);
+    const finalRotation = fullRotations + targetStopAngle;
     
-    setRotation(finalRotation);
-    currentRotationRef.current = finalRotation;
+    // Reset animation to avoid stale rotation issues
+    if(rouletteRef.current) {
+        rouletteRef.current.style.transition = 'none';
+        rouletteRef.current.style.transform = `rotate(0deg)`;
+        
+        // Force reflow to apply the reset immediately
+        rouletteRef.current.offsetHeight; 
+
+        // Re-enable transition and set the final rotation
+        rouletteRef.current.style.transition = `transform 8s cubic-bezier(0.25, 1, 0.5, 1)`;
+        rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
+    }
     
     // 5. After the animation, show the prize
     setTimeout(() => {
@@ -207,10 +216,9 @@ export default function RoulettePage() {
 
             {/* The roulette wheel itself */}
             <div 
+              ref={rouletteRef}
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
-                transform: `rotate(${rotation}deg)`,
-                transition: `transform 8s cubic-bezier(0.25, 1, 0.5, 1)`,
                 background: conicGradient,
               }}
             >
@@ -220,7 +228,7 @@ export default function RoulettePage() {
                   className="absolute w-full h-full flex justify-center items-start"
                   style={{ transform: `rotate(${index * segmentAngle}deg)` }}
                 >
-                  <div className="pt-5" style={{ transform: 'translateY(-5%)' }}>
+                  <div className="pt-5" style={{ transform: 'translateY(-5%) rotate(180deg)' }}>
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
                     ) : (
