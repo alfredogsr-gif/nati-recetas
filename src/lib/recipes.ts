@@ -24,6 +24,55 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'tacos-de-carnitas-caseros',
+        title: "Tacos de Carnitas Caseros",
+        quote: "Porque un taco bien hecho es como un abrazo envuelto en tortilla 🌿",
+        description: "Crujientes por fuera, jugosas por dentro y llenas de sabor. Estas carnitas caseras te harán querer repetir hasta que la tortilla diga basta. Ideal para una comida en familia o una cena de amigos.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tacos-de-carnitas-caseros-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tacos-de-carnitas-caseros.jpg",
+        tags: ["Mexicana", "Cerdo", "Comidas", "Cenas"],
+        ingredients: [
+            "1 kg de carne de cerdo (mezcla de lomo y panceta, para que nadie llore de hambre)",
+            "1 naranja (su jugo y la cáscara, que la piel también quiere fiesta)",
+            "3 dientes de ajo",
+            "1 cebolla blanca grande",
+            "1 hoja de laurel",
+            "1 ramita de tomillo fresco",
+            "1 cucharadita de comino molido",
+            "1 cucharadita de orégano seco",
+            "Sal y pimienta al gusto",
+            "100 ml de cerveza o agua (opcional, para no dejar la carne sedienta)",
+            "Aceite de oliva o manteca de cerdo",
+            "Tortillas de maíz o harina",
+            "Cilantro fresco, cebolla picada, limón y salsa al gusto para acompañar"
+        ],
+        steps: [
+            "Corta la carne en trozos medianos (3-4 cm). Sazona con sal, pimienta, comino y orégano. Piensa: “Si la carne pudiera hablar… ¡ya estaría pidiendo fiesta!”",
+            "En una olla grande, calienta aceite o manteca. Dora la carne hasta que se vea dorada y diga “¡Hola mundo!”.",
+            "Añade cebolla, ajo, laurel, tomillo y la cáscara de naranja. Vierte el jugo de naranja y un chorrito de cerveza o agua. Sí, un pequeño spa cítrico para la carne.",
+            "Cocina a fuego medio-bajo 1 hora y media, tapado, removiendo de vez en cuando. La carne debe quedar tierna como abrazos de oso.",
+            "Sube el fuego unos minutos sin tapar para que se dore un poquito. Momento drama culinario: crujiente afuera, jugosa adentro. ¡Aplausos por favor!",
+            "Calienta tortillas, coloca la carne, agrega cilantro, cebolla y limón. Saca tu mejor pose de taco lover."
+        ],
+        natiTip: "Marina la carne un par de horas con jugo de naranja, ajo y especias. Más sabor, más amor y menos excusas para comer directo del bol (aunque nadie juzga).",
+        variations: [
+            "Tomillo → hierbabuena para frescura.",
+            "Añade chipotle para un puntito travieso y ahumado.",
+            "Cerveza → sidra para un toque frutal sofisticado."
+        ],
+        accompanimentSuggestions: [
+            { text: "Frijoles refritos o guacamole", href: "#" },
+            { text: "Arroz mexicano con maíz y cilantro", href: "#" },
+            { text: "Salsa verde o roja al gusto", href: "#" }
+        ],
+        prepTime: "2h",
+        difficulty: "Media",
+        servings: "4 personas",
+        href: "/recipes/tacos-de-carnitas-caseros",
+        dataAiHint: "pork carnitas tacos",
+        publishedAt: "2024-07-30",
+    },
+    {
         id: 'como-hacer-pimientos-encurtidos-tricolor',
         title: "Cómo Hacer Pimientos Encurtidos Tricolor",
         description: "¿Buscas una manera vibrante y deliciosa de conservar pimientos y añadir un toque agridulce a tus platos? Esta receta de pimientos encurtidos tricolor combina la dulzura de los pimientos rojos, amarillos y verdes con una salmuera llena de sabor. Perfectos como aperitivo, guarnición, o para añadir a ensaladas y sándwiches, estos pimientos encurtidos son una explosión de color y sabor en cada bocado.",
