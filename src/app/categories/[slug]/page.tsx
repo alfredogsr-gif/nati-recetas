@@ -21,7 +21,7 @@ const normalizeString = (str: string) => {
 };
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
-  const categorySlug = useMemo(() => decodeURIComponent(params.slug).replace(/-/g, ' '), [params.slug]);
+  const categorySlug = decodeURIComponent(params.slug).replace(/-/g, ' ');
 
   const recipes = useMemo(() => {
     const normalizedCategorySlug = normalizeString(categorySlug);
