@@ -50,42 +50,37 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-// Helper function to create a fixed list of prizes for testing
 const getFixedPrizes = (): Prize[] => {
-    const testRecipeId = 'pollo-caprese-de-supermercado';
-    
-    const recipePrize = allRecipes.find(r => r.id === testRecipeId);
-    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
-      ? { ...prizeEbooks[0], type: 'ebook' as const } 
-      : undefined;
+    const recipePrize = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
+    const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
 
-    let pool: Prize[] = [];
-    if (recipePrize) {
-        pool.push({ ...recipePrize, type: 'recipe' as const });
-    }
-    if (ebookPrize) {
-      pool.push(ebookPrize);
+    if (!recipePrize || !ebookPrize) {
+        // Handle case where prizes can't be found, though it's unlikely with fixed data
+        return [];
     }
     
-    // Return a fixed, non-shuffled array
-    return pool;
+    // Return a fixed, ordered array for reliability
+    return [
+        { ...recipePrize, type: 'recipe' as const },
+        ebookPrize
+    ];
 }
 
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
-  const [rotation, setRotation] = useState(0);
   const [isPrizeModalOpen, setIsPrizeModalOpen] = useState(false);
   const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  // The prize pool is now fixed for reliability
   const [prizePool] = useState<Prize[]>(getFixedPrizes());
   
   const rouletteRef = useRef<HTMLDivElement>(null);
-  const [isResetting, setIsResetting] = useState(false);
+  
+  // This state will keep track of the current rotation angle for CSS purposes.
+  const currentRotation = useRef(0);
 
   useEffect(() => {
     let storedStats;
@@ -164,26 +159,26 @@ export default function RoulettePage() {
     
     // 2. Calculate the exact angle to stop at for that prize
     const baseAngle = winningPrizeIndex * segmentAngle;
+    // Add a random offset so it doesn't stop exactly in the middle every time
     const offsetInSegment = (Math.random() * 0.8 + 0.1) * segmentAngle; 
-    const targetStopAngle = baseAngle + offsetInSegment;
+    const targetAngle = baseAngle + offsetInSegment;
     
-    // 3. Calculate how many times to spin around
+    // 3. Calculate how many full rotations to add for visual effect.
+    // The previous rotation angle is added to make the spin look continuous.
     const fullRotations = (Math.floor(Math.random() * 3) + 5) * 360;
     
-    const finalRotation = fullRotations + targetStopAngle;
-    
-    // Reset animation to avoid stale rotation issues
-    if(rouletteRef.current) {
-        rouletteRef.current.style.transition = 'none';
-        rouletteRef.current.style.transform = `rotate(0deg)`;
-        
-        // Force reflow to apply the reset immediately
-        rouletteRef.current.offsetHeight; 
+    // The final rotation is the sum of full spins plus the angle to the target.
+    // We use modulo 360 on the current rotation to avoid excessively large numbers.
+    const finalRotation = (currentRotation.current % 360) + fullRotations + (360 - targetAngle);
 
-        // Re-enable transition and set the final rotation
+    // Apply the rotation via CSS transition
+    if(rouletteRef.current) {
         rouletteRef.current.style.transition = `transform 8s cubic-bezier(0.25, 1, 0.5, 1)`;
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
+    
+    // Save the final angle for the next spin
+    currentRotation.current = finalRotation;
     
     // 5. After the animation, show the prize
     setTimeout(() => {
@@ -306,5 +301,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
