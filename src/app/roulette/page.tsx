@@ -51,33 +51,7 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
-    const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
-    
-    const fixedRecipeIds = [
-        'vasitos-yogur-melocoton-asado',
-        'tacos-de-carnitas-caseros',
-        'ensalada-cesar-con-pollo-crujiente',
-        'melomisu',
-        'tosta-de-pollo-a-limon',
-        'peras-asadas-queso-azul',
-        'pollo-caprese-de-supermercado'
-    ];
-    
-    let fixedRecipes = fixedRecipeIds
-        .map(id => allRecipes.find(r => r.id === id))
-        .filter((r): r is Recipe => !!r)
-        .map(r => ({ ...r, type: 'recipe' as const }));
-
-    const prizes: Prize[] = [];
-    if (ebookPrize) {
-        // Asegurar que el ebook siempre esté en la primera posición para el color rosa
-        prizes.push(ebookPrize);
-    }
-    
-    // Añadir el resto de recetas fijas hasta completar 8 premios
-    prizes.push(...fixedRecipes);
-    
-    return prizes.slice(0, 8);
+  return [];
 };
 
 
@@ -136,7 +110,31 @@ export default function RoulettePage() {
   }, []);
 
   if (prizePool.length === 0) {
-    return null; // or a loading skeleton
+    // Show an empty wheel while we wait for the user's instructions
+    return (
+      <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4 no-scrollbar">
+        <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
+          <CardHeader>
+            <div className="mx-auto w-fit mb-4">
+              <RouletteIcon size="lg" />
+            </div>
+            <CardTitle className="text-3xl font-bold">Ruleta Lista</CardTitle>
+            <CardDescription className="text-lg text-muted-foreground px-4">
+              La ruleta está vacía y esperando tus instrucciones.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="p-6 space-y-8 flex flex-col items-center">
+            <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
+              <div 
+                className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
+                style={{ background: 'conic-gradient(#ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)' }}
+              >
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
   }
 
   const segmentAngle = 360 / prizePool.length;
