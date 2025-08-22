@@ -24,6 +24,44 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'pan-de-semillas-miel-frutos-secos',
+        title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
+        quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
+        description: "Este pan es perfecto para cortar en rebanadas, tostarlo y acompañarlo con dulce o salado. Lleva pipas, anacardos, lino y un toque de miel que lo hace suave, jugoso y lleno de energía. Ideal para desayunar, merendar o presumir de pan en redes. 🥰",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2020/02/dsc03241-2.jpg",
+        tags: ["Panes", "Fácil", "Semillas"],
+        ingredients: [
+            "25 g de levadura fresca",
+            "275 ml de leche de avena tibia",
+            "500 g de harina de trigo (puedes usar integral o mezcla)",
+            "1 cucharadita de sal",
+            "50 g de anacardos picados",
+            "25 g de semillas de lino",
+            "50 g de pipas de calabaza + extra para decorar",
+            "3 cucharadas de miel",
+            "3 cucharaditas de aceite de oliva virgen extra",
+            "1 huevo (para pincelar)"
+        ],
+        steps: [
+            "Activa la levadura: disuélvela en la leche de avena tibia con una pizca de azúcar si quieres. Deja reposar 10 minutos hasta que haga espumita.",
+            "En un bol grande (o en la amasadora), mezcla la harina con la sal. Añade las semillas y frutos secos: lino, pipas y anacardos.",
+            "Agrega la mezcla de levadura activada, el aceite de oliva y la miel. Amasa hasta conseguir una masa homogénea y elástica (unos 10-15 minutos en máquina, algo más a mano).",
+            "Unta un bol limpio con un poco de aceite. Mete la masa, cúbrela con papel film y deja levar hasta que doble su tamaño (aprox. 1 hora, según la temperatura ambiente).",
+            "Enharina un poco la mesa, vuelca la masa, aplánala suavemente y forma un rulo.",
+            "Coloca el rulo en un molde de 27 x 11 x 7 cm previamente engrasado. Tápalo con un trapo bonito y deja que leve de nuevo unos 30-40 minutos.",
+            "Cuando haya subido, pincela con huevo batido y decora con pipas de calabaza por encima.",
+            "Hornea a 180 ºC con calor arriba y abajo durante 30 minutos, o hasta que al pinchar con un palillo salga limpio.",
+            "Deja enfriar sobre una rejilla. Corta en rebanadas y congélalo perfectamente, porque este pan aguanta como un campeón y se descongela suave."
+        ],
+        natiTip: "¿Quieres que el pan te quede más jugoso aún? Después de hornear, tápalo con un trapo limpio mientras enfría. Así retiene la humedad y la corteza queda tiernita. Y si lo tuestas al día siguiente… se convierte en desayuno celestial.",
+        prepTime: "2h",
+        difficulty: "Fácil",
+        href: "/recipes/pan-de-semillas-miel-frutos-secos",
+        dataAiHint: "seed bread honey",
+        publishedAt: "2025-06-18",
+        videoUrl: "https://youtu.be/pejF9LKqyCk"
+    },
+    {
         id: 'mini-volcanes-espinacas-huevo',
         title: "Mini Volcanes de Espinacas y Huevo con Corazón de Queso",
         description: "Divertidos mini volcanes de hojaldre rellenos de espinacas salteadas y un huevo cremoso, con un corazón fundido de queso. Una receta original y sabrosa para un desayuno, brunch o cena ligera con un toque especial.",
@@ -992,5 +1030,6 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
