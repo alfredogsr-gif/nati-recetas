@@ -245,9 +245,7 @@ export default function RoulettePage() {
             
             {/* Center button */}
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
-                <div className="text-center">
-                    <p className="font-bold text-lg leading-tight">GIRAR</p>
-                </div>
+                <RouletteIcon size="lg" />
             </button>
           </div>
           
