@@ -24,6 +24,47 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'peras-asadas-queso-azul',
+        title: "Peras Asadas, Apio Crujiente y Queso Azul Canalla",
+        quote: "Mi abuela decía que las peras eran para postre… yo le puse rúcula, queso azul y nueces dulzonas y se lo sirvo de primero. ¡Va por ti, yaya!",
+        description: "Una ensalada de contrastes potentes: dulzor suave de las peras asadas, lo punzante del queso azul, el crujiente inesperado del apio y el toque dulce de las nueces garrapiñadas. No es solo una ensalada… es un aperitivo canalla que grita “dale la vuelta a lo clásico”.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/peras-asadas-apio-crujiente-y-queso-azul-canalla-con-nueces-garrapinadas-y-rucula-rebelde.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/peras-asadas-apio-crujiente-y-queso-azul-canalla-con-nueces-garrapinadas-y-rucula-rebelde-1.jpg",
+        tags: ["Ensaladas", "Fruta", "Queso Azul", "Fácil"],
+        ingredients: [
+            "2 peras maduras pero firmes (tipo conferencia)",
+            "1 cucharadita de miel",
+            "Un chorrito de aceite de oliva virgen extra",
+            "1 pizca de sal",
+            "1 rama de apio con sus hojas tiernas",
+            "50 g de queso azul (Roquefort, Gorgonzola o similar)",
+            "30 g de nueces garrapiñadas (caseras o compradas)",
+            "Un puñado de rúcula fresca",
+            "Para la vinagreta:",
+            "2 cucharadas de aceite de oliva virgen extra",
+            "1 cucharadita de mostaza de Dijon",
+            "1 cucharadita de miel",
+            "1 cucharada de vinagre de Jerez",
+            "Sal y pimienta al gusto"
+        ],
+        steps: [
+            "Asa las peras: Parte las peras por la mitad, quítales el corazón y colócalas en una bandeja. Riégalas con un poco de aceite, un chorrito de miel y una pizca de sal. Asa en horno precalentado a 180°C durante 20-25 minutos, hasta que estén doraditas y tiernas.",
+            "Prepara la vinagreta: Mezcla todos los ingredientes en un bol pequeño hasta emulsionar bien. Ajusta de sal y pimienta. Reserva.",
+            "Corta y prepara el resto: Corta el apio en láminas muy finas (usa mandolina si puedes). Pica las nueces garrapiñadas groseramente.",
+            "Monta la ensalada: En un plato amplio, coloca un lecho de rúcula, encima las peras asadas tibias (puedes cortarlas en cuartos o dejarlas en mitades), el apio crujiente, migas generosas de queso azul y las nueces garrapiñadas. Termina con un buen chorro de vinagreta."
+        ],
+        natiTip: "✨ Si te gusta lo dulce-picante, añade a las peras un toque de pimienta negra recién molida antes de asarlas. Te sorprenderá el resultado. ✨ Y si quieres rizar el rizo… unas tiras muy finas de cáscara de limón confitado. ¡Boom!",
+        variations: [
+            "Cambia el queso azul por queso de cabra curado si no eres fan del azul.",
+            "Añade granada fresca en otoño o uvas negras partidas en dos.",
+            "Las nueces garrapiñadas se pueden sustituir por almendras tostadas con sal para un contraste más salado."
+        ],
+        servings: "2 personas",
+        href: "/recipes/peras-asadas-queso-azul",
+        dataAiHint: "pear blue cheese salad",
+        publishedAt: "2024-08-11"
+    },
+    {
         id: 'ensalada-de-zanahorias-asadas-datiles-y-yogur',
         title: "Ensalada de Zanahorias Asadas, Dátiles y Yogur Especiado con Pistachos",
         quote: "La dulzura del dátil y el toque especiado del yogur son la pareja que no sabías que necesitabas.",
@@ -109,7 +150,7 @@ export const allRecipes: Recipe[] = [
             "1 cebolla morada mediana",
             "6 ciruelas pasas sin hueso, picadas",
             "1 puñado de perejil fresco picado",
-            "1 puñado de menta fresca picada",
+            "1 puñado de menta fresca picado",
             "Hojas verdes (rúcula o canónigos) al gusto",
             "Para la vinagreta:",
             "1 cucharada de mostaza de Dijon o antigua",
