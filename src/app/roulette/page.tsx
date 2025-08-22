@@ -157,7 +157,7 @@ export default function RoulettePage() {
     
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
-  }, [prizePool]);
+  }, []);
 
 
   const handleSpin = () => {
@@ -176,7 +176,7 @@ export default function RoulettePage() {
       prizeIndexRef.current = newPrizeIndex;
 
       const fullRotations = Math.floor(Math.random() * 3) + 4;
-      const prizeAngle = 360 - (segmentAngle * newPrizeIndex) - (segmentAngle / 2);
+      const prizeAngle = 360 - (segmentAngle * newPrizeIndex);
       const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8);
       
       const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
@@ -301,5 +301,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
