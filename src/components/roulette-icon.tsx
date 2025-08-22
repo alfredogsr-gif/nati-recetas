@@ -33,7 +33,7 @@ export function RouletteIcon({ size = 'sm' }: RouletteIconProps) {
         alt="Icono Ruleta Nati"
         width={image}
         height={image}
-        className="rounded-full bg-background"
+        className="rounded-full"
       />
     </div>
   );
