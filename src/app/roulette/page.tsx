@@ -51,6 +51,7 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
+  // Return an empty array for now, we will add prizes one by one.
   return [];
 };
 
@@ -109,37 +110,10 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
   }, []);
 
-  if (prizePool.length === 0) {
-    // Show an empty wheel while we wait for the user's instructions
-    return (
-      <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4 no-scrollbar">
-        <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
-          <CardHeader>
-            <div className="mx-auto w-fit mb-4">
-              <RouletteIcon size="lg" />
-            </div>
-            <CardTitle className="text-3xl font-bold">Ruleta Lista</CardTitle>
-            <CardDescription className="text-lg text-muted-foreground px-4">
-              La ruleta está vacía y esperando tus instrucciones.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-6 space-y-8 flex flex-col items-center">
-            <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
-              <div 
-                className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
-                style={{ background: 'conic-gradient(#ffadad, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffadad)' }}
-              >
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+  const segments = 8;
+  const segmentAngle = 360 / segments;
 
-  const segmentAngle = 360 / prizePool.length;
-
-  const gradientParts = prizePool.map((_, index) => {
+  const gradientParts = Array.from({ length: segments }).map((_, index) => {
     const color = rouletteColors[index % rouletteColors.length];
     const startAngle = index * segmentAngle;
     const endAngle = (index + 1) * segmentAngle;
@@ -217,51 +191,17 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
-               {prizePool.map((prize, index) => (
-                <div
-                  key={prize.id}
-                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center items-center"
-                  style={{
-                    transform: `rotate(${index * segmentAngle}deg)`,
-                  }}
-                >
-                  <div
-                    className="flex flex-col items-center justify-center"
-                    style={{
-                      transform: `rotate(${segmentAngle / 2}deg) translateY(-55%)`,
-                    }}
-                  >
-                     {prize.type === 'ebook' ? (
-                       <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
-                    ) : (
-                      prize.image ? (
-                        <Image
-                          src={prize.image}
-                          alt={prize.title}
-                          width={60}
-                          height={60}
-                          className="object-cover rounded-full w-16 h-16 border-2 border-white/50 shadow-md"
-                          unoptimized
-                        />
-                      ) : (
-                        <div className='w-16 h-16 rounded-full bg-muted/50 flex items-center justify-center text-primary-foreground/80 font-bold text-xs p-1'>
-                          {prize.title.split(' ').slice(0,2).join(' ')}
-                        </div>
-                      )
-                     )}
-                  </div>
-                </div>
-              ))}
+               {/* Prize icons will be added here one by one */}
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
           
           <div className="flex justify-center">
-            <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
+            <Button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
