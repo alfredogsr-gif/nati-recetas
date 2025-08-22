@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { BottomNav } from '@/components/bottom-nav';
 import AppFooter from '@/components/app-footer';
 import { DesktopSidebar } from '@/components/desktop-sidebar';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Nati Recetas',
@@ -52,7 +53,9 @@ export default function RootLayout({
           <DesktopSidebar />
           <div className="flex flex-col flex-1">
             <AppHeader />
-            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-16 md:mb-0">
+            <main className={cn(
+              "flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto mb-16 md:mb-0 no-scrollbar"
+            )}>
               {children}
             </main>
             <BottomNav />
