@@ -68,10 +68,11 @@ const getPrizes = (): Prize[] => {
 
     const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
 
-    const prizes: Prize[] = [...fixedRecipes];
+    const prizes: Prize[] = [];
     if (ebookPrize) {
         prizes.push(ebookPrize);
     }
+    prizes.push(...fixedRecipes);
     
     return prizes;
 };
@@ -218,15 +219,15 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center items-start"
+                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-start items-center"
                   style={{
                     transform: `rotate(${index * segmentAngle}deg)`,
                   }}
                 >
                   <div
-                    className="flex flex-col items-center justify-start"
+                    className="flex flex-col items-center justify-center"
                     style={{
-                      transform: `rotate(${segmentAngle / 2}deg) translateY(35%) rotate(-90deg)`,
+                      transform: `rotate(${segmentAngle / 2}deg) translateY(-60%)`,
                     }}
                   >
                      {prize.type === 'ebook' ? (
