@@ -21,18 +21,26 @@ const normalizeString = (str: string) => {
 
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
-  const categoryName = useMemo(() => decodeURIComponent(params.slug).replace(/-/g, ' '), [params.slug]);
+  const categorySlug = useMemo(() => decodeURIComponent(params.slug).replace(/-/g, ' '), [params.slug]);
 
   const recipes = useMemo(() => {
-    const normalizedCategoryName = normalizeString(categoryName);
+    const normalizedCategorySlug = normalizeString(categorySlug);
     return allRecipes.filter(recipe => 
-      recipe.tags?.some(tag => normalizeString(tag) === normalizedCategoryName)
+      recipe.tags?.some(tag => normalizeString(tag) === normalizedCategorySlug)
     );
-  }, [categoryName]);
+  }, [categorySlug]);
+  
+  const categoryName = useMemo(() => {
+    if (recipes.length > 0) {
+      const normalizedCategorySlug = normalizeString(categorySlug);
+      // Find the tag that matches the slug and return its original form (with accents)
+      const matchingTag = recipes[0].tags?.find(tag => normalizeString(tag) === normalizedCategorySlug);
+      if (matchingTag) return matchingTag;
+    }
+    // Fallback to the slug if no recipes are found or tag doesn't match
+    return categorySlug;
+  }, [recipes, categorySlug]);
 
-  // If the slug is for a category that doesn't exist, we could show a 404.
-  // For simplicity, we'll just show an empty state.
-  // You could enhance this by checking against a predefined list of valid category slugs.
 
   return (
     <div className="animate-fade-in-up">
