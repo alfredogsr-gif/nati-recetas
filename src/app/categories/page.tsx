@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart } from 'lucide-react';
+import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, CakeSlice } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -81,6 +81,14 @@ const categoryList = [
     image: "https://placehold.co/400x300.png",
     dataAiHint: "cheese board appetizer",
     href: "/categories/aperitivos"
+  },
+  {
+    name: "Postres",
+    description: "El toque dulce para un final perfecto.",
+    icon: <CakeSlice className="w-6 h-6 text-primary" />,
+    image: "https://i.imgur.com/sC21A6s.jpeg",
+    dataAiHint: "delicious dessert cake",
+    href: "/categories/postres"
   },
   {
     name: "Ensaladas",
