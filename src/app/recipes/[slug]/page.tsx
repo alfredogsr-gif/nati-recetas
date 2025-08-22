@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight, Youtube } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight, Youtube, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -60,7 +60,7 @@ const YoutubeEmbed = ({ videoUrl }: { videoUrl: string }) => {
     if (!videoId) return null;
 
     return (
-        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg my-8 no-print">
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg mt-6 no-print">
             <iframe
                 className="w-full h-full"
                 src={`https://www.youtube.com/embed/${videoId}`}
@@ -304,8 +304,6 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
                   ))}
                 </div>}
 
-                {recipe.videoUrl && <YoutubeEmbed videoUrl={recipe.videoUrl} />}
-                
                 <Separator className="my-8" />
 
                 <div className="grid md:grid-cols-5 gap-12">
@@ -362,6 +360,20 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
                         </ol>
                     </div>
                 </div>
+                
+                {recipe.videoUrl && (
+                  <div className="no-print">
+                    <Separator className="my-8" />
+                    <div className="p-6 rounded-2xl bg-muted/50 text-center">
+                        <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-4">
+                           <Video className="w-8 h-8 text-primary" />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-2">¿Te has perdido? ¡No pasa nada!</h3>
+                        <p className="text-muted-foreground mb-4">A veces, una imagen vale más que mil palabras. Si prefieres verlo a leerlo, ¡dale al play y cocina conmigo!</p>
+                        <YoutubeEmbed videoUrl={recipe.videoUrl} />
+                    </div>
+                  </div>
+                )}
 
                 <Separator className="my-8" />
                 
@@ -475,13 +487,21 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
         )}
     </div>
   );
-}
+};
 
 export default function RecipePage({ params }: { params: { slug: string } }) {
   const recipe = allRecipes.find((recipe) => recipe.id === params.slug);
 
   if (!recipe) {
-    notFound();
+    return (
+        <div className="flex flex-col items-center justify-center h-full text-center">
+            <h1 className="text-4xl font-bold">404 - Receta no encontrada</h1>
+            <p className="text-muted-foreground mt-4">¡Vaya! Parece que esta receta se ha escondido. ¿Por qué no pruebas otra?</p>
+            <Button asChild className="mt-6">
+                <Link href="/">Volver al inicio</Link>
+            </Button>
+        </div>
+    );
   }
 
   return <RecipeContent recipe={recipe} />;

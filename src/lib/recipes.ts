@@ -63,13 +63,13 @@ export const allRecipes: Recipe[] = [
         dataAiHint: "chicken caprese", 
         href: "/recipes/pollo-caprese-de-supermercado",
         publishedAt: '2024-07-01', // Past date, so it won't show as new
-        videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' // Example video
+        videoUrl: 'https://www.youtube.com/watch?v=sB2-I6c31x4'
     },
     {
         id: 'melomisu',
         title: "Melomisú™: Tiramisú de melocotón",
         description: "El clásico italiano con un giro veraniego. Fresquito, individual y con un flow que te conquistará.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/tiramisu-de-melocoton-con-almibar-un-giro-refrescante-2.jpeg",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/gemini_generated_image_9bikx89bikx89bik.jpeg",
         tags: ["Postres", "La familia misú", "Fruta", "Verano", "Fácil"],
         ingredients: [
             "250 g de queso mascarpone",
