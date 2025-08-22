@@ -24,6 +24,44 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'ensalada-de-uvas-negras-queso-curado-y-apio',
+        title: "Ensalada de Uvas Negras, Queso Curado y Apio con Vinagreta de Mostaza Antigua y Miel",
+        quote: "La uva no solo es para el vino, también para dar caña a la ensalada. 🍷✨",
+        description: "Esta ensalada juega con el contraste entre la dulzura y jugosidad de las uvas negras, el frescor crujiente del apio y el toque potente y salado del queso curado. La vinagreta de mostaza antigua y miel une todos los sabores con un punto dulce y picante, perfecta para un entrante con alma.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-1.jpg",
+        tags: ["Ensaladas", "Fruta", "Aperitivos", "Fácil"],
+        ingredients: [
+            "200 g de uvas negras sin semillas, partidas por la mitad",
+            "100 g de queso curado en lascas (puede ser manchego o similar)",
+            "2 ramas de apio, cortadas en rodajas finas",
+            "Hojas verdes (rúcula o canónigos) al gusto",
+            "Para la vinagreta:",
+            "1 cucharada de mostaza antigua",
+            "1 cucharada de miel",
+            "2 cucharadas de vinagre de manzana",
+            "3 cucharadas de aceite de oliva virgen extra",
+            "Sal y pimienta al gusto"
+        ],
+        steps: [
+            "Prepara la vinagreta: Mezcla la mostaza, miel y vinagre en un bol pequeño. Añade el aceite poco a poco batiendo hasta emulsionar. Salpimienta al gusto.",
+            "Lava y parte las uvas: Córtalas por la mitad para facilitar la degustación y liberar jugos.",
+            "Lamina el apio: Corta en rodajas finas para que aporte frescura y textura.",
+            "Monta la ensalada: En un bol grande mezcla las hojas verdes, uvas, apio y las lascas de queso curado.",
+            "Aliña justo antes de servir con la vinagreta preparada."
+        ],
+        natiTip: "Para potenciar el sabor de las uvas, pruébalas ligeramente maceradas 10 minutos con un chorrito de vinagre de manzana y una pizca de sal. También puedes añadir unas nueces garrapiñadas para un toque crujiente inesperado.",
+        variations: [
+            "Cambia las uvas negras por uvas verdes para un toque más ácido.",
+            "Usa queso feta o parmesano rallado en lugar del queso curado.",
+            "Añade unas hojas de menta fresca picada para frescor extra."
+        ],
+        servings: "2 personas",
+        href: "/recipes/ensalada-de-uvas-negras-queso-curado-y-apio",
+        dataAiHint: "grape cheese salad",
+        publishedAt: "2024-08-13"
+    },
+    {
         id: 'ensalada-de-lentejas-verdes',
         title: "Ensalada de Lentejas Verdes con Cebolla Morada, Ciruelas Secas y Hierbas Frescas",
         quote: "Porque la cocina casera es esa magia que convierte lo humilde en extraordinario. 🍽️ 🌿",
