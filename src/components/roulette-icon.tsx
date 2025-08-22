@@ -11,7 +11,7 @@ interface RouletteIconProps {
 const sizeClasses = {
   sm: { wrapper: 'w-6 h-6', padding: 'p-0.5', image: 24 },
   md: { wrapper: 'w-12 h-12', padding: 'p-1', image: 48 },
-  lg: { wrapper: 'w-24 h-24', padding: 'p-2', image: 80 },
+  lg: { wrapper: 'w-24 h-24', padding: 'p-2', image: 96 },
 };
 
 export function RouletteIcon({ size = 'sm' }: RouletteIconProps) {
