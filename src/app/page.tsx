@@ -58,11 +58,11 @@ const recipeSections: {title: string, recipes: Recipe[]}[] = [
     },
     {
         title: "Virales 🔥",
-        recipes: allRecipes.filter(r => ['tosta-de-pollo-a-limon', 'brownies-de-aguacate', 'cloud-bread'].includes(r.id))
+        recipes: allRecipes.filter(r => ['sandwich-pollo-asado-citrus-alioli-lima', 'huevos-rancheros-a-tu-bola', 'tacos-de-carnitas-caseros'].includes(r.id))
     },
      {
         title: "Postres 🍰",
-        recipes: allRecipes.filter(r => ['tarta-de-queso-la-vina', 'mini-cheesecakes-de-yogur', 'brownies-de-aguacate'].includes(r.id))
+        recipes: allRecipes.filter(r => ['peramisu-tiramisu-peras-vino', 'tarta-de-queso-la-vina', 'mini-cheesecakes-de-yogur'].includes(r.id))
     }
 ]
 
