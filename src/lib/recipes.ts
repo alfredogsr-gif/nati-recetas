@@ -24,6 +24,114 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'mini-volcanes-espinacas-huevo',
+        title: "Mini Volcanes de Espinacas y Huevo con Corazón de Queso",
+        description: "Divertidos mini volcanes de hojaldre rellenos de espinacas salteadas y un huevo cremoso, con un corazón fundido de queso. Una receta original y sabrosa para un desayuno, brunch o cena ligera con un toque especial.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_y8aegmy8aegmy8ae.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_teli28teli28teli.jpeg",
+        tags: ["Desayunos", "Cenas", "Fácil", "Hojaldre"],
+        ingredients: [
+            "1 lámina de hojaldre rectangular (aproximadamente 25×40 cm)",
+            "200g de espinacas frescas, lavadas y bien escurridas",
+            "1 diente de ajo mediano, picado finamente",
+            "2 huevos grandes (uno por volcán)",
+            "50g de queso rallado (cheddar, mozzarella, Gruyère, o mezcla)",
+            "2 cucharadas de leche entera o nata líquida para cocinar (opcional)",
+            "2 cucharadas de aceite de oliva virgen extra",
+            "Sal fina al gusto",
+            "Pimienta negra recién molida al gusto",
+            "1 huevo mediano, batido, para pintar el hojaldre"
+        ],
+        steps: [
+            "Precalienta el horno a 200°C (con calor arriba y abajo).",
+            "En una sartén grande a fuego medio, calienta el aceite y sofríe el ajo. Incorpora las espinacas y cocina hasta que se reduzcan. Salpimienta al gusto.",
+            "Desenrolla el hojaldre y corta 6-8 círculos de 8-10 cm. Haz un corte circular interior en cada uno sin cortar la base para crear el borde.",
+            "Coloca los círculos en una bandeja de horno. Distribuye las espinacas dentro del hueco, haz un hueco en el centro y casca un huevo en cada uno.",
+            "Espolvorea con queso rallado. Si quieres, añade una cucharadita de leche sobre el huevo.",
+            "Pinta los bordes del hojaldre con huevo batido.",
+            "Hornea durante 12-18 minutos, hasta que el hojaldre esté dorado y el huevo a tu gusto.",
+            "Sirve caliente."
+        ],
+        variations: [
+            "Con carne: Añade trozos pequeños de bacon crujiente, jamón serrano picado o salchicha desmenuzada a las espinacas.",
+            "Vegetariana con champiñones: Sustituye parte de las espinacas por champiñones laminados y salteados.",
+            "Con tomate cherry: Añade cuartos de tomate cherry junto con las espinacas.",
+            "Aromatizado: Incorpora hierbas frescas como cebollino o perejil a las espinacas.",
+            "Queso diferente: Experimenta con queso de cabra desmenuzado o un queso azul suave."
+        ],
+        servings: "6-8 mini volcanes",
+        href: "/recipes/mini-volcanes-espinacas-y-huevo",
+        dataAiHint: "spinach egg puff pastry",
+        publishedAt: "2025-04-16"
+    },
+    {
+        id: 'mermelada-pimientos-rojos-asados',
+        title: "Mermelada de Pimientos Rojos Asados: Receta Fácil y Sabrosa",
+        description: "Esta mermelada combina la dulzura natural de los pimientos rojos asados con el toque agridulce y complejo del vinagre balsámico, creando una explosión de sabor. Perfecta para acompañar quesos, carnes, patés o para dar un toque gourmet a tus tostadas.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_4t7d8p4t7d8p4t7d.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_n3npidn3npidn3np.jpeg",
+        tags: ["Conservas", "Pimientos", "Aperitivos", "Vegano"],
+        ingredients: [
+            "750 g de pimientos rojos",
+            "250 g de azúcar moreno",
+            "100 ml de vinagre balsámico de buena calidad",
+            "El zumo de 1/2 limón",
+            "Una pizca de sal",
+            "Opcional: 1 guindilla pequeña sin semillas picada finamente"
+        ],
+        steps: [
+            "Asar los pimientos en el horno a 200°C hasta que la piel esté ennegrecida.",
+            "Una vez fríos, pelar, despepitar y cortar en tiras.",
+            "En una olla, combinar los pimientos, azúcar moreno, vinagre balsámico, zumo de limón y sal (y guindilla si se usa).",
+            "Llevar a ebullición, luego reducir a fuego lento y cocinar 30-40 minutos, removiendo con frecuencia, hasta que espese.",
+            "Envasar en caliente en tarros esterilizados."
+        ],
+        natiTip: "Pruébala con huevos fritos, en hamburguesas gourmet o como base para salsas agridulces. ¡Es increíblemente versátil!",
+        servings: "2-3 tarros medianos",
+        href: "/recipes/mermelada-pimientos-rojos-asados",
+        dataAiHint: "red pepper jam",
+        publishedAt: "2025-04-21"
+    },
+    {
+        id: 'panecillos-rubi-remolacha',
+        title: "Panecillos Rubí: Receta Sorprendente con Remolacha",
+        quote: "¿Cansado de los mismos panecillos de siempre? Prepárate para revolucionar tu mesa con una propuesta tan original como deliciosa.",
+        description: "Estos Panecillos Rubí cautivarán tus ojos con su espectacular color y conquistarán tu paladar con una combinación sorprendente: la dulzura de la remolacha, el crujiente de las nueces y el aroma del romero. Un verdadero festín para los sentidos.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_k7kizek7kizek7ki.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_2cxbez2cxbez2cxb.jpeg",
+        tags: ["Panes", "Remolacha", "Vegano", "Fácil"],
+        ingredients: [
+            "500 g de harina de fuerza",
+            "10 g de levadura fresca (o 3.5 g de seca)",
+            "200 ml de agua tibia",
+            "150 g de puré de remolacha cocida",
+            "80 g de nueces peladas, troceadas",
+            "1 cucharada de romero fresco picado",
+            "1 cucharadita de sal",
+            "1 cucharadita de azúcar",
+            "2 cucharadas de aceite de oliva virgen extra"
+        ],
+        steps: [
+            "Prepara el puré de remolacha triturándola hasta que esté fina.",
+            "Activa la levadura en agua tibia con azúcar durante 5-10 minutos.",
+            "En un bol grande, mezcla harina y sal. Añade la levadura activada, el puré de remolacha y el aceite. Amasa 10-15 minutos hasta obtener una masa elástica.",
+            "Forma una bola, ponla en un bol aceitado, tapa y deja levar 1-1.5 horas hasta que duplique su tamaño.",
+            "Desgasifica la masa, añade las nueces y el romero y amasa para distribuir.",
+            "Divide la masa en 12-16 porciones, forma bolitas y colócalas en una bandeja de horno.",
+            "Cubre y deja levar otros 30-45 minutos. Precalienta el horno a 200°C.",
+            "Hornea 18-22 minutos hasta que estén dorados y suenen huecos. Deja enfriar en una rejilla."
+        ],
+        accompanimentSuggestions: [
+            { text: "Tablas de quesos y embutidos", href: "#"},
+            { text: "Hummus, patés o guacamole", href: "#"},
+            { text: "Cremas de verduras o sopas", href: "#"},
+        ],
+        servings: "12-16 panecillos",
+        href: "/recipes/panecillos-rubi-remolacha",
+        dataAiHint: "beetroot bread rolls",
+        publishedAt: "2025-06-03"
+    },
+    {
         id: 'yogur-de-coco-casero-vegano',
         title: "Yogur de Coco Casero Vegano: ¡El Paraíso Cremoso en tu Taza!",
         quote: "¿Cansado de los yogures sosos y sin vida? ¿Buscas una alternativa vegana que realmente te haga vibrar?",
@@ -884,4 +992,5 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
