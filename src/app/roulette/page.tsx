@@ -87,6 +87,7 @@ export default function RoulettePage() {
   const [transitionEnabled, setTransitionEnabled] = useState(true);
   const wheelRef = useRef<HTMLDivElement>(null);
   const currentRotation = useRef(0);
+  const prizeIndexRef = useRef<number | null>(null);
 
   const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
     const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
@@ -108,12 +109,10 @@ export default function RoulettePage() {
 
     const now = Date.now();
     
-    // Always start with the stored stats if they exist
     let currentSpins = storedStats.spins || 1400 + Math.floor(Math.random() * 200);
     let currentPrizes = storedStats.prizes || 150 + Math.floor(Math.random() * 50);
     let currentVisits = storedStats.visits || 8000 + Math.floor(Math.random() * 1000);
 
-    // If there is a stored timestamp, calculate increments since then
     if (storedStats.timestamp) {
         const hoursPassed = Math.max(1, (now - storedStats.timestamp) / (1000 * 60 * 60));
         currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
@@ -152,20 +151,22 @@ export default function RoulettePage() {
     setTimeout(() => {
       setTransitionEnabled(true); 
 
-      const prizeIndex = Math.floor(Math.random() * prizePool.length);
-      const prize = prizePool[prizeIndex];
-      setSelectedPrize(prize);
+      const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
+      prizeIndexRef.current = newPrizeIndex;
 
       const fullRotations = Math.floor(Math.random() * 3) + 4;
-      const prizeAngle = 360 - (segmentAngle * prizeIndex) - (segmentAngle / 2);
+      const prizeAngle = 360 - (segmentAngle * newPrizeIndex) - (segmentAngle / 2);
       const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8);
       
-      const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment + normalizedRotation;
+      const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
       currentRotation.current = newRotationValue;
       
       setRotation(newRotationValue);
 
       setTimeout(() => {
+        if (prizeIndexRef.current !== null) {
+          setSelectedPrize(prizePool[prizeIndexRef.current]);
+        }
         setIsPrizeModalOpen(true);
         setIsSpinning(false);
         updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
@@ -281,5 +282,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
