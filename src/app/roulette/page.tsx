@@ -70,7 +70,9 @@ export default function RoulettePage() {
   const currentRotation = useRef(0);
 
   useEffect(() => {
-    setPrizePool(getPrizes());
+    // We create a dummy prize pool just to draw the segments, but we won't show the prizes.
+    const dummyPrizes = Array.from({ length: 8 }, (_, i) => ({ id: `dummy-${i}` } as any));
+    setPrizePool(dummyPrizes);
 
     let storedStats;
     try {
@@ -139,8 +141,14 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
-    const winningPrize = prizePool[winningPrizeIndex];
+    const realPrizes = getPrizes();
+    if(realPrizes.length === 0) {
+        setIsSpinning(false);
+        return;
+    };
+
+    const winningPrizeIndex = Math.floor(Math.random() * realPrizes.length);
+    const winningPrize = realPrizes[winningPrizeIndex];
     
     const fullRotations = 5 * 360;
     const stopAngle = winningPrizeIndex * segmentAngle;
@@ -186,7 +194,7 @@ export default function RoulettePage() {
             {/* The roulette wheel itself */}
             <div 
               ref={rouletteRef}
-              className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
+              className="absolute w-full h-full rounded-full border-8 border-background bg-white shadow-inner" 
               style={{ 
                 background: conicGradient,
               }}
@@ -194,7 +202,7 @@ export default function RoulettePage() {
               <div className="absolute w-full h-full" style={{
                   transform: `rotate(${-segmentAngle / 2}deg)`
               }}>
-                {Array.from({ length: segments }).map((_, index) => (
+                {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
                     <div
                         key={index}
                         className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
@@ -207,15 +215,13 @@ export default function RoulettePage() {
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} className="absolute w-36 h-36 flex items-center justify-center text-primary z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
-                <div className="drop-shadow-lg">
-                    <RouletteIcon size="lg" />
-                </div>
+            <button onClick={handleSpin} disabled={isSpinning || getPrizes().length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+                <RouletteIcon size="lg" />
             </button>
           </div>
           
           <div className="flex justify-center">
-            <Button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
+            <Button onClick={handleSpin} disabled={isSpinning || getPrizes().length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
