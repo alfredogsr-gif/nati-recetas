@@ -24,6 +24,47 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra',
+        title: "Ensalada de Higos Asados, Calabacín Crujiente y Queso de Cabra",
+        quote: "Cuando los higos están en su punto, no hace falta hacer magia… solo dejarles brillar con lo justo. 🌞 💜",
+        description: "Una ensalada que parece salida de un bodegón antiguo, pero con la chispa de Nati Recetas Caseras. Los higos se asan suavemente para soltar su dulzor, el calabacín se sirve crudo y crujiente, y el queso de cabra lo remata todo. El aliño cítrico con miel y comino lo une en una fiesta de contrastes y texturas.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra-con-vinagreta-de-lima-y-miel-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra-con-vinagreta-de-lima-y-miel.jpg",
+        tags: ["Ensaladas", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "6 higos maduros pero firmes",
+            "1 calabacín pequeño",
+            "80 g de queso de cabra en rulo o tipo crema",
+            "Un puñado de nueces o almendras tostadas",
+            "Hojas verdes: mezcla de rúcula y espinaca baby",
+            "Aceite de oliva virgen extra",
+            "Sal en escamas",
+            "Para la vinagreta de Nati:",
+            "Ralladura y zumo de 1 lima",
+            "1 cucharadita de miel",
+            "½ cucharadita de comino molido",
+            "2 cucharadas de aceite de oliva virgen extra",
+            "Sal y pimienta negra recién molida"
+        ],
+        steps: [
+            "Asa los higos: Precalienta el horno a 180°C. Corta los higos por la mitad y colócalos en una bandeja con un chorrito de aceite y una pizca de sal. Asa durante 10-12 minutos hasta que estén jugosos pero no deshechos.",
+            "Lamina el calabacín: Usa una mandolina o un pelador para sacar láminas finas del calabacín o bien córtalas en rodajas como más te guste. Si quieres, marínalas 5 minutos con un poco de sal y limón para ablandarlas levemente.",
+            "Prepara la vinagreta: En un bol pequeño mezcla la miel, el comino, la ralladura y el zumo de lima. Añade el aceite de oliva, sal y pimienta. Emulsiona bien.",
+            "Monta la ensalada: En una fuente grande, coloca las hojas verdes, reparte el calabacín, los higos tibios, el queso de cabra en trozos y las nueces.",
+            "Aliña generosamente justo antes de servir y termina con un chorrito de aceite en crudo y sal en escamas."
+        ],
+        natiTip: "Si quieres llevar esta ensalada a otro nivel, gratina los higos con un poco de miel y tomillo fresco durante los últimos 2 minutos de horneado. Y si usas queso de cabra cremoso, ponlo en cucharaditas aquí y allá como si fuera ricotta… queda de escándalo.",
+        variations: [
+            "Cambia el queso de cabra por burrata o mozzarella si prefieres algo más suave.",
+            "Añade unas uvas negras partidas o granada si quieres un toque fresco y jugoso.",
+            "Para un puntito más salado, prueba con virutas de jamón ibérico crujiente."
+        ],
+        servings: "2-4 personas",
+        href: "/recipes/ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra",
+        dataAiHint: "fig salad goat cheese",
+        publishedAt: "2024-08-15"
+    },
+    {
         id: 'bizcocho-de-higos-y-naranja-con-crumble',
         title: "Bizcocho de Higos y Naranja con Crumble de Almendras",
         quote: "¿Te apetece un bizcocho con un sabor mediterráneo y una textura irresistible?",
@@ -457,3 +498,5 @@ export const allRecipes: Recipe[] = [
         publishedAt: '2024-06-10'
     }
 ];
+
+    
