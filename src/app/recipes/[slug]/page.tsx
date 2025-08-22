@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight, Youtube, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -20,6 +20,7 @@ import { NatiSignature } from '@/components/nati-signature';
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
 import type { ShoppingListItem } from '@/lib/shopping';
+import { notFound } from 'next/navigation';
 
 const natiQuotes = [
     "Advertencia: hoy la cocina echa chispas.",
@@ -488,44 +489,20 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
   );
 };
 
-export default function RecipePage({ params }: { params: { slug: string } }) {
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
 
-  useEffect(() => {
-    const foundRecipe = allRecipes.find((r) => r.id === params.slug);
-    if (foundRecipe) {
-      setRecipe(foundRecipe);
-    }
+// This is now a SERVER COMPONENT
+export default function RecipePage({ params }: { params: { slug: string } }) {
+  const recipe = useMemo(() => {
+    return allRecipes.find((r) => r.id === params.slug);
   }, [params.slug]);
 
   if (!recipe) {
-    return (
-      <div className="animate-fade-in-up p-6">
-        <Card className="overflow-hidden rounded-3xl shadow-2xl">
-          <Skeleton className="h-80 w-full" />
-          <CardContent className="p-6 md:p-8 lg:p-10">
-            <Skeleton className="h-10 w-3/4 mb-4" />
-            <Skeleton className="h-6 w-1/2 mb-8" />
-            <div className="grid md:grid-cols-5 gap-12">
-              <div className="md:col-span-2 space-y-4">
-                <Skeleton className="h-8 w-1/3 mb-4" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-4/5" />
-              </div>
-              <div className="md:col-span-3 space-y-4">
-                <Skeleton className="h-8 w-1/3 mb-4" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-full" />
-                <Skeleton className="h-6 w-2/3" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
+    // If the recipe is not found, render the 404 page.
+    notFound();
   }
-
+  
+  // We found the recipe, so we pass it to the client component.
   return <RecipeContent recipe={recipe} />;
 }
+
+    
