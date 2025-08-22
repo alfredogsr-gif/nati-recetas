@@ -24,6 +24,52 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'tortitas-caseras-esponjosas',
+        title: "Tortitas Caseras Esponjosas: Receta Fácil para un Desayuno Delicioso",
+        description: "Sumérgete en el arte de preparar tortitas caseras esponjosas con esta receta fácil y rápida que te hará despertar tus sentidos. Son ideales para un desayuno delicioso y lleno de versatilidad que te permitirá experimentar. ¡Descubre los acompañamientos e ideas irresistibles que transformarán cada bocado en una verdadera celebración!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_hvmd8thvmd8thvmd.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_xwq1yrxwq1yrxwq1.jpeg",
+        tags: ["Desayunos", "Fácil", "Postres"],
+        ingredients: [
+            "125 g de harina de trigo",
+            "1 cucharadita de levadura en polvo (impulsor)",
+            "1 pizca de sal",
+            "1 cucharada de azúcar (opcional)",
+            "1 huevo grande",
+            "200 ml de leche",
+            "25 g de mantequilla derretida (o aceite vegetal)"
+        ],
+        steps: [
+            "En un bol grande, mezcla la harina, la levadura, la sal y el azúcar (si la usas).",
+            "Haz un hueco en el centro y añade el huevo, la leche y la mantequilla derretida (o aceite).",
+            "Bate con unas varillas hasta obtener una masa homogénea y sin grumos (no batas en exceso).",
+            "Opcionalmente, deja reposar la masa 10-15 minutos.",
+            "Calienta una sartén antiadherente a fuego medio-bajo y engrasa ligeramente.",
+            "Vierte porciones de masa (1/4 de taza aprox.) y cocina 1-2 minutos por lado, hasta que estén doradas.",
+            "Sirve calientes con tus acompañamientos favoritos."
+        ],
+        natiTip: "Considera añadir frutas como plátano o arándanos a la masa para un toque especial. Puedes preparar un sirope casero de frutas o chocolate para acompañar.",
+        variations: [
+            "Prueba diferentes tipos de harinas, como integral o de avena, para variaciones saludables.",
+            "Añade canela o vainilla a la masa para un sabor adicional.",
+            "Experimenta con diferentes tipos de leche, como almendra o coco, para variar el sabor."
+        ],
+        accompanimentSuggestions: [
+            { text: "Frutas frescas (fresas, plátano, arándanos, etc.)", href: "#" },
+            { text: "Sirope de arce", href: "#" },
+            { text: "Miel", href: "#" },
+            { text: "Nata montada", href: "#" },
+            { text: "Chocolate fundido", href: "#" },
+            { text: "Mermelada", href: "#" },
+            { text: "Frutos secos picados", href: "#" },
+            { text: "Yogur", href: "#" },
+            { text: "Dulce de leche", href: "#" }
+        ],
+        href: "/recipes/tortitas-caseras-esponjosas",
+        dataAiHint: "fluffy pancakes",
+        publishedAt: "2024-04-14"
+    },
+    {
         id: 'huevos-rancheros-a-tu-bola',
         title: "Huevos Rancheros «A Tu Bola»: ¡El Desayuno que Te Despeina!",
         quote: "¿Estás harto de la monotonía? ¿Tu paladar pide guerra a primera hora? ¡Deja de lado los remilgos y prepárate para una explosión de sabor que te va a despertar hasta las ganas de vivir!",
