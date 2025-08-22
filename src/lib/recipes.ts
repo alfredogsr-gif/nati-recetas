@@ -24,6 +24,41 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'ensalada-de-zanahorias-asadas-datiles-y-yogur',
+        title: "Ensalada de Zanahorias Asadas, Dátiles y Yogur Especiado con Pistachos",
+        quote: "La dulzura del dátil y el toque especiado del yogur son la pareja que no sabías que necesitabas.",
+        description: "Una ensalada que combina el sabor dulce y profundo de las zanahorias asadas con la textura masticable de los dátiles, el frescor cremoso de un yogur con especias y el crujiente de pistachos. Un plato perfecto para sorprender con ingredientes sencillos pero con personalidad.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-zanahorias-asadas-datiles-y-yogur-especiado-con-pistachos-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-zanahorias-asadas-datiles-y-yogur-especiado-con-pistachos.jpg",
+        tags: ["Ensaladas", "Yogur", "Fácil"],
+        ingredients: [
+            "3 zanahorias grandes, peladas y cortadas en bastones",
+            "6 dátiles Medjool, sin hueso y picados en tiras",
+            "150 g de yogur natural (puede ser griego o de cabra)",
+            "1 cucharadita de comino molido",
+            "1 cucharadita de canela en polvo",
+            "Un puñado de pistachos pelados y tostados",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta negra"
+        ],
+        steps: [
+            "Asa las zanahorias: Precalienta el horno a 200°C. Coloca las zanahorias en una bandeja con un chorrito de aceite, sal y pimienta. Asa durante 25 minutos hasta que estén tiernas y caramelizadas.",
+            "Prepara el yogur especiado: Mezcla el yogur con el comino, la canela y una pizca de sal.",
+            "Monta la ensalada: En una fuente coloca las zanahorias tibias, añade los dátiles picados y las nueces. Distribuye cucharadas del yogur especiado por encima.",
+            "Termina con pistachos: Espolvorea los pistachos por encima para darle textura y un toque verde."
+        ],
+        natiTip: "Si quieres darle un puntito extra, añade un chorrito de miel por encima justo antes de servir. También puedes tostar ligeramente los dátiles en la sartén para intensificar su sabor.",
+        variations: [
+            "Cambia los pistachos por nueces o almendras tostadas.",
+            "Añade un puñado de hojas de menta fresca para un frescor extra.",
+            "Usa yogur con hierbas frescas picadas en lugar de especias para un perfil distinto."
+        ],
+        servings: "2 personas",
+        href: "/recipes/ensalada-de-zanahorias-asadas-datiles-y-yogur",
+        dataAiHint: "carrot date salad",
+        publishedAt: "2024-08-12"
+    },
+    {
         id: 'ensalada-de-uvas-negras-queso-curado-y-apio',
         title: "Ensalada de Uvas Negras, Queso Curado y Apio con Vinagreta de Mostaza Antigua y Miel",
         quote: "La uva no solo es para el vino, también para dar caña a la ensalada. 🍷✨",
