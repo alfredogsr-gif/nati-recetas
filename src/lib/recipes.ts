@@ -106,7 +106,7 @@ export const allRecipes: Recipe[] = [
         description: "Esta ensalada juega con el contraste entre la dulzura y jugosidad de las uvas negras, el frescor crujiente del apio y el toque potente y salado del queso curado. La vinagreta de mostaza antigua y miel une todos los sabores con un punto dulce y picante, perfecta para un entrante con alma.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-2.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-1.jpg",
-        tags: ["Ensaladas", "Fruta", "Aperitivos", "Fácil"],
+        tags: ["Ensaladas", "Fruta", "Fácil"],
         ingredients: [
             "200 g de uvas negras sin semillas, partidas por la mitad",
             "100 g de queso curado en lascas (puede ser manchego o similar)",
@@ -150,7 +150,7 @@ export const allRecipes: Recipe[] = [
             "1 cebolla morada mediana",
             "6 ciruelas pasas sin hueso, picadas",
             "1 puñado de perejil fresco picado",
-            "1 puñado de menta fresca picado",
+            "1 puñado de menta fresca picada",
             "Hojas verdes (rúcula o canónigos) al gusto",
             "Para la vinagreta:",
             "1 cucharada de mostaza de Dijon o antigua",
