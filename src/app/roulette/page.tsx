@@ -144,15 +144,13 @@ export default function RoulettePage() {
     if (isSpinning) return;
     
     setIsSpinning(true);
-    setSelectedPrize(null);
-    setTransitionEnabled(false); // Disable transition to reset position instantly
+    setTransitionEnabled(false); 
 
-    // Reset rotation to a normalized value to avoid large numbers
     const normalizedRotation = currentRotation.current % 360;
     setRotation(normalizedRotation);
     
     setTimeout(() => {
-      setTransitionEnabled(true); // Re-enable transition for the spin animation
+      setTransitionEnabled(true); 
 
       const prizeIndex = Math.floor(Math.random() * prizePool.length);
       const prize = prizePool[prizeIndex];
@@ -172,7 +170,7 @@ export default function RoulettePage() {
         setIsSpinning(false);
         updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
       }, 8000); 
-    }, 50); // A small delay to ensure the DOM updates
+    }, 50); 
   };
   
   return (
@@ -283,3 +281,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
