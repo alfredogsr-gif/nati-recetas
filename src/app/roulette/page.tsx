@@ -76,7 +76,15 @@ export default function RoulettePage() {
   const currentRotation = useRef(0);
 
   useEffect(() => {
-    setPrizePool(getPrizes());
+    // Moved the prize setting from getPrizes directly into here
+    // to have more control for development.
+    const prizes: (Prize | null)[] = Array(8).fill(null);
+    const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+    if (melomisuRecipe) {
+      prizes[7] = { ...melomisuRecipe, type: 'recipe' }; // Corresponds to the pink slice
+    }
+    setPrizePool(prizes);
+
 
     let storedStats;
     try {
@@ -126,7 +134,7 @@ export default function RoulettePage() {
     return `${color} ${startAngle}deg ${endAngle}deg`;
   }).join(', ');
 
-  const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
+  const conicGradient = `conic-gradient(${gradientParts})`;
 
   const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
     const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
@@ -150,17 +158,18 @@ export default function RoulettePage() {
     const winningPrizeIndex = prizePool.findIndex(p => p?.id === winningPrize.id);
     
     const fullRotations = 5 * 360;
-    const stopAngle = winningPrizeIndex * segmentAngle;
-    const targetRotation = fullRotations + (360 - stopAngle);
+    // The target angle should point the winning segment to the top (at 270 degrees in the CSS coordinate system)
+    const targetAngle = 270 - (winningPrizeIndex * segmentAngle);
 
-    const finalRotation = currentRotation.current + targetRotation;
+    const finalRotation = currentRotation.current + fullRotations + targetAngle;
 
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
 
-    currentRotation.current = finalRotation;
+    // We don't update currentRotation.current here to avoid compounding rotations issues
+    // Instead we can use finalRotation % 360 if we need to chain spins, but for now this is fine.
     
     setTimeout(() => {
       setSelectedPrize(winningPrize);
@@ -190,28 +199,30 @@ export default function RoulettePage() {
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
 
-            {/* The roulette wheel itself */}
+            {/* The roulette wheel container */}
             <div 
-              ref={rouletteRef}
-              className="absolute w-full h-full rounded-full border-8 border-background bg-white shadow-inner" 
-              style={{ 
-                background: conicGradient,
-              }}
+              className="absolute w-full h-full"
             >
-              <div className="absolute w-full h-full" style={{
-                  transform: `rotate(${-segmentAngle / 2}deg)`
-              }}>
-                {/* Segment dividers */}
-                {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
-                    <div
-                        key={index}
-                        className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
-                        style={{
-                            transform: `rotate(${index * segmentAngle}deg)`,
-                        }}
-                    />
-                ))}
-                {/* Prize Images */}
+              {/* This part rotates */}
+              <div 
+                ref={rouletteRef}
+                className="w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
+                style={{ background: conicGradient }}
+              >
+                  {/* Segment dividers */}
+                  {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
+                      <div
+                          key={index}
+                          className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
+                          style={{
+                              transform: `rotate(${index * segmentAngle}deg)`,
+                          }}
+                      />
+                  ))}
+              </div>
+              
+              {/* This part for prizes DOES NOT rotate */}
+              <div className="absolute w-full h-full">
                  {prizePool.map((prize, index) => {
                     if (!prize) return null;
                     const rotation = index * segmentAngle;
@@ -227,7 +238,7 @@ export default function RoulettePage() {
                              <div 
                                 className="absolute rounded-full overflow-hidden shadow-lg p-1"
                                 style={{ 
-                                    transform: `rotate(${segmentAngle / 2}deg) translateY(-50%)`,
+                                    transform: `rotate(${segmentAngle / 2}deg) translateY(-60%)`,
                                     top: '50%',
                                     right: '25%',
                                     backgroundColor: prizeColor,
@@ -301,3 +312,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
