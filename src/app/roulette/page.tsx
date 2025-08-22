@@ -191,12 +191,26 @@ export default function RoulettePage() {
                 background: conicGradient,
               }}
             >
-               {/* Prize icons will be added here one by one */}
+              <div className="absolute w-full h-full" style={{
+                  transform: `rotate(${-segmentAngle / 2}deg)`
+              }}>
+                {Array.from({ length: segments }).map((_, index) => (
+                    <div
+                        key={index}
+                        className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
+                        style={{
+                            transform: `rotate(${index * segmentAngle}deg)`,
+                        }}
+                    />
+                ))}
+              </div>
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} className="absolute w-28 h-28 md:w-36 md:h-36 bg-background rounded-full border-8 border-foreground/30 shadow-inner flex items-center justify-center text-primary z-10 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
-                <RouletteIcon size="lg" />
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.length === 0} className="absolute w-36 h-36 flex items-center justify-center text-primary z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+                <div className="drop-shadow-lg">
+                    <RouletteIcon size="lg" />
+                </div>
             </button>
           </div>
           
