@@ -49,11 +49,7 @@ const AdPlaceholderCard = () => (
   </Card>
 );
 
-export default function RecipePage({ params: initialParams }: { params: { slug: string } }) {
-  const params = useParams();
-  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-  const recipe = useMemo(() => allRecipes.find(r => r.id === slug), [slug]);
-  
+const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -63,47 +59,12 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
   const { toast } = useToast();
   
   useEffect(() => {
-    if (recipe) {
-      setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
-      
-      const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
-      if (favorites[recipe.id]) {
-        setIsFavorite(true);
-      }
+    setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
+    const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
+    if (favorites[recipe.id]) {
+      setIsFavorite(true);
     }
-  }, [recipe]);
-
-  if (!recipe) {
-    // This can happen briefly on the client-side while the slug is resolving
-    // or if the slug is invalid. We'll return a loading state or null.
-    return (
-        <div className="animate-fade-in-up">
-            <Card className="overflow-hidden rounded-3xl shadow-2xl">
-                <Skeleton className="w-full h-80" />
-                <CardContent className="p-6 md:p-8 lg:p-10">
-                    <Skeleton className="h-10 w-3/4 mb-4" />
-                    <Skeleton className="h-6 w-full mb-2" />
-                    <Skeleton className="h-6 w-5/6" />
-                    <Separator className="my-8" />
-                    <div className="grid md:grid-cols-5 gap-12">
-                        <div className="md:col-span-2 space-y-4">
-                            <Skeleton className="h-8 w-1/2" />
-                            <Skeleton className="h-6 w-full" />
-                            <Skeleton className="h-6 w-full" />
-                            <Skeleton className="h-6 w-full" />
-                        </div>
-                        <div className="md:col-span-3 space-y-4">
-                            <Skeleton className="h-8 w-1/2" />
-                            <Skeleton className="h-6 w-full" />
-                            <Skeleton className="h-6 w-full" />
-                            <Skeleton className="h-6 w-full" />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-        </div>
-    );
-  }
+  }, [recipe.id]);
 
   const RecipeInfoBadges = () => (
     <div className="flex flex-wrap items-center gap-4 my-6">
@@ -140,6 +101,7 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
         description: recipe.description,
         tags: recipe.tags,
         href: `/recipes/${recipe.id}`,
+        publishedAt: recipe.publishedAt,
       };
       favorites[recipe.id] = favRecipe;
        toast({
@@ -256,7 +218,6 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
     setLoadingSuggestions(false);
   };
 
-
   return (
     <div className="animate-fade-in-up">
       <Card className="overflow-hidden rounded-3xl shadow-2xl print-container">
@@ -272,7 +233,7 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
           />
            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
            <div className="absolute bottom-0 left-0 p-8 text-white">
-                {slug === 'pollo-caprese-de-supermercado' && <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>}
+                {recipe.id === 'pollo-caprese-de-supermercado' && <Badge variant="secondary" className="mb-2 text-sm bg-black/30 backdrop-blur-sm border-white/20">Receta del Día</Badge>}
                 <h1 className="text-4xl font-bold print-h1">{recipe.title}</h1>
                  {recipe.quote ? (
                     <p className="mt-2 text-lg max-w-3xl print-p italic text-white/90">{recipe.quote}</p>
@@ -311,7 +272,7 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
                 {recipe.tags && recipe.tags.length > 0 && <div className="flex flex-wrap gap-2 items-center my-6">
                   <Tag className="w-5 h-5 text-muted-foreground no-print" />
                   {recipe.tags.map((tag) => (
-                    <Link href="#" key={tag}>
+                    <Link href={`/categories/${tag.toLowerCase().replace(/ /g, '-')}`} key={tag}>
                       <Badge variant="outline" className="text-sm hover:bg-accent transition-colors no-print">
                         {tag}
                       </Badge>
@@ -490,6 +451,40 @@ export default function RecipePage({ params: initialParams }: { params: { slug: 
   );
 }
 
-    
+export default function RecipePage({ params: initialParams }: { params: { slug: string } }) {
+  const params = useParams();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const recipe = useMemo(() => allRecipes.find(r => r.id === slug), [slug]);
+  
+  if (!recipe) {
+    return (
+      <div className="animate-fade-in-up">
+        <Card className="overflow-hidden rounded-3xl shadow-2xl">
+            <Skeleton className="w-full h-80" />
+            <CardContent className="p-6 md:p-8 lg:p-10">
+                <Skeleton className="h-10 w-3/4 mb-4" />
+                <Skeleton className="h-6 w-full mb-2" />
+                <Skeleton className="h-6 w-5/6" />
+                <Separator className="my-8" />
+                <div className="grid md:grid-cols-5 gap-12">
+                    <div className="md:col-span-2 space-y-4">
+                        <Skeleton className="h-8 w-1/2" />
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-full" />
+                    </div>
+                    <div className="md:col-span-3 space-y-4">
+                        <Skeleton className="h-8 w-1/2" />
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-full" />
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
-    
+  return <RecipeContent recipe={recipe} />;
+}

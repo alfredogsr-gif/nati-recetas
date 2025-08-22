@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useMemo } from "react";
+import { notFound } from 'next/navigation';
 
 // Helper function to normalize strings (remove accents, to lower case)
 const normalizeString = (str: string) => {
@@ -18,7 +19,6 @@ const normalizeString = (str: string) => {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 };
-
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const categorySlug = useMemo(() => decodeURIComponent(params.slug).replace(/-/g, ' '), [params.slug]);
@@ -42,7 +42,6 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
     // Fallback to the slug if no recipes are found or tag doesn't match
     return categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
   }, [categorySlug]);
-
 
   return (
     <div className="animate-fade-in-up">
