@@ -84,12 +84,45 @@ export default function RecipeContent({ recipe }: { recipe: Recipe }) {
   const { toast } = useToast();
   
   useEffect(() => {
+    if (!recipe) return;
     setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
     const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '{}');
     if (favorites[recipe.id]) {
       setIsFavorite(true);
     }
-  }, [recipe.id]);
+  }, [recipe]);
+
+  if (!recipe) {
+    return (
+      <div className="animate-fade-in-up">
+        <Card className="overflow-hidden rounded-3xl shadow-2xl print-container">
+          <Skeleton className="w-full h-80" />
+          <CardContent className="p-6 md:p-8 lg:p-10">
+            <Skeleton className="h-10 w-3/4 mb-4" />
+            <Skeleton className="h-6 w-full mb-2" />
+            <Skeleton className="h-6 w-1/2" />
+            <Separator className="my-8" />
+            <div className="grid md:grid-cols-5 gap-12">
+              <div className="md:col-span-2 space-y-4">
+                <Skeleton className="h-8 w-1/2" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-10 w-full mt-2" />
+              </div>
+              <div className="md:col-span-3 space-y-4">
+                <Skeleton className="h-8 w-1/2" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-full" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   const RecipeInfoBadges = () => (
     <div className="flex flex-wrap items-center gap-4 my-6">
