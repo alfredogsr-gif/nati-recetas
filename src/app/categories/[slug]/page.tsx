@@ -11,12 +11,22 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { notFound } from "next/navigation";
 
+// Helper function to normalize strings (remove accents, to lower case)
+const normalizeString = (str: string) => {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+};
+
+
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const categoryName = useMemo(() => decodeURIComponent(params.slug).replace(/-/g, ' '), [params.slug]);
 
   const recipes = useMemo(() => {
+    const normalizedCategoryName = normalizeString(categoryName);
     return allRecipes.filter(recipe => 
-      recipe.tags?.some(tag => tag.toLowerCase() === categoryName.toLowerCase())
+      recipe.tags?.some(tag => normalizeString(tag) === normalizedCategoryName)
     );
   }, [categoryName]);
 
