@@ -61,25 +61,20 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 const getFixedPrizes = (): Prize[] => {
-    const fixedRecipeIds = [
-        'pollo-caprese-de-supermercado',
-        'tacos-de-carnitas-caseros',
-        'ensalada-cesar-con-pollo-crujiente',
-        'tosta-de-pollo-a-limon',
-        'melomisu',
-        'pan-de-espinacas-esponjoso',
-        'vasitos-yogur-melocoton-asado',
-    ];
+    // Simplified list for testing with only 2 items
+    const testRecipeId = 'pollo-caprese-de-supermercado';
     
-    const recipePrizes = allRecipes
-        .filter(r => fixedRecipeIds.includes(r.id))
-        .map(r => ({ ...r, type: 'recipe' as const }));
+    const recipePrize = allRecipes
+        .find(r => r.id === testRecipeId);
 
     const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
       ? { ...prizeEbooks[0], type: 'ebook' as const } 
       : undefined;
 
-    let pool: Prize[] = [...recipePrizes];
+    let pool: Prize[] = [];
+    if (recipePrize) {
+        pool.push({ ...recipePrize, type: 'recipe' as const });
+    }
     if (ebookPrize) {
       pool.push(ebookPrize);
     }
@@ -182,7 +177,7 @@ export default function RoulettePage() {
     
     const fullRotations = Math.floor(Math.random() * 3) + 5; // 5 to 8 full rotations
     
-    const prizeAngle = newPrizeIndex * segmentAngle + (segmentAngle / 2);
+    const prizeAngle = newPrizeIndex * segmentAngle;
     // Correct calculation for target angle: 360 (full circle) - prizeAngle (to align with pointer at top)
     const targetAngle = 360 - prizeAngle;
     
