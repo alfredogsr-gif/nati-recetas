@@ -50,21 +50,22 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-const getFixedPrizes = (): Prize[] => {
-    const recipePrize = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
+const getPrizes = (): Prize[] => {
+    const fixedRecipes = [
+        allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
+        allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
+        allRecipes.find(r => r.id === 'ensalada-cesar-con-pollo-crujiente'),
+    ].filter((r): r is Recipe => !!r);
+
     const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
 
-    if (!recipePrize || !ebookPrize) {
-        // Handle case where prizes can't be found, though it's unlikely with fixed data
-        return [];
+    const prizes: Prize[] = fixedRecipes.map(r => ({ ...r, type: 'recipe' as const }));
+    if (ebookPrize) {
+        prizes.push(ebookPrize);
     }
     
-    // Return a fixed, ordered array for reliability
-    return [
-        { ...recipePrize, type: 'recipe' as const },
-        ebookPrize
-    ];
-}
+    return prizes;
+};
 
 
 export default function RoulettePage() {
@@ -75,11 +76,9 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  const [prizePool] = useState<Prize[]>(getFixedPrizes());
+  const prizePool = getPrizes();
   
   const rouletteRef = useRef<HTMLDivElement>(null);
-  
-  // This state will keep track of the current rotation angle for CSS purposes.
   const currentRotation = useRef(0);
 
   useEffect(() => {
@@ -152,41 +151,30 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     setSelectedPrize(null);
-    
-    // 1. Determine the winning prize FIRST
+
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const winningPrize = prizePool[winningPrizeIndex];
     
-    // 2. Calculate the exact angle to stop at for that prize
-    const baseAngle = winningPrizeIndex * segmentAngle;
-    // Add a random offset so it doesn't stop exactly in the middle every time
-    const offsetInSegment = (Math.random() * 0.8 + 0.1) * segmentAngle; 
-    const targetAngle = baseAngle + offsetInSegment;
+    const fullRotations = 5 * 360;
+    const stopAngle = winningPrizeIndex * segmentAngle;
+    const targetRotation = fullRotations + (360 - stopAngle) + (segmentAngle / 2);
     
-    // 3. Calculate how many full rotations to add for visual effect.
-    // The previous rotation angle is added to make the spin look continuous.
-    const fullRotations = (Math.floor(Math.random() * 3) + 5) * 360;
-    
-    // The final rotation is the sum of full spins plus the angle to the target.
-    // We use modulo 360 on the current rotation to avoid excessively large numbers.
-    const finalRotation = (currentRotation.current % 360) + fullRotations + (360 - targetAngle);
+    // Add a random offset within the segment for variability
+    const finalRotation = currentRotation.current + targetRotation;
 
-    // Apply the rotation via CSS transition
-    if(rouletteRef.current) {
-        rouletteRef.current.style.transition = `transform 8s cubic-bezier(0.25, 1, 0.5, 1)`;
-        rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
+    if (rouletteRef.current) {
+      rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
+      rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
     
-    // Save the final angle for the next spin
     currentRotation.current = finalRotation;
     
-    // 5. After the animation, show the prize
     setTimeout(() => {
       setSelectedPrize(winningPrize);
       setIsPrizeModalOpen(true);
       setIsSpinning(false);
       updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
-    }, 8050); // This duration must match the CSS transition duration
+    }, 6050);
   };
 
   return (
@@ -301,3 +289,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
