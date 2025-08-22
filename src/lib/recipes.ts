@@ -23,6 +23,47 @@ export interface Recipe {
 }
 
 export const allRecipes: Recipe[] = [
+    {
+        id: 'como-hacer-pimientos-encurtidos-tricolor',
+        title: "Cómo Hacer Pimientos Encurtidos Tricolor",
+        description: "¿Buscas una manera vibrante y deliciosa de conservar pimientos y añadir un toque agridulce a tus platos? Esta receta de pimientos encurtidos tricolor combina la dulzura de los pimientos rojos, amarillos y verdes con una salmuera llena de sabor. Perfectos como aperitivo, guarnición, o para añadir a ensaladas y sándwiches, estos pimientos encurtidos son una explosión de color y sabor en cada bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_n0mjfin0mjfin0mj.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_qh4sd5qh4sd5qh4s-1.jpeg",
+        tags: ["Conservas", "Aperitivos", "Vegano", "Pimientos"],
+        ingredients: [
+            "2 pimientos rojos, sin semillas y cortados en tiras",
+            "2 pimientos amarillos, sin semillas y cortados en tiras",
+            "2 pimientos verdes, sin semillas y cortados en tiras",
+            "1 cebolla morada pequeña, cortada en juliana fina",
+            "4 dientes de ajo, pelados y laminados",
+            "1 taza de vinagre de vino blanco",
+            "1 taza de agua",
+            "1/2 taza de azúcar blanca",
+            "2 cucharadas de sal gruesa",
+            "1 cucharadita de semillas de mostaza",
+            "1 cucharadita de granos de pimienta negra",
+            "2 hojas de laurel",
+            "Opcional: unas ramitas de tomillo fresco, unas hojuelas de chile rojo para un toque picante"
+        ],
+        steps: [
+            "Prepara los vegetales: Lava bien los pimientos, retira las semillas y córtalos en tiras. Pela y corta la cebolla morada en juliana fina. Pela y lamina los dientes de ajo.",
+            "Esteriliza los frascos: Mientras preparas los vegetales, esteriliza los frascos de vidrio con tapa hermética donde vas a guardar el encurtido. Puedes hacerlo hirviéndolos en agua durante 10-15 minutos o calentándolos en el horno a 120°C (250°F) durante 20 minutos. Asegúrate de que las tapas también estén esterilizadas.",
+            "Hierve la salmuera: En una olla mediana, combina el vinagre, el agua, el azúcar y la sal. Lleva a ebullición a fuego medio, removiendo para que el azúcar y la sal se disuelvan por completo.",
+            "Añade las especias: Una vez que la salmuera esté hirviendo, añade las semillas de mostaza, los granos de pimienta negra y las hojas de laurel. Cocina a fuego lento durante unos 5 minutos para que las especias liberen su aroma.",
+            "Introduce los vegetales en los frascos: Coloca las tiras de pimiento y la cebolla morada y el ajo dentro de los frascos esterilizados. Si usas tomillo o hojuelas de chile, añádelos también. Presiona suavemente para que queden bien compactos, pero sin aplastarlos.",
+            "Vierte la salmuera caliente: Con cuidado, vierte la salmuera caliente sobre los vegetales en los frascos, asegurándote de que queden completamente cubiertos. Deja aproximadamente 1 cm de espacio libre en la parte superior del frasco.",
+            "Sella los frascos: Limpia el borde de los frascos con un paño limpio y coloca las tapas esterilizadas. Cierra los frascos herméticamente.",
+            "Enfría y guarda: Deja que los frascos se enfríen a temperatura ambiente y luego guárdalos en el refrigerador."
+        ],
+        natiTip: "Para un sabor más intenso, deja reposar los pimientos en el refrigerador durante al menos 24 horas antes de consumirlos. ¡La paciencia tiene su recompensa!",
+        prepTime: "30 min",
+        difficulty: "Fácil",
+        servings: "2-3 frascos",
+        href: "/recipes/como-hacer-pimientos-encurtidos-tricolor",
+        dataAiHint: "pickled peppers",
+        publishedAt: "2024-07-29",
+        videoUrl: "" // Placeholder for the video URL
+    },
     { 
         id: 'pollo-caprese-de-supermercado', 
         title: "Pollo Caprese de Supermercado", 
