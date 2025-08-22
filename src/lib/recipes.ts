@@ -24,6 +24,90 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'melocotones-a-la-plancha-apio-y-burrata',
+        title: "Melocotones a la Plancha, Apio y Burrata con Aceite de Albahaca y Sal Negra",
+        quote: "Hay frutas que nacen para el postre… hasta que alguien como tú se las lleva al lado salvaje.” 🔥",
+        description: "Una ensalada que grita verano en retirada y otoño en puertas. El melocotón dorado a la plancha se mezcla con apio crudo y crujiente, burrata cremosa que se desparrama con gusto, y un aceite verde de albahaca que lo eleva todo. Y sí, la sal negra no es postureo, es puro contraste.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/melocotones-a-la-plancha-apio-y-burrata-con-aceite-de-albahaca-y-sal-negra-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/melocotones-a-la-plancha-apio-y-burrata-con-aceite-de-albahaca-y-sal-negra.jpg",
+        tags: ["Ensaladas", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "2 melocotones maduros pero firmes",
+            "1 bola de burrata fresca (125 g aprox.)",
+            "2 ramas de apio fresco, en rodajas finas",
+            "Un puñado de hojas verdes (canónigos o rúcula)",
+            "Sal negra en escamas (o sal marina si no tienes)",
+            "Pimienta negra molida",
+            "10 hojas grandes de albahaca fresca (para el aceite)",
+            "3 cucharadas de aceite de oliva virgen extra (para el aceite)",
+            "1 pizca de sal (para el aceite)"
+        ],
+        steps: [
+            "Prepara el aceite de albahaca: Tritura las hojas de albahaca con el aceite de oliva y una pizca de sal hasta obtener una mezcla verde y aromática. Reserva.",
+            "Dora los melocotones: Lava y corta los melocotones en gajos gruesos. Márcalos en una sartén grill (o plancha) muy caliente con un poco de aceite, 2-3 minutos por lado hasta que queden dorados y con marcas.",
+            "Lamina el apio: Corta el apio bien fino y, si quieres, déjalo en agua con hielo unos minutos para que esté más crujiente.",
+            "Monta la ensalada: Coloca una base de hojas verdes, reparte el apio, los melocotones templados y la burrata abierta en el centro.",
+            "Aliña y remata: Riega con el aceite de albahaca, añade sal negra en escamas y pimienta al gusto."
+        ],
+        natiTip: "Si quieres adelantar el aceite de albahaca, haz el doble y guárdalo en un tarrito de cristal con tapa: aguanta bien 3-4 días y va de lujo sobre tomates, pasta fría o incluso pescado a la plancha.",
+        variations: [
+            "Sustituye la burrata por ricotta fresca o queso de cabra suave.",
+            "Añade avellanas tostadas para darle un toque crunchy.",
+            "Si no tienes grill, puedes marcar los melocotones en una sartén antiadherente o incluso asarlos al horno brevemente."
+        ],
+        prepTime: "15 min",
+        difficulty: "Fácil",
+        servings: "2-4 personas",
+        href: "/recipes/melocotones-a-la-plancha-apio-y-burrata",
+        dataAiHint: "grilled peach burrata salad",
+        publishedAt: "2024-08-16",
+    },
+    {
+        id: 'mini-cheesecakes-de-yogur',
+        title: 'Mini Cheesecakes de Yogur con Coulis de Frutos Rojos y Menta',
+        quote: '“Pequeños bocados ácidos y dulces que hacen bailar la lengua” 🍓',
+        description: 'Pequeños bocados que combinan la suavidad del queso crema y yogur con la explosión frutal de un coulis de frutos rojos. Cada cápsula es un momento de placer, con base crujiente, menta fresca y un toque canalla que te hace querer repetir sin culpa. Perfectos para brunchs, fiestas o simplemente darte un capricho casero con estilo.',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta-1.jpg',
+        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta.jpg',
+        tags: ['Postres', 'Tartas', 'Fácil', 'Yogur'],
+        ingredients: [
+            '140 g de galletas (tipo Digestive o María)',
+            '50 g de mantequilla derretida',
+            '300 g de queso crema',
+            '140 g de azúcar',
+            '2 huevos grandes',
+            '1 cucharadita de vainilla',
+            '2 cucharadas de maicena',
+            '1 yogur natural',
+            'Coulis de frutos rojos (fresas, frambuesas, arándanos)',
+            'Hojas de menta fresca'
+        ],
+        steps: [
+            'Tritura las galletas y mezcla con mantequilla derretida. Coloca la mezcla en cápsulas de magdalena y presiona con una cuchara para formar la base.',
+            'Mezcla queso crema, azúcar, huevos, vainilla, maicena y yogur hasta obtener una mezcla homogénea.',
+            'Rellena las cápsulas hasta casi el borde con la crema.',
+            'Hornea a 160°C durante 20-25 minutos hasta que los bordes estén firmes y el centro ligeramente tembloroso.',
+            'Deja enfriar a temperatura ambiente y luego refrigera al menos 2 horas.',
+            'Antes de servir, añade un poco de coulis de frutos rojos y una hoja de menta fresca encima de cada cheesecake.'
+        ],
+        natiTip: 'Para un coulis más brillante, calienta los frutos rojos con un poco de azúcar y licúa hasta obtener un puré liso. Añade unas gotas de limón para realzar el color y la acidez.',
+        variations: [
+            'Cambia la base de galleta por galletas de chocolate para un sabor más intenso.',
+            'Sustituye el coulis por mermelada de arándanos o frutas tropicales.',
+            'Añade ralladura de naranja o limón a la crema para un toque cítrico.'
+        ],
+        accompanimentSuggestions: [
+            { text: 'Perfectas con un café suave, té verde o infusión de frutos rojos.', href: '#' },
+            { text: 'Ideales para bandejas de postres en cumpleaños o brunchs.', href: '#' }
+        ],
+        prepTime: '40 min + 2h frío',
+        difficulty: 'Fácil',
+        servings: '12-14 mini cheesecakes',
+        href: '/recipes/mini-cheesecakes-de-yogur',
+        dataAiHint: 'mini yogurt cheesecakes',
+        publishedAt: '2024-08-22'
+    },
+    {
         id: 'tacos-de-carnitas-caseros',
         title: "Tacos de Carnitas Caseros",
         quote: "Porque un taco bien hecho es como un abrazo envuelto en tortilla 🌿",
@@ -257,51 +341,6 @@ export const allRecipes: Recipe[] = [
         href: '/recipes/tosta-de-pollo-a-limon',
         dataAiHint: "chicken toast",
         publishedAt: '2024-07-22' // Very Recent!
-    },
-    {
-        id: 'mini-cheesecakes-de-yogur',
-        title: 'Mini Cheesecakes de Yogur con Coulis de Frutos Rojos y Menta',
-        quote: '“Pequeños bocados ácidos y dulces que hacen bailar la lengua” 🍓',
-        description: 'Pequeños bocados que combinan la suavidad del queso crema y yogur con la explosión frutal de un coulis de frutos rojos. Cada cápsula es un momento de placer, con base crujiente, menta fresca y un toque canalla que te hace querer repetir sin culpa. Perfectos para brunchs, fiestas o simplemente darte un capricho casero con estilo.',
-        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta-1.jpg',
-        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta-1.jpg',
-        tags: ['Postres', 'Tartas', 'Fácil', 'Yogur'],
-        ingredients: [
-            '140 g de galletas (tipo Digestive o María)',
-            '50 g de mantequilla derretida',
-            '300 g de queso crema',
-            '140 g de azúcar',
-            '2 huevos grandes',
-            '1 cucharadita de vainilla',
-            '2 cucharadas de maicena',
-            '1 yogur natural',
-            'Coulis de frutos rojos (fresas, frambuesas, arándanos)',
-            'Hojas de menta fresca'
-        ],
-        steps: [
-            'Tritura las galletas y mezcla con mantequilla derretida. Coloca la mezcla en cápsulas de magdalena y presiona con una cuchara para formar la base.',
-            'Mezcla queso crema, azúcar, huevos, vainilla, maicena y yogur hasta obtener una mezcla homogénea.',
-            'Rellena las cápsulas hasta casi el borde con la crema.',
-            'Hornea a 160°C durante 20-25 minutos hasta que los bordes estén firmes y el centro ligeramente tembloroso.',
-            'Deja enfriar a temperatura ambiente y luego refrigera al menos 2 horas.',
-            'Antes de servir, añade un poco de coulis de frutos rojos y una hoja de menta fresca encima de cada cheesecake.'
-        ],
-        natiTip: 'Para un coulis más brillante, calienta los frutos rojos con un poco de azúcar y licúa hasta obtener un puré liso. Añade unas gotas de limón para realzar el color y la acidez.',
-        variations: [
-            'Cambia la base de galleta por galletas de chocolate para un sabor más intenso.',
-            'Sustituye el coulis por mermelada de arándanos o frutas tropicales.',
-            'Añade ralladura de naranja o limón a la crema para un toque cítrico.'
-        ],
-        accompanimentSuggestions: [
-            { text: 'Perfectas con un café suave, té verde o infusión de frutos rojos.', href: '#' },
-            { text: 'Ideales para bandejas de postres en cumpleaños o brunchs.', href: '#' }
-        ],
-        prepTime: '40 min + 2h frío',
-        difficulty: 'Fácil',
-        servings: '12-14 mini cheesecakes',
-        href: '/recipes/mini-cheesecakes-de-yogur',
-        dataAiHint: 'mini yogurt cheesecakes',
-        publishedAt: '2024-08-22'
     },
     {
         id: 'cloud-bread',
