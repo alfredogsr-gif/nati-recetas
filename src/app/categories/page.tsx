@@ -110,8 +110,8 @@ const categoryList = [
     name: "La familia misú",
     description: "Mis tiramisús más originales y atrevidos.",
     icon: <Heart className="w-6 h-6 text-primary" />,
-    image: "https://placehold.co/400x300.png",
-    dataAiHint: "gourmet tiramisu dessert",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/tiramisu-de-melocoton-con-almibar-un-giro-refrescante-2.jpeg",
+    dataAiHint: "peach tiramisu",
     href: "/categories/la-familia-misu"
   },
   {
