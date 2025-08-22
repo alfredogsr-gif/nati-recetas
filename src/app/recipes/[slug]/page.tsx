@@ -7,7 +7,7 @@ import { useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight } from 'lucide-react';
+import { ChefHat, Flame, Heart, Clock, Award, Sparkles, Wand2, Lightbulb, Users, UtensilsCrossed, CheckSquare, ShoppingCart, Tag, Printer, Share2, ArrowRight, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo } from 'react';
 import { getRecipeSuggestions, RecipeSuggestionsInput, RecipeSuggestionsOutput } from '@/ai/flows/recipe-suggestions-flow';
@@ -48,6 +48,30 @@ const AdPlaceholderCard = () => (
     </CardContent>
   </Card>
 );
+
+const YoutubeEmbed = ({ videoUrl }: { videoUrl: string }) => {
+    const getYouTubeID = (url: string) => {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    };
+
+    const videoId = getYouTubeID(videoUrl);
+    if (!videoId) return null;
+
+    return (
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg my-8 no-print">
+            <iframe
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${videoId}`}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+            ></iframe>
+        </div>
+    );
+};
 
 const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
@@ -279,6 +303,8 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
                     </Link>
                   ))}
                 </div>}
+
+                {recipe.videoUrl && <YoutubeEmbed videoUrl={recipe.videoUrl} />}
                 
                 <Separator className="my-8" />
 

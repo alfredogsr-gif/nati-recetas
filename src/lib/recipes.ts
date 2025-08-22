@@ -63,6 +63,7 @@ export const allRecipes: Recipe[] = [
         dataAiHint: "chicken caprese", 
         href: "/recipes/pollo-caprese-de-supermercado",
         publishedAt: '2024-07-01', // Past date, so it won't show as new
+        videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' // Example video
     },
     {
         id: 'melomisu',
