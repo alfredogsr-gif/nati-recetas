@@ -24,6 +24,41 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'tarta-horchata-fartons',
+        title: "Tarta de Horchata y Fartons: La Valenciana Canalla (y con Flow)",
+        quote: "“Porque la horchata no solo se bebe, se celebra. Y con fartons crujientes por encima, aún mejor.”",
+        description: "Todos hacen la misma: horchata, fartons blanditos y canela arriba. Aquí no. Aquí la horchata se convierte en una crema suave y perfumada, con un toque de licor para sacar la sonrisa, fartons arriba caramelizados con almendras, un toque de sal en escamas, y el crunch final de un soplete. Así es como la horchata se convierte en tarta de verano con flow, crujiente y con carácter.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/f09f8db0-tarta-de-horchata-y-fartons-la-valenciana-canalla-y-con-flow-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/tarta-de-horchata-y-fartons-la-valenciana-canalla-y-con-flow.jpg",
+        tags: ["Postres", "Tartas", "Verano"],
+        ingredients: [
+            "Para la base: 6 fartons, 30g mantequilla derretida, 2 cucharadas azúcar moreno",
+            "Para la crema: 500 ml horchata de buena calidad, 80 g azúcar, 35 g maicena, 3 yemas de huevo, 1 rama de canela, Piel de 1 limón",
+            "30 ml licor de crema de horchata o Amaretto (opcional)",
+            "Para el topping: 3 fartons, 2 cucharadas azúcar moreno, 1 puñado de almendra laminada, Ralladura de limón, Sal en escamas",
+            "Canela en polvo (opcional)"
+        ],
+        steps: [
+            "Base: Cubre la base de un molde de 22cm con fartons cortados. Pincela con mantequilla derretida y azúcar moreno. Hornea a 180°C por 10 min.",
+            "Crema: Calienta la horchata con canela y piel de limón. Bate yemas con azúcar y maicena. Cuela la horchata y mézclala con las yemas.",
+            "Cocina la mezcla a fuego bajo hasta que espese. Retira y añade el licor. Vierte sobre la base.",
+            "Topping: Trocea fartons y colócalos sobre la crema. Espolvorea almendras y azúcar moreno. Hornea 10 min a 180°C.",
+            "Enfría y refrigera al menos 4 horas.",
+            "Final: Antes de servir, usa un soplete para caramelizar. Añade ralladura de limón, sal en escamas y canela."
+        ],
+        natiTip: "Si quieres elevarla más, sirve con una cucharada de helado de horchata o vainilla al lado y un chorrito de licor de horchata.",
+        accompanimentSuggestions: [
+            { text: "Café solo", href: "#"},
+            { text: "Vasito de horchata fría", href: "#"},
+        ],
+        prepTime: "30 min + 4h de frío",
+        difficulty: "Media",
+        servings: "Molde 22cm",
+        href: "/recipes/tarta-horchata-fartons",
+        dataAiHint: "horchata fartons cake",
+        publishedAt: "2025-07-01",
+    },
+    {
         id: 'sandwich-pollo-asado-citrus-alioli-lima',
         title: "Sándwich Pollo Asado al Cítrus y Alioli de Lima con Toque Cañero",
         quote: "“Cuando el pollo se pone playero y el alioli se vuelve rockstar, el bocado no perdona.” 🍋🌶️",
@@ -1395,3 +1430,6 @@ export const allRecipes: Recipe[] = [
 
 
 
+
+
+  
