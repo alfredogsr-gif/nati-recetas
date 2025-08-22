@@ -227,7 +227,7 @@ export default function RoulettePage() {
                              <div 
                                 className="absolute rounded-full overflow-hidden shadow-lg p-1"
                                 style={{ 
-                                    transform: `rotate(${segmentAngle / 2}deg) translate(0, -65%)`,
+                                    transform: `rotate(${segmentAngle / 2}deg) translate(0, -60%)`,
                                     backgroundColor: prizeColor,
                                  }}
                             >
