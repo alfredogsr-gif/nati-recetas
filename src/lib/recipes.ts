@@ -24,6 +24,45 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'ensalada-de-lentejas-verdes',
+        title: "Ensalada de Lentejas Verdes con Cebolla Morada, Ciruelas Secas y Hierbas Frescas",
+        quote: "Porque la cocina casera es esa magia que convierte lo humilde en extraordinario. 🍽️ 🌿",
+        description: "Esta ensalada combina la fuerza y textura de las lentejas verdes con el dulzor de las ciruelas secas y la frescura de hierbas aromáticas. La cebolla morada encurtida añade un toque ácido y crujiente que equilibra el conjunto. Todo aderezado con una vinagreta cítrica y mostaza que aporta personalidad y alegría.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-lentejas-verdes-con-cebolla-morada-ciruelas-secas-y-hierbas-frescas-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-lentejas-verdes-con-cebolla-morada-ciruelas-secas-y-hierbas-frescas-1.jpg",
+        tags: ["Ensaladas", "Legumbres", "Vegano", "Fácil"],
+        ingredients: [
+            "150 g de lentejas verdes (pueden ser pardinas)",
+            "1 cebolla morada mediana",
+            "6 ciruelas pasas sin hueso, picadas",
+            "1 puñado de perejil fresco picado",
+            "1 puñado de menta fresca picada",
+            "Hojas verdes (rúcula o canónigos) al gusto",
+            "Para la vinagreta:",
+            "1 cucharada de mostaza de Dijon o antigua",
+            "2 cucharadas de vinagre de manzana o Jerez",
+            "3 cucharadas de aceite de oliva virgen extra",
+            "Sal y pimienta negra al gusto"
+        ],
+        steps: [
+            "Cuece las lentejas: Lava y cuece las lentejas en agua con sal durante 20-25 minutos hasta que estén tiernas pero firmes. Escurre y deja enfriar.",
+            "Prepara la cebolla encurtida: Corta la cebolla en juliana fina y déjala en un bol con vinagre, una pizca de azúcar y agua durante al menos 15 minutos para que pierda intensidad y gane frescura.",
+            "Haz la vinagreta: Mezcla la mostaza, vinagre, sal y pimienta. Añade el aceite poco a poco, batiendo hasta emulsionar.",
+            "Monta la ensalada: En un bol grande mezcla las lentejas, la cebolla escurrida, las ciruelas picadas, las hierbas frescas y las hojas verdes.",
+            "Aliña justo antes de servir y mezcla bien para que todo quede impregnado."
+        ],
+        natiTip: "Si quieres acelerar el encurtido, calienta ligeramente el vinagre con la pizca de azúcar y vierte sobre la cebolla para que se ablande más rápido. Para un extra crujiente, añade unos granos de pimienta negra enteros al encurtido.",
+        variations: [
+            "Cambia las ciruelas por albaricoques secos o arándanos deshidratados.",
+            "Añade queso feta o parmesano rallado para un toque cremoso y salado.",
+            "Sustituye las lentejas por garbanzos cocidos para un sabor diferente."
+        ],
+        servings: "2 personas",
+        href: "/recipes/ensalada-de-lentejas-verdes",
+        dataAiHint: "lentil salad",
+        publishedAt: "2024-08-14"
+    },
+    {
         id: 'ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra',
         title: "Ensalada de Higos Asados, Calabacín Crujiente y Queso de Cabra",
         quote: "Cuando los higos están en su punto, no hace falta hacer magia… solo dejarles brillar con lo justo. 🌞 💜",
