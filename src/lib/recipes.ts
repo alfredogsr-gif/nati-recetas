@@ -1315,21 +1315,6 @@ export const allRecipes: Recipe[] = [
         videoUrl: "https://youtu.be/8rbw6KwMzZ8"
     },
     {
-        id: 'tarta-de-queso-la-vina',
-        title: 'Tarta de queso La Viña',
-        description: 'La famosa tarta de queso cremosa y sin base que triunfa en todo el mundo. ¡Un escándalo de sabor!',
-        image: 'https://i.imgur.com/sC21A6s.jpeg',
-        tags: ['Postres', 'Tartas', 'Fácil'],
-        ingredients: [ '1 kg de queso crema', '7 huevos', '400 g de azúcar', '500 ml de nata para montar (35% M.G.)', '1 cucharada de harina' ],
-        steps: [ 'Precalienta el horno a 210°C.', 'Mezcla todos los ingredientes en un bol grande hasta obtener una masa homogénea.', 'Vierte la mezcla en un molde forrado con papel de horno.', 'Hornea durante 40-50 minutos o hasta que esté dorada pero ligeramente temblorosa en el centro.', 'Deja enfriar completamente antes de desmoldar.' ],
-        prepTime: '1h',
-        difficulty: 'Fácil',
-        servings: '10-12 porciones',
-        href: '/recipes/tarta-de-queso-la-vina',
-        dataAiHint: "cheesecake recipe",
-        publishedAt: '2024-06-20',
-    },
-    {
         id: 'ensalada-cesar-con-pollo-crujiente',
         title: 'Ensalada César con Pollo',
         quote: "Si algo funciona, no lo toques… solo ponle un pollo jugoso y un buen parmesano.",
@@ -1405,51 +1390,6 @@ export const allRecipes: Recipe[] = [
         href: '/recipes/tosta-de-pollo-a-limon',
         dataAiHint: "chicken toast",
         publishedAt: '2024-07-22'
-    },
-    {
-        id: 'cloud-bread',
-        title: 'Cloud Bread (Pan Nube)',
-        description: 'Un pan sin harina, súper esponjoso y ligero que se hace con solo 3 ingredientes. ¡Alucina!',
-        image: 'https://i.imgur.com/H7yB0iC.jpeg',
-        tags: ['Panes', 'Sin gluten', 'Fácil', 'Viral'],
-        ingredients: ['3 huevos', '3 cucharadas de queso crema', '1/4 cucharadita de cremor tártaro'],
-        steps: ['Separa las yemas de las claras.', 'Bate las yemas con el queso crema.', 'Monta las claras a punto de nieve con el cremor tártaro.', 'Integra las dos mezclas con movimientos envolventes.', 'Forma círculos en una bandeja de horno y hornea a 150°C durante 30 min.'],
-        prepTime: '40 min',
-        difficulty: 'Fácil',
-        servings: '6-8 panecillos',
-        href: '/recipes/cloud-bread',
-        dataAiHint: "cloud bread",
-        publishedAt: '2023-05-01'
-    },
-    {
-        id: 'mug-cake-de-chocolate',
-        title: 'Mug Cake de Chocolate en 2 minutos',
-        description: 'El postre para impacientes definitivo. Un bizcocho de chocolate hecho en una taza y en el microondas.',
-        image: 'https://i.imgur.com/qLw0b7w.jpeg',
-        tags: ['Postres', 'Chocolate', 'Microondas', 'Rápido'],
-        ingredients: ['4 cucharadas de harina', '4 cucharadas de azúcar', '2 cucharadas de cacao en polvo', '1 huevo', '3 cucharadas de leche', '3 cucharadas de aceite'],
-        steps: ['Mezcla todos los ingredientes secos en una taza.', 'Añade el huevo, la leche y el aceite y mezcla bien.', 'Cocina en el microondas a máxima potencia durante 1:30 - 2 minutos.'],
-        prepTime: '5 min',
-        difficulty: 'Muy fácil',
-        servings: '1 persona',
-        href: '/recipes/mug-cake-de-chocolate',
-        dataAiHint: "mug cake",
-        publishedAt: '2024-02-14'
-    },
-    {
-        id: 'brownies-de-aguacate',
-        title: 'Brownies de Aguacate (¡Sí, has leído bien!)',
-        description: 'El secreto para un brownie ultra jugoso y saludable. No sabrás que lleva aguacate, ¡prometido!',
-        image: 'https://i.imgur.com/4B4Yf0m.jpeg',
-        tags: ['Postres', 'Chocolate', 'Saludable', 'Aguacate'],
-        ingredients: ['1 aguacate maduro', '100g de chocolate negro', '2 huevos', '100g de azúcar (o tu edulcorante preferido)', '50g de harina'],
-        steps: ['Precalienta el horno a 180°C.', 'Derrite el chocolate.', 'Tritura el aguacate y mézclalo con el chocolate derretido.', 'Añade los huevos y el azúcar y bate.', 'Incorpora la harina y hornea durante 20-25 minutos.'],
-        prepTime: '35 min',
-        difficulty: 'Fácil',
-        servings: '8 brownies',
-        href: '/recipes/brownies-de-aguacate',
-        dataAiHint: "avocado brownies",
-        publishedAt: '2024-06-10'
     }
 ];
 
