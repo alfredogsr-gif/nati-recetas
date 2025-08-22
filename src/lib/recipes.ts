@@ -24,6 +24,46 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'huevos-rancheros-a-tu-bola',
+        title: "Huevos Rancheros «A Tu Bola»: ¡El Desayuno que Te Despeina!",
+        quote: "¿Estás harto de la monotonía? ¿Tu paladar pide guerra a primera hora? ¡Deja de lado los remilgos y prepárate para una explosión de sabor que te va a despertar hasta las ganas de vivir!",
+        description: "Estos no son los Huevos Rancheros de tu abuela, estos son los que te ponen a bailar la Macarena antes del café. ¡A tope de power!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/huevos-rancheros-a-tu-bola-c2a1el-desayuno-que-te-despeina-by-nati-recetas-caseras-2.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/huevos-rancheros-a-tu-bola-c2a1el-desayuno-que-te-despeina-by-nati-recetas-caseras.jpeg",
+        tags: ["Desayunos", "Mexicana", "Fácil", "Comidas"],
+        ingredients: [
+            "1 lata de tomate triturado (400g) o 3-4 tomates maduros rallados",
+            "1/2 cebolla morada (o normal), picada finita",
+            "1-2 dientes de ajo, picados",
+            "1 chile jalapeño (o serrano), sin semillas si no eres de riesgo, picado (o más si te atreves)",
+            "Un chorrito de aceite de oliva virgen extra",
+            "Sal y pimienta negra recién molida al gusto",
+            "Una pizca de comino molido (opcional, pero le da el toque)",
+            "Un chorrito de agua si queda muy espesa",
+            "4 tortillas de maíz (pueden ser de trigo si no encuentras, pero el maíz es lo suyo)",
+            "4 huevos XL (¡o los que te quepan!)",
+            "Un poco de aceite para freír las tortillas y los huevos",
+            "1 aguacate maduro, cortado en dados o láminas",
+            "Cilantro fresco picado, a mansalva (o perejil si no te gusta el rollo cilantro)",
+            "Queso fresco desmenuzado, queso feta o incluso un Manchego curado rallado (¡dale un toque cañí!)",
+            "Crema agria, yogur griego natural o nata agria (para los que no son de fuego)",
+            "Lima, cortada en gajos (¡el toque ácido que lo cambia todo!)",
+            "Frijoles negros cocidos (de lata, ¡que estamos deprisa!), escurridos y enjuagados (opcional)"
+        ],
+        steps: [
+            "Prepara la Salsa Cañera: En una sartén o cazo, calienta un chorrito de aceite a fuego medio. Sofríe la cebolla y el ajo hasta que estén blanditos y huelan de vicio (unos 5 minutos). Añade el jalapeño picado y el comino (si lo usas). Remueve un minuto. Incorpora el tomate triturado (o rallado). Salpimienta al gusto. Deja que burbujee a fuego lento durante unos 10-15 minutos, removiendo de vez en cuando, hasta que la salsa espese un poco y los sabores se fusionen. Si queda muy espesa, añade un chorrito de agua. ¡Pruébala y ajusta la sal y el picante!",
+            "Las Tortillas Crujientes: En una sartén grande y limpia, calienta un poco de aceite a fuego medio-alto. Pasa las tortillas rápidamente por el aceite (unos 15-30 segundos por cada lado) hasta que estén blanditas pero no crujientes del todo. Retíralas y colócalas sobre papel absorbente para quitar el exceso de aceite.",
+            "Los Huevos Fritos: En la misma sartén (o en una limpia), con un poco más de aceite si es necesario, fríe los huevos uno a uno. A tu gusto: con la yema líquida para mojar o más cuajada si eres de los clásicos.",
+            "Monta el Espectáculo: Coloca dos tortillas fritas en cada plato. Cubre generosamente cada tortilla con la salsa picante. Con cuidado, coloca un huevo frito encima de cada tortilla. Ahora viene la fiesta: esparce el aguacate, el queso, el cilantro. Si usas frijoles, ponlos también. Termina con un chorrito de crema agria (o yogur) y un gajo de lima al lado para exprimir justo antes de hincarle el diente."
+        ],
+        natiTip: "¡Personaliza el picante! Si te gusta el fuego infernal, no quites las semillas al jalapeño o añade un poco de guindilla en polvo. Si eres más suave, usa pimiento rojo en lugar de jalapeño. ¡Añade proteína extra! Un poco de chorizo picante frito, carne picada especiada o incluso unas tiras de pollo a la plancha pueden convertirlo en un plato único. ¡Queso al poder! Prueba con queso Cotija (si lo encuentras), Monterey Jack, o cualquier queso que se derrita bien y le dé un toque cremoso.",
+        variations: [],
+        servings: "2 personas",
+        href: "/recipes/huevos-rancheros-a-tu-bola",
+        dataAiHint: "huevos rancheros breakfast",
+        publishedAt: "2024-08-25"
+    },
+    {
         id: 'peras-asadas-queso-azul',
         title: "Peras Asadas, Apio Crujiente y Queso Azul Canalla",
         quote: "Mi abuela decía que las peras eran para postre… yo le puse rúcula, queso azul y nueces dulzonas y se lo sirvo de primero. ¡Va por ti, yaya!",
