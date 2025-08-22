@@ -1,10 +1,361 @@
-// Esta página utiliza la plantilla dinámica de [slug]
-// para renderizar el contenido de la receta.
-// No se necesita contenido estático aquí.
-// El componente se encuentra en /src/app/recipes/[slug]/page.tsx
-'use client';
-import RecipePage from '../[slug]/page';
-
-export default function PechugasDePolloJugosasPage() {
-  return <RecipePage params={{ slug: 'pechugas-de-pollo-jugosas-al-horno' }} />;
+export interface Recipe {
+  id: string;
+  title: string;
+  quote?: string;
+  description: string;
+  image: string;
+  image2?: string;
+  tags?: string[];
+  ingredients: string[];
+  steps: string[];
+  natiTip?: string;
+  variations?: string[];
+  accompanimentSuggestions?: { text: string; href: string; }[];
+  relatedRecipes?: Omit<Recipe, 'description' | 'tags' | 'href'>[];
+  prepTime?: string;
+  difficulty?: string;
+  servings?: string;
+  href: string;
+  dataAiHint?: string;
+  publishedAt: string; // ISO 8601 format: YYYY-MM-DD
+  videoUrl?: string;
 }
+
+export const allRecipes: Recipe[] = [
+    {
+        id: 'tacos-de-carnitas-caseros',
+        title: "Tacos de Carnitas Caseros",
+        quote: "Porque un taco bien hecho es como un abrazo envuelto en tortilla 🌿",
+        description: "Crujientes por fuera, jugosas por dentro y llenas de sabor. Estas carnitas caseras te harán querer repetir hasta que la tortilla diga basta. Ideal para una comida en familia o una cena de amigos.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tacos-de-carnitas-caseros-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tacos-de-carnitas-caseros.jpg",
+        tags: ["Mexicana", "Cerdo", "Comidas", "Cenas"],
+        ingredients: [
+            "1 kg de carne de cerdo (mezcla de lomo y panceta, para que nadie llore de hambre)",
+            "1 naranja (su jugo y la cáscara, que la piel también quiere fiesta)",
+            "3 dientes de ajo",
+            "1 cebolla blanca grande",
+            "1 hoja de laurel",
+            "1 ramita de tomillo fresco",
+            "1 cucharadita de comino molido",
+            "1 cucharadita de orégano seco",
+            "Sal y pimienta al gusto",
+            "100 ml de cerveza o agua (opcional, para no dejar la carne sedienta)",
+            "Aceite de oliva o manteca de cerdo",
+            "Tortillas de maíz o harina",
+            "Cilantro fresco, cebolla picada, limón y salsa al gusto para acompañar"
+        ],
+        steps: [
+            "Corta la carne en trozos medianos (3-4 cm). Sazona con sal, pimienta, comino y orégano. Piensa: “Si la carne pudiera hablar… ¡ya estaría pidiendo fiesta!”",
+            "En una olla grande, calienta aceite o manteca. Dora la carne hasta que se vea dorada y diga “¡Hola mundo!”.",
+            "Añade cebolla, ajo, laurel, tomillo y la cáscara de naranja. Vierte el jugo de naranja y un chorrito de cerveza o agua. Sí, un pequeño spa cítrico para la carne.",
+            "Cocina a fuego medio-bajo 1 hora y media, tapado, removiendo de vez en cuando. La carne debe quedar tierna como abrazos de oso.",
+            "Sube el fuego unos minutos sin tapar para que se dore un poquito. Momento drama culinario: crujiente afuera, jugosa adentro. ¡Aplausos por favor!",
+            "Calienta tortillas, coloca la carne, agrega cilantro, cebolla y limón. Saca tu mejor pose de taco lover."
+        ],
+        natiTip: "Marina la carne un par de horas con jugo de naranja, ajo y especias. Más sabor, más amor y menos excusas para comer directo del bol (aunque nadie juzga).",
+        variations: [
+            "Tomillo → hierbabuena para frescura.",
+            "Añade chipotle para un puntito travieso y ahumado.",
+            "Cerveza → sidra para un toque frutal sofisticado."
+        ],
+        accompanimentSuggestions: [
+            { text: "Frijoles refritos o guacamole", href: "/recipes/tacos-de-carnitas-caseros" },
+            { text: "Arroz mexicano con maíz y cilantro", href: "/recipes/tacos-de-carnitas-caseros" },
+            { text: "Salsa verde o roja al gusto", href: "/recipes/tacos-de-carnitas-caseros" }
+        ],
+        prepTime: "2h",
+        difficulty: "Media",
+        servings: "4 personas",
+        href: "/recipes/tacos-de-carnitas-caseros",
+        dataAiHint: "pork carnitas tacos",
+        publishedAt: "2024-07-30",
+    },
+    {
+        id: 'como-hacer-pimientos-encurtidos-tricolor',
+        title: "Cómo Hacer Pimientos Encurtidos Tricolor",
+        description: "¿Buscas una manera vibrante y deliciosa de conservar pimientos y añadir un toque agridulce a tus platos? Esta receta de pimientos encurtidos tricolor combina la dulzura de los pimientos rojos, amarillos y verdes con una salmuera llena de sabor. Perfectos como aperitivo, guarnición, o para añadir a ensaladas y sándwiches, estos pimientos encurtidos son una explosión de color y sabor en cada bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_n0mjfin0mjfin0mj.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_qh4sd5qh4sd5qh4s-1.jpeg",
+        tags: ["Conservas", "Aperitivos", "Vegano", "Pimientos"],
+        ingredients: [
+            "2 pimientos rojos, sin semillas y cortados en tiras",
+            "2 pimientos amarillos, sin semillas y cortados en tiras",
+            "2 pimientos verdes, sin semillas y cortados en tiras",
+            "1 cebolla morada pequeña, cortada en juliana fina",
+            "4 dientes de ajo, pelados y laminados",
+            "1 taza de vinagre de vino blanco",
+            "1 taza de agua",
+            "1/2 taza de azúcar blanca",
+            "2 cucharadas de sal gruesa",
+            "1 cucharadita de semillas de mostaza",
+            "1 cucharadita de granos de pimienta negra",
+            "2 hojas de laurel",
+            "Opcional: unas ramitas de tomillo fresco, unas hojuelas de chile rojo para un toque picante"
+        ],
+        steps: [
+            "Prepara los vegetales: Lava bien los pimientos, retira las semillas y córtalos en tiras. Pela y corta la cebolla morada en juliana fina. Pela y lamina los dientes de ajo.",
+            "Esteriliza los frascos: Mientras preparas los vegetales, esteriliza los frascos de vidrio con tapa hermética donde vas a guardar el encurtido. Puedes hacerlo hirviéndolos en agua durante 10-15 minutos o calentándolos en el horno a 120°C (250°F) durante 20 minutos. Asegúrate de que las tapas también estén esterilizadas.",
+            "Hierve la salmuera: En una olla mediana, combina el vinagre, el agua, el azúcar y la sal. Lleva a ebullición a fuego medio, removiendo para que el azúcar y la sal se disuelvan por completo.",
+            "Añade las especias: Una vez que la salmuera esté hirviendo, añade las semillas de mostaza, los granos de pimienta negra y las hojas de laurel. Cocina a fuego lento durante unos 5 minutos para que las especias liberen su aroma.",
+            "Introduce los vegetales en los frascos: Coloca las tiras de pimiento y la cebolla morada y el ajo dentro de los frascos esterilizados. Si usas tomillo o hojuelas de chile, añádelos también. Presiona suavemente para que queden bien compactos, pero sin aplastarlos.",
+            "Vierte la salmuera caliente: Con cuidado, vierte la salmuera caliente sobre los vegetales en los frascos, asegurándote de que queden completamente cubiertos. Deja aproximadamente 1 cm de espacio libre en la parte superior del frasco.",
+            "Sella los frascos: Limpia el borde de los frascos con un paño limpio y coloca las tapas esterilizadas. Cierra los frascos herméticamente.",
+            "Enfría y guarda: Deja que los frascos se enfríen a temperatura ambiente y luego guárdalos en el refrigerador."
+        ],
+        natiTip: "Para un sabor más intenso, deja reposar los pimientos en el refrigerador durante al menos 24 horas antes de consumirlos. ¡La paciencia tiene su recompensa!",
+        prepTime: "30 min",
+        difficulty: "Fácil",
+        servings: "1 frasco",
+        href: "/recipes/como-hacer-pimientos-encurtidos-tricolor",
+        dataAiHint: "pickled peppers",
+        publishedAt: "2024-07-29",
+        videoUrl: "https://youtu.be/cZraI61Ekqk?si=xfGiQU6396oUxjoy"
+    },
+    { 
+        id: 'pollo-caprese-de-supermercado', 
+        title: "Pollo Caprese de Supermercado", 
+        description: "El clásico italiano, ahora sin complicaciones y con todo el sabor que te hace decir ‘wow’ en el primer bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati-1.jpg", 
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ollo-caprese-de-supermercado-e28093-facil-jugoso-y-con-estilo-nati.jpg",
+        tags: ["Pollo", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+          "4 pechugas de pollo (puedes pedirlas limpias en el súper)",
+          "250 g de tomates cherry (fáciles, frescos o en cajita)",
+          "200 g de mozzarella fresca (bolitas o bloque que cortas tú)",
+          "2 cucharadas de aceite de oliva virgen extra",
+          "2 dientes de ajo (o un poquito de ajo en polvo si no quieres pelarlos)",
+          "Un puñado de hojas de albahaca fresca (o el bote de hojas que venden ya listas)",
+          "Sal y pimienta al gusto",
+          "50 ml de vinagre balsámico (el del supermercado va perfecto)",
+          "1 cucharadita de miel (la que tengas a mano)"
+        ],
+        steps: [
+          "Prepara el pollo: Salpimienta las pechugas y míralas con orgullo. Este es tu lienzo, ¡así que dale amor!",
+          "Dora el pollo: En una sartén grande con aceite de oliva caliente, dora las pechugas 2-3 minutos por cada lado. No busques dorado perfecto, solo ese toque que dice “aquí empieza la magia”. Retira y reserva.",
+          "Los tomates se ponen guapos: En la misma sartén, añade los tomates cherry y el ajo. Cocina 3-4 minutos, que se ablanden pero sigan firmes, como una fiesta en la sartén.",
+          "Hora del montaje: Pon el pollo en una bandeja de horno. Cubre con tomates cherry, mozzarella y hojas de albahaca. Mira qué colorido, parece una obra de arte rápida.",
+          "Balsámico y miel: Mezcla el vinagre balsámico con la miel y échalo por encima, sin miedo. Esto es lo que hace que tu cocina huela a gloria.",
+          "Horno mágico: Hornea 10-12 minutos a 200°C. La mozzarella debe fundirse y dorarse un poquito. Tu pollo va a estar jugoso y el aroma… uff, ¡caprese total!",
+          "Servir y flipar: Saca del horno, añade unas hojas de albahaca extra y un chorrito más de balsámico si quieres. Pan a mano y a disfrutar sin filtros."
+        ],
+        natiTip: "Si quieres un extra canalla, añade unas lonchas de jamón serrano encima antes de hornear. Te lo digo: el aroma es criminal y el sabor… ni te cuento.",
+        accompanimentSuggestions: [
+          { text: "Pan rústico para mojar", href: "#"},
+          { text: "Ensalada verde rápida", href: "#"},
+          { text: "Arroz o quinoa", href: "#"},
+        ],
+        relatedRecipes: [],
+        prepTime: "30 min",
+        difficulty: "Fácil",
+        servings: "4 personas",
+        dataAiHint: "chicken caprese", 
+        href: "/recipes/pollo-caprese-de-supermercado",
+        publishedAt: '2024-07-01', // Past date, so it won't show as new
+        videoUrl: 'https://www.youtube.com/watch?v=sB2-I6c31x4'
+    },
+    {
+        id: 'melomisu',
+        title: "Melomisú™: Tiramisú de melocotón",
+        description: "El clásico italiano con un giro veraniego. Fresquito, individual y con un flow que te conquistará.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/tiramisu-de-melocoton-con-almibar-un-giro-refrescante-2.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/gemini_generated_image_9bikx89bikx89bik.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "250 g de queso mascarpone",
+            "50 g de azúcar (puedes ajustar al gusto)",
+            "200 ml de zumo de melocotón (o almíbar ligero)",
+            "50 ml de licor Amaretto (opcional)",
+            "1 paquete de bizcochos de soletilla",
+            "2 melocotones maduros (o en almíbar)",
+            "1 cucharada de zumo de limón",
+            "Azúcar glas o cacao en polvo para decorar",
+            "Menta fresca para decorar (opcional)"
+        ],
+        steps: [
+            "Prepara los melocotones: Pela y corta los melocotones en dados. Mézclalos con zumo de limón y una cucharada de azúcar. Deja macerar 15 minutos.",
+            "Prepara la crema: Bate el mascarpone con 50g de azúcar hasta que quede una crema suave.",
+            "Prepara el líquido: Mezcla el zumo de melocotón con el Amaretto (si lo usas).",
+            "Monta los vasitos: Moja los bizcochos en el zumo y pon una capa en el fondo. Cubre con crema de mascarpone. Añade una capa de melocotones.",
+            "Repite las capas: bizcochos, crema y melocotones.",
+            "Refrigera: Tapa y enfría al menos 4 horas en la nevera.",
+            "Decora y sirve: Antes de servir, espolvorea con azúcar glas o cacao y decora con menta."
+        ],
+        prepTime: "25 min + 4h de frío",
+        difficulty: "Fácil",
+        servings: "4-6 vasitos",
+        href: "/recipes/melomisu",
+        dataAiHint: "peach tiramisu",
+        publishedAt: '2024-07-28',
+        videoUrl: "https://youtu.be/8rbw6KwMzZ8"
+    },
+    {
+        id: 'tarta-de-queso-la-vina',
+        title: 'Tarta de queso La Viña',
+        description: 'La famosa tarta de queso cremosa y sin base que triunfa en todo el mundo. ¡Un escándalo de sabor!',
+        image: 'https://i.imgur.com/sC21A6s.jpeg',
+        tags: ['Postres', 'Tartas', 'Fácil'],
+        ingredients: [ '1 kg de queso crema', '7 huevos', '400 g de azúcar', '500 ml de nata para montar (35% M.G.)', '1 cucharada de harina' ],
+        steps: [ 'Precalienta el horno a 210°C.', 'Mezcla todos los ingredientes en un bol grande hasta obtener una masa homogénea.', 'Vierte la mezcla en un molde forrado con papel de horno.', 'Hornea durante 40-50 minutos o hasta que esté dorada pero ligeramente temblorosa en el centro.', 'Deja enfriar completamente antes de desmoldar.' ],
+        prepTime: '1h',
+        difficulty: 'Fácil',
+        servings: '10-12 porciones',
+        href: '/recipes/tarta-de-queso-la-vina',
+        dataAiHint: "cheesecake recipe",
+        publishedAt: '2024-06-20',
+    },
+    {
+        id: 'ensalada-cesar-con-pollo-crujiente',
+        title: 'Ensalada César con Pollo',
+        quote: "Si algo funciona, no lo toques… solo ponle un pollo jugoso y un buen parmesano.",
+        description: 'Hay recetas que no pasan de moda, y esta es una de ellas. La ensalada César con pollo, hecha en casa con picatostes de verdad, una salsa cremosa con chispa y un pollo bien jugoso, es de esas que salvan cenas, comidas familiares o el tupper del trabajo. Una receta sencilla, sin complicaciones, que demuestra que lo de siempre sigue funcionando… y bien.',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes-1.jpg',
+        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes.jpg',
+        tags: ['Ensaladas', 'Pollo', 'Comidas', 'Cenas', 'Fácil'],
+        ingredients: [
+            '1 pechuga de pollo grande, cocida y desmenuzada o en tiras',
+            '1 corazón de lechuga romana, lavada y troceada',
+            '2 rebanadas de pan de molde (para hacer picatostes caseros)',
+            '1/4 taza de queso parmesano rallado',
+            '2 cucharadas de aceite de oliva',
+            '1 diente de ajo, picado fino',
+            '1/2 taza de mayonesa',
+            '2 cucharadas de zumo de limón',
+            '1 cucharadita de mostaza de Dijon',
+            '1 cucharadita de salsa Perrins (Worcestershire)',
+            '1 filete de anchoa en aceite, muy picado (opcional)',
+            'Pimienta negra al gusto',
+        ],
+        steps: [
+            'Corta el pan de molde en cuadraditos. En una sartén con 1 cucharada de aceite, sofríe el ajo y dora los cubitos hasta que queden crujientes. Reserva.',
+            'En un bol, mezcla la mayonesa, el zumo de limón, la mostaza, la Perrins, la anchoa (si quieres) y pimienta negra. Añade 1 cucharada de aceite y mezcla hasta que quede cremoso.',
+            'En un bol grande, coloca la lechuga troceada y añade el pollo desmenuzado.',
+            'Incorpora los picatostes y el parmesano.',
+            'Añade la salsa César por encima y mezcla con suavidad hasta que todo quede impregnado.',
+            'Termina con un poco más de pimienta negra recién molida y, si te gusta, un chorrito de limón.',
+        ],
+        natiTip: "Si quieres el pollo jugoso, cocínalo en agua con sal, un diente de ajo y una hoja de laurel, o a la plancha con sal y unas gotas de limón. Así queda con más sabor y no seco.",
+        prepTime: '20 min',
+        difficulty: 'Fácil',
+        servings: '2 personas',
+        href: '/recipes/ensalada-cesar-con-pollo-crujiente',
+        dataAiHint: "caesar salad",
+        publishedAt: '2024-07-25',
+    },
+    {
+        id: 'pechugas-de-pollo-en-salsa-de-queso',
+        title: 'Pechugas de Pollo en Salsa de Queso: Fácil y Rápido',
+        description: '¿Buscas una receta sencilla, rápida y absolutamente deliciosa para tus cenas? Estas pechugas de pollo en salsa de queso son la respuesta ideal...',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_lzmfwslzmfwslzmf.jpg',
+        tags: ['Pollo', 'Cenas', 'Fácil', 'Rápido'],
+        ingredients: [
+            '2 pechugas de pollo grandes, sin piel ni hueso',
+            '1 cucharada de aceite de oliva',
+            '1/2 cebolla pequeña, picada finamente',
+            '2 dientes de ajo, picados',
+            '200 ml de nata líquida para cocinar (crema de leche)',
+            '150 g de queso rallado (puedes usar una mezcla de cheddar, mozzarella, gruyère o tu queso favorito)',
+            '50 ml de leche',
+            '1 cucharadita de mostaza Dijon (opcional)',
+            'Sal y pimienta negra recién molida al gusto',
+            'Perejil fresco picado para decorar (opcional)',
+        ],
+        steps: [
+            'Prepara el pollo: Salpimienta las pechugas de pollo por ambos lados.',
+            'Sella el pollo: Calienta el aceite de oliva en una sartén grande a fuego medio-alto. Sella las pechugas de pollo durante 3-4 minutos por cada lado, hasta que estén doradas. Retira el pollo de la sartén y reserva.',
+            'Sofríe los aromáticos: En la misma sartén, baja el fuego a medio y añade la cebolla picada. Sofríe hasta que esté transparente, unos 5 minutos. Agrega el ajo picado y cocina por un minuto más, hasta que desprenda su aroma.',
+            'Prepara la salsa de queso: Vierte la nata líquida y la leche en la sartén. Remueve bien y lleva a un hervor suave. Reduce el fuego a bajo y añade el queso rallado poco a poco, removiendo constantemente hasta que se derrita por completo y la salsa espese. Si deseas un toque extra de sabor, añade la mostaza Dijon y mezcla.',
+            'Integra el pollo: Regresa las pechugas de pollo a la sartén y sumérgelas en la salsa de queso. Cocina a fuego bajo durante unos 5-7 minutos más, o hasta que el pollo esté completamente cocido y la salsa se haya espesado ligeramente.',
+            'Sirve: Espolvorea perejil fresco picado por encima (si lo usas) y sirve caliente.',
+        ],
+        accompanimentSuggestions: [
+            { text: 'Puré de patatas cremoso', href: '#' },
+            { text: 'Arroz blanco', href: '#' },
+            { text: 'Brócoli al vapor', href: '#' },
+            { text: 'Ensalada verde', href: '#' },
+            { text: 'Pan recién horneado', href: '#' },
+        ],
+        natiTip: 'Para un maridaje perfecto, acompaña con un vino blanco seco y con buena acidez como un Verdejo o un Sauvignon Blanc.',
+        prepTime: '25 min',
+        difficulty: 'Fácil',
+        servings: '2 personas',
+        href: '/recipes/pechugas-de-pollo-en-salsa-de-queso',
+        dataAiHint: "chicken cheese sauce",
+        publishedAt: '2024-08-05'
+    },
+    {
+        id: 'tosta-de-pollo-a-limon',
+        title: 'Tosta de Pollo a Limón',
+        description: 'Una cena rápida, fácil y con un toque cítrico que te va a sorprender. ¡La reina de las tostas!',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg',
+        tags: ['Pollo', 'Tosta', 'Cenas'],
+        ingredients: ['Pan de hogaza', 'Pechuga de pollo', 'Limón', 'Mayonesa', 'Ajo', 'Rúcula'],
+        steps: ['Haz el pollo a la plancha con limón.', 'Prepara un alioli con la mayonesa, el ajo y un toque de lima.', 'Tuesta el pan, unta el alioli, pon el pollo y corona con rúcula.'],
+        prepTime: '15 min',
+        difficulty: 'Muy fácil',
+        servings: '2 personas',
+        href: '/recipes/tosta-de-pollo-a-limon',
+        dataAiHint: "chicken toast",
+        publishedAt: '2024-07-22' // Very Recent!
+    },
+    {
+        id: 'cafe-dalgona',
+        title: 'Café Dalgona Viral',
+        description: 'El café cremoso que revolucionó internet. ¿Aún no lo has probado? ¡Es súper fácil!',
+        image: 'https://i.imgur.com/u54o2Er.jpeg',
+        tags: ['Bebidas', 'Café', 'Postres', 'Viral'],
+        ingredients: ['2 cucharadas de café soluble', '2 cucharadas de azúcar', '2 cucharadas de agua caliente', 'Leche'],
+        steps: ['Bate el café, el azúcar y el agua hasta conseguir una espuma densa y cremosa.', 'Sirve un vaso de leche (fría o caliente).', 'Cubre la leche con la espuma de café.'],
+        prepTime: '5 min',
+        difficulty: 'Muy fácil',
+        servings: '1 persona',
+        href: '/recipes/cafe-dalgona',
+        dataAiHint: "dalgona coffee",
+        publishedAt: '2023-04-11'
+    },
+    {
+        id: 'cloud-bread',
+        title: 'Cloud Bread (Pan Nube)',
+        description: 'Un pan sin harina, súper esponjoso y ligero que se hace con solo 3 ingredientes. ¡Alucina!',
+        image: 'https://i.imgur.com/H7yB0iC.jpeg',
+        tags: ['Panes', 'Sin gluten', 'Fácil', 'Viral'],
+        ingredients: ['3 huevos', '3 cucharadas de queso crema', '1/4 cucharadita de cremor tártaro'],
+        steps: ['Separa las yemas de las claras.', 'Bate las yemas con el queso crema.', 'Monta las claras a punto de nieve con el cremor tártaro.', 'Integra las dos mezclas con movimientos envolventes.', 'Forma círculos en una bandeja de horno y hornea a 150°C durante 30 min.'],
+        prepTime: '40 min',
+        difficulty: 'Fácil',
+        servings: '6-8 panecillos',
+        href: '/recipes/cloud-bread',
+        dataAiHint: "cloud bread",
+        publishedAt: '2023-05-01'
+    },
+    {
+        id: 'mug-cake-de-chocolate',
+        title: 'Mug Cake de Chocolate en 2 minutos',
+        description: 'El postre para impacientes definitivo. Un bizcocho de chocolate hecho en una taza y en el microondas.',
+        image: 'https://i.imgur.com/qLw0b7w.jpeg',
+        tags: ['Postres', 'Chocolate', 'Microondas', 'Rápido'],
+        ingredients: ['4 cucharadas de harina', '4 cucharadas de azúcar', '2 cucharadas de cacao en polvo', '1 huevo', '3 cucharadas de leche', '3 cucharadas de aceite'],
+        steps: ['Mezcla todos los ingredientes secos en una taza.', 'Añade el huevo, la leche y el aceite y mezcla bien.', 'Cocina en el microondas a máxima potencia durante 1:30 - 2 minutos.'],
+        prepTime: '5 min',
+        difficulty: 'Muy fácil',
+        servings: '1 persona',
+        href: '/recipes/mug-cake-de-chocolate',
+        dataAiHint: "mug cake",
+        publishedAt: '2024-02-14'
+    },
+    {
+        id: 'brownies-de-aguacate',
+        title: 'Brownies de Aguacate (¡Sí, has leído bien!)',
+        description: 'El secreto para un brownie ultra jugoso y saludable. No sabrás que lleva aguacate, ¡prometido!',
+        image: 'https://i.imgur.com/4B4Yf0m.jpeg',
+        tags: ['Postres', 'Chocolate', 'Saludable', 'Aguacate'],
+        ingredients: ['1 aguacate maduro', '100g de chocolate negro', '2 huevos', '100g de azúcar (o tu edulcorante preferido)', '50g de harina'],
+        steps: ['Precalienta el horno a 180°C.', 'Derrite el chocolate.', 'Tritura el aguacate y mézclalo con el chocolate derretido.', 'Añade los huevos y el azúcar y bate.', 'Incorpora la harina y hornea durante 20-25 minutos.'],
+        prepTime: '35 min',
+        difficulty: 'Fácil',
+        servings: '8 brownies',
+        href: '/recipes/brownies-de-aguacate',
+        dataAiHint: "avocado brownies",
+        publishedAt: '2024-06-10'
+    }
+];
