@@ -62,7 +62,7 @@ const recipeSections: {title: string, recipes: Recipe[]}[] = [
     },
      {
         title: "Postres 🍰",
-        recipes: allRecipes.filter(r => ['peramisu-tiramisu-peras-vino', 'tarta-de-queso-la-vina', 'mini-cheesecakes-de-yogur'].includes(r.id))
+        recipes: allRecipes.filter(r => ['peramisu-tiramisu-peras-vino', 'tarta-de-queso-la-vina', 'mug-cake-de-chocolate'].includes(r.id))
     }
 ]
 
