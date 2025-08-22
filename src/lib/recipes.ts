@@ -248,7 +248,6 @@ export const allRecipes: Recipe[] = [
         title: 'Pechugas de Pollo en Salsa de Queso: Fácil y Rápido',
         description: '¿Buscas una receta sencilla, rápida y absolutamente deliciosa para tus cenas? Estas pechugas de pollo en salsa de queso son la respuesta ideal...',
         image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_lzmfwslzmfwslzmf.jpg',
-        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/httpsnatirecetascaseras.com20250410pechugas-de-pollo-en-salsa-de-queso-facil-y-rapido.jpg',
         tags: ['Pollo', 'Cenas', 'Fácil', 'Rápido'],
         ingredients: [
             '2 pechugas de pollo grandes, sin piel ni hueso',
