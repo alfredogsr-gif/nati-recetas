@@ -24,6 +24,45 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'shakshuka-mediterranea',
+        title: "Shakshuka Mediterránea: Un desayuno con carácter",
+        description: "Un desayuno contundente y lleno de sabor, perfecto para un fin de semana relajado. Huevos pochados en una salsa de tomate especiada con pimientos, cebolla y aceitunas, una explosión de sabores mediterráneos. Este plato, que combina la suavidad de los huevos con la acidez del tomate y la riqueza de las aceitunas, no solo satisface el paladar, sino que también trae consigo un aire de celebración, recordándonos las cálidas mañanas en un café al aire libre. Acompañado de pan crujiente y quizás un toque de queso fresco, cada bocado se convierte en una experiencia que despierta los sentidos y invita a disfrutar de la vida con más calma y alegría.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_x660rox660rox660-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_gx2iqmgx2iqmgx2i.jpg",
+        tags: ["Desayunos", "Fácil", "Comidas"],
+        ingredients: [
+            "2 cucharadas de aceite de oliva virgen extra",
+            "1 cebolla mediana, picada",
+            "1 pimiento rojo, picado",
+            "2 dientes de ajo, picados",
+            "1 lata (400g) de tomates triturados",
+            "1 cucharadita de pimentón dulce",
+            "1/2 cucharadita de comino molido",
+            "1/4 cucharadita de cayena (opcional)",
+            "Sal y pimienta al gusto",
+            "4 huevos",
+            "1/2 taza de aceitunas kalamata, sin hueso",
+            "Perejil fresco picado (para decorar)",
+            "Pan crujiente (para acompañar)"
+        ],
+        steps: [
+            "Sofríe las verduras: Calienta el aceite de oliva en una sartén grande a fuego medio. Agrega la cebolla y el pimiento, y cocina hasta que estén tiernos. Añade el ajo y cocina por un minuto más.",
+            "Prepara la salsa: Agrega los tomates triturados, el pimentón, el comino, la cayena (si la usas), la sal y la pimienta. Cocina a fuego lento durante 10-15 minutos, o hasta que la salsa se haya espesado ligeramente.",
+            "Añade los huevos: Haz cuatro huecos en la salsa y casca los huevos dentro. Cocina a fuego lento durante 5-7 minutos, o hasta que las claras estén cocidas y las yemas aún estén ligeramente líquidas.",
+            "Añade las aceitunas: Añade las aceitunas a la sartén y cocina por un minuto más.",
+            "Sirve: Espolvorea con perejil fresco picado y sirve inmediatamente con pan crujiente para mojar."
+        ],
+        variations: [
+            "Puedes añadir otras verduras, como berenjena o calabacín.",
+            "Para un toque extra de sabor, añade queso feta desmenuzado.",
+            "Si no te gustan las aceitunas kalamata, puedes usar otras aceitunas o omitirlas.",
+            "Puedes cocinar los huevos hasta que la yema este completamente cocida."
+        ],
+        href: "/recipes/shakshuka-mediterranea",
+        dataAiHint: "shakshuka breakfast",
+        publishedAt: "2024-03-29"
+    },
+    {
         id: 'tortitas-caseras-esponjosas',
         title: "Tortitas Caseras Esponjosas: Receta Fácil para un Desayuno Delicioso",
         description: "Sumérgete en el arte de preparar tortitas caseras esponjosas con esta receta fácil y rápida que te hará despertar tus sentidos. Son ideales para un desayuno delicioso y lleno de versatilidad que te permitirá experimentar. ¡Descubre los acompañamientos e ideas irresistibles que transformarán cada bocado en una verdadera celebración!",
