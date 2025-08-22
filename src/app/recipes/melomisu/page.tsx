@@ -3,8 +3,16 @@
 // No se necesita contenido estático aquí.
 // El componente se encuentra en /src/app/recipes/[slug]/page.tsx
 'use client';
-import RecipePage from '../[slug]/page';
+import RecipeContent from '../[slug]/page';
+import { allRecipes } from '@/lib/recipes';
+import { notFound } from 'next/navigation';
 
 export default function MelomisuPage() {
-  return <RecipePage params={{ slug: 'melomisu' }} />;
+  const recipe = allRecipes.find((r) => r.id === 'melomisu');
+
+  if (!recipe) {
+    notFound();
+  }
+
+  return <RecipeContent recipe={recipe} />;
 }

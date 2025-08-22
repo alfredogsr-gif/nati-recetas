@@ -20,7 +20,7 @@ import { NatiSignature } from '@/components/nati-signature';
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
 import type { ShoppingListItem } from '@/lib/shopping';
-import { notFound } from 'next/navigation';
+import { notFound, usePathname } from 'next/navigation';
 
 const natiQuotes = [
     "Advertencia: hoy la cocina echa chispas.",
@@ -73,7 +73,8 @@ const YoutubeEmbed = ({ videoUrl }: { videoUrl: string }) => {
     );
 };
 
-const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
+// This component remains a client component for interactivity
+export default function RecipeContent({ recipe }: { recipe: Recipe }) {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [suggestions, setSuggestions] = useState<RecipeSuggestionsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -488,21 +489,3 @@ const RecipeContent = ({ recipe }: { recipe: Recipe }) => {
     </div>
   );
 };
-
-
-// This is now a SERVER COMPONENT
-export default function RecipePage({ params }: { params: { slug: string } }) {
-  const recipe = useMemo(() => {
-    return allRecipes.find((r) => r.id === params.slug);
-  }, [params.slug]);
-
-  if (!recipe) {
-    // If the recipe is not found, render the 404 page.
-    notFound();
-  }
-  
-  // We found the recipe, so we pass it to the client component.
-  return <RecipeContent recipe={recipe} />;
-}
-
-    
