@@ -54,7 +54,7 @@ const welcomeQuotes = [
 const recipeSections: {title: string, recipes: Recipe[]}[] = [
     {
         title: "Recomendadas para ti ⭐",
-        recipes: allRecipes.filter(r => ['pechugas-de-pollo-jugosas-al-horno', 'ensalada-cesar-con-pollo-crujiente', 'tacos-de-carnitas-caseros'].includes(r.id))
+        recipes: allRecipes.filter(r => ['tacos-de-carnitas-caseros', 'ensalada-cesar-con-pollo-crujiente', 'tosta-de-pollo-a-limon'].includes(r.id))
     },
     {
         title: "Virales 🔥",
