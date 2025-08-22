@@ -169,7 +169,8 @@ export default function RoulettePage() {
     const winningPrize = prizePool[winningPrizeIndex];
     
     const fullRotations = 5 * 360;
-    const stopAngle = winningPrizeIndex * segmentAngle + (segmentAngle / 2); // Center of the segment
+    // Correct calculation to land in the middle of the segment
+    const stopAngle = winningPrizeIndex * segmentAngle + (segmentAngle / 2);
     const targetRotation = fullRotations + (360 - stopAngle);
 
     const finalRotation = currentRotation.current + targetRotation;
@@ -313,5 +314,7 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
 
     
