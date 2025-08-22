@@ -218,15 +218,15 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center"
+                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center items-start"
                   style={{
-                    transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)`,
+                    transform: `rotate(${index * segmentAngle}deg)`,
                   }}
                 >
                   <div
-                    className="flex flex-col items-center justify-start pt-4"
+                    className="flex flex-col items-center justify-start"
                     style={{
-                      transform: `rotate(-90deg)`,
+                      transform: `rotate(${segmentAngle / 2}deg) translateY(35%) rotate(-90deg)`,
                     }}
                   >
                      {prize.type === 'ebook' ? (
