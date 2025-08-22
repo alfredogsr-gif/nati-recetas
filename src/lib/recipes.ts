@@ -62,7 +62,7 @@ export const allRecipes: Recipe[] = [
         href: "/recipes/como-hacer-pimientos-encurtidos-tricolor",
         dataAiHint: "pickled peppers",
         publishedAt: "2024-07-29",
-        videoUrl: "" // Placeholder for the video URL
+        videoUrl: "https://youtu.be/cZraI61Ekqk?si=xfGiQU6396oUxjoy"
     },
     { 
         id: 'pollo-caprese-de-supermercado', 
