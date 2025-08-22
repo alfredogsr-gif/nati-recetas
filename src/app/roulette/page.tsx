@@ -50,23 +50,11 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-// Helper function to shuffle an array
-function shuffleArray<T>(array: T[]): T[] {
-  const newArray = [...array];
-  for (let i = newArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-  }
-  return newArray;
-}
-
+// Helper function to create a fixed list of prizes for testing
 const getFixedPrizes = (): Prize[] => {
-    // Simplified list for testing with only 2 items
     const testRecipeId = 'pollo-caprese-de-supermercado';
     
-    const recipePrize = allRecipes
-        .find(r => r.id === testRecipeId);
-
+    const recipePrize = allRecipes.find(r => r.id === testRecipeId);
     const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
       ? { ...prizeEbooks[0], type: 'ebook' as const } 
       : undefined;
@@ -79,6 +67,7 @@ const getFixedPrizes = (): Prize[] => {
       pool.push(ebookPrize);
     }
     
+    // Return a fixed, non-shuffled array
     return pool;
 }
 
@@ -92,16 +81,12 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  // The prize pool is now stateful and shuffled once on mount.
-  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  // The prize pool is now fixed for reliability
+  const [prizePool] = useState<Prize[]>(getFixedPrizes());
   
-  const currentRotation = useRef(0);
+  const currentRotationRef = useRef(0);
 
   useEffect(() => {
-    // This effect runs once on mount to set the initial prize pool
-    const fixedPrizes = getFixedPrizes();
-    setPrizePool(shuffleArray(fixedPrizes));
-
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -141,8 +126,7 @@ export default function RoulettePage() {
   }, []);
 
   if (prizePool.length === 0) {
-    // You can return a loading spinner or null here
-    return null;
+    return null; // or a loading skeleton
   }
 
   const segmentAngle = 360 / prizePool.length;
@@ -172,28 +156,33 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     
-    const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
-    const prize = prizePool[newPrizeIndex];
+    // 1. Determine the winning prize FIRST
+    const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
+    const winningPrize = prizePool[winningPrizeIndex];
     
-    const fullRotations = Math.floor(Math.random() * 3) + 5; // 5 to 8 full rotations
+    // 2. Calculate the exact angle to stop at for that prize
+    const baseAngle = winningPrizeIndex * segmentAngle;
+    // Add some random offset to land within the segment, not on the line
+    const offsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8);
+    const targetStopAngle = baseAngle + offsetInSegment;
     
-    const prizeAngle = newPrizeIndex * segmentAngle;
-    // Correct calculation for target angle: 360 (full circle) - prizeAngle (to align with pointer at top)
-    const targetAngle = 360 - prizeAngle;
+    // 3. Calculate how many times to spin around
+    const fullRotations = (Math.floor(Math.random() * 3) + 5) * 360;
     
-    const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8); // Jitter within the segment
-    
-    const finalRotation = currentRotation.current + (360 * fullRotations) + targetAngle + randomOffsetInSegment;
+    // 4. The final rotation value is the sum of previous spins, new full spins, and the negative target angle
+    // We use negative because the pointer is at the top (0 degrees) and the segments are laid out clockwise.
+    const finalRotation = currentRotationRef.current + fullRotations + (360 - targetStopAngle);
     
     setRotation(finalRotation);
-    currentRotation.current = finalRotation;
+    currentRotationRef.current = finalRotation;
     
+    // 5. After the animation, show the prize
     setTimeout(() => {
-      setSelectedPrize(prize);
+      setSelectedPrize(winningPrize);
       setIsPrizeModalOpen(true);
       setIsSpinning(false);
       updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
-    }, 8050); 
+    }, 8050); // This duration must match the CSS transition duration
   };
 
   return (
@@ -309,3 +298,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
