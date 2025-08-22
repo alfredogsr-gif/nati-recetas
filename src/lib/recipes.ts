@@ -380,11 +380,18 @@ export const allRecipes: Recipe[] = [
         image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg',
         image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde-1.jpg',
         tags: ['Pollo', 'Tosta', 'Cenas', 'Fácil'],
-        ingredients: ['Pechuga de pollo', 'Pan de barra del panadero de confianza', 'Una lima fresca', 'Ajo', 'Mayonesa para el alioli', 'Rúcula rebelde'],
+        ingredients: [
+            'Pechuga de pollo, la heroína de esta tosta, jugosa y sin complicaciones, lista para darle sabor sin hacer drama.',
+            'Pan de barra del panadero de confianza (y porfa, que no sea ese que venden en la gasolinera, que eso no es pan, es un drama con miga).',
+            'Una lima fresca (la chispa que le pone alegría, esa que te hace pensar en verano y en hacerte un buen gin-tonic, pero hoy no toca).',
+            'Ajo, con garra, pero sin que te haga llorar como si estuvieras en una peli dramática.',
+            'Mayonesa para el alioli con aglio e limonesina salvaje, que es lo que le da el toque ácido y potente que levanta hasta muertos.',
+            'Rúcula rebelde, para ese puntito verde y picante que no puede faltar.'
+        ],
         steps: [
-            'Corta la pechuga de pollo en tiras gruesas, que se note que no estás haciendo un puzzle.',
-            'Corta el pan en rebanadas que aguanten el peso del pollo y el alioli sin que se te venga abajo.',
-            'Prepara tu “aglio e limonesina salvaje”: machaca el ajo bien, mezcla con mayonesa y añade zumo de lima fresca, salpimienta al gusto.',
+            'Corta la pechuga de pollo en tiras gruesas, que se note que no estás haciendo un puzzle. Que se vea bien jugosa y lista para mandar sabor.',
+            'Corta el pan en rebanadas que aguanten el peso del pollo y el alioli sin que se te venga abajo la tosta (que luego no queremos drama en la mesa). Dale un golpe en la sartén o tostadora hasta que crujan y suenen a gloria.',
+            'Prepara tu “aglio e limonesina salvaje”: machaca el ajo bien, mezcla con mayonesa y añade zumo de lima fresca, salpimienta al gusto. Ojo, que no es alioli ñoño, es alioli con garra y frescura.',
             'Unta ese alioli sin miedo sobre el pan tostado. Que sea generoso, que la vida es corta para racionar alioli.',
             'Pon las tiras de pollo encima, sin timidez ni miramientos.',
             'Corona con la rúcula rebelde para el toque picante y fresco que te despierta.',
