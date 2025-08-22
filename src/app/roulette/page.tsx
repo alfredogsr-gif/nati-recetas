@@ -68,7 +68,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [transitionEnabled, setTransitionEnabled] = useState(true);
+  const [transitionDuration, setTransitionDuration] = useState('8s');
   
   const currentRotation = useRef(0);
 
@@ -154,13 +154,14 @@ export default function RoulettePage() {
     if (isSpinning) return;
     
     setIsSpinning(true);
-    setTransitionEnabled(false); 
-
+    
+    // Smooth reset of rotation
+    setTransitionDuration('0.1s');
     const normalizedRotation = currentRotation.current % 360;
     setRotation(normalizedRotation);
-    
+
     setTimeout(() => {
-      setTransitionEnabled(true); 
+      setTransitionDuration('8s');
 
       const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
       const prize = prizePool[newPrizeIndex];
@@ -170,7 +171,7 @@ export default function RoulettePage() {
       const prizeAngle = 360 - (segmentAngle * newPrizeIndex) - (segmentAngle / 2);
       const randomOffsetInSegment = (Math.random() * 0.8 - 0.4) * segmentAngle;
       
-      const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
+      const newRotationValue = normalizedRotation + (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
       currentRotation.current = newRotationValue;
       
       setRotation(newRotationValue);
@@ -180,7 +181,7 @@ export default function RoulettePage() {
         setIsSpinning(false);
         updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
       }, 8000); 
-    }, 50); 
+    }, 100); 
   };
 
   return (
@@ -208,7 +209,7 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transition: transitionEnabled ? 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)' : 'none',
+                transition: `transform ${transitionDuration} cubic-bezier(0.25, 1, 0.5, 1)`,
                 background: conicGradient,
               }}
             >
