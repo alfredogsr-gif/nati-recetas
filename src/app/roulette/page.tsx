@@ -60,6 +60,34 @@ function shuffleArray<T>(array: T[]): T[] {
   return newArray;
 }
 
+const getFixedPrizes = (): Prize[] => {
+    const fixedRecipeIds = [
+        'pollo-caprese-de-supermercado',
+        'tacos-de-carnitas-caseros',
+        'ensalada-cesar-con-pollo-crujiente',
+        'tosta-de-pollo-a-limon',
+        'melomisu',
+        'pan-de-espinacas-esponjoso',
+        'vasitos-yogur-melocoton-asado',
+    ];
+    
+    const recipePrizes = allRecipes
+        .filter(r => fixedRecipeIds.includes(r.id))
+        .map(r => ({ ...r, type: 'recipe' as const }));
+
+    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
+      ? { ...prizeEbooks[0], type: 'ebook' as const } 
+      : undefined;
+
+    let pool: Prize[] = [...recipePrizes];
+    if (ebookPrize) {
+      pool.push(ebookPrize);
+    }
+    
+    return pool;
+}
+
+
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -68,24 +96,16 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [transitionDuration, setTransitionDuration] = useState('8s');
+  
+  // The prize pool is now stateful and shuffled once on mount.
   const [prizePool, setPrizePool] = useState<Prize[]>([]);
   
   const currentRotation = useRef(0);
 
   useEffect(() => {
     // This effect runs once on mount to set the initial prize pool
-    const randomRecipes = shuffleArray(allRecipes).slice(0, 7).map(r => ({ ...r, type: 'recipe' as const }));
-    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
-      ? { ...prizeEbooks[0], type: 'ebook' as const } 
-      : undefined;
-
-    let pool: Prize[] = [...randomRecipes];
-    if (ebookPrize) {
-      pool.push(ebookPrize);
-    }
-    
-    setPrizePool(shuffleArray(pool));
+    const fixedPrizes = getFixedPrizes();
+    setPrizePool(shuffleArray(fixedPrizes));
 
     let storedStats;
     try {
@@ -153,21 +173,17 @@ export default function RoulettePage() {
 
 
   const handleSpin = () => {
-    if (isSpinning) return;
+    if (isSpinning || prizePool.length === 0) return;
     
     setIsSpinning(true);
     
-    // The prize pool is now shuffled, so we just pick an index.
     const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[newPrizeIndex];
     
     const fullRotations = Math.floor(Math.random() * 3) + 5; // 5 to 8 full rotations
     
-    // The target angle points to the middle of the prize segment.
-    // CSS rotation is clockwise, so we need to calculate the angle to stop at.
-    // 0deg is at 3 o'clock. Pointer is at 12 o'clock (270deg or -90deg).
-    // We want segment `newPrizeIndex` to land under the pointer.
     const prizeAngle = newPrizeIndex * segmentAngle + (segmentAngle / 2);
+    // Correct calculation for target angle: 360 (full circle) - prizeAngle (to align with pointer at top)
     const targetAngle = 360 - prizeAngle;
     
     const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8); // Jitter within the segment
@@ -210,7 +226,7 @@ export default function RoulettePage() {
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transition: `transform ${transitionDuration} cubic-bezier(0.25, 1, 0.5, 1)`,
+                transition: `transform 8s cubic-bezier(0.25, 1, 0.5, 1)`,
                 background: conicGradient,
               }}
             >
@@ -298,5 +314,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
