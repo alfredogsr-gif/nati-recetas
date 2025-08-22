@@ -147,11 +147,11 @@ export default function RoulettePage() {
 
     const fullRotations = Math.floor(Math.random() * 3) + 4; 
     const prizeAngle = 360 - (segmentAngle * prizeIndex);
-    const randomOffsetInSegment = Math.random() * (segmentAngle - 10) + 5;
+    const randomOffsetInSegment = Math.random() * (segmentAngle * 0.8) + (segmentAngle * 0.1);
     
-    const newRotation = (360 * fullRotations) + prizeAngle - (segmentAngle/2) - randomOffsetInSegment;
+    const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
     
-    setRotation(prevRotation => prevRotation + newRotation);
+    setRotation(newRotationValue);
 
     setTimeout(() => {
       setSelectedPrize(prize);
@@ -268,5 +268,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
