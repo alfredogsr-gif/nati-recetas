@@ -19,6 +19,7 @@ export interface Recipe {
   href: string;
   dataAiHint?: string;
   publishedAt: string; // ISO 8601 format: YYYY-MM-DD
+  videoUrl?: string;
 }
 
 export const allRecipes: Recipe[] = [
@@ -62,6 +63,40 @@ export const allRecipes: Recipe[] = [
         dataAiHint: "chicken caprese", 
         href: "/recipes/pollo-caprese-de-supermercado",
         publishedAt: '2024-07-01', // Past date, so it won't show as new
+    },
+    {
+        id: 'melomisu',
+        title: "Melomisú™: Tiramisú de melocotón",
+        description: "El clásico italiano con un giro veraniego. Fresquito, individual y con un flow que te conquistará.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/tiramisu-de-melocoton-con-almibar-un-giro-refrescante-2.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "250 g de queso mascarpone",
+            "50 g de azúcar (puedes ajustar al gusto)",
+            "200 ml de zumo de melocotón (o almíbar ligero)",
+            "50 ml de licor Amaretto (opcional)",
+            "1 paquete de bizcochos de soletilla",
+            "2 melocotones maduros (o en almíbar)",
+            "1 cucharada de zumo de limón",
+            "Azúcar glas o cacao en polvo para decorar",
+            "Menta fresca para decorar (opcional)"
+        ],
+        steps: [
+            "Prepara los melocotones: Pela y corta los melocotones en dados. Mézclalos con zumo de limón y una cucharada de azúcar. Deja macerar 15 minutos.",
+            "Prepara la crema: Bate el mascarpone con 50g de azúcar hasta que quede una crema suave.",
+            "Prepara el líquido: Mezcla el zumo de melocotón con el Amaretto (si lo usas).",
+            "Monta los vasitos: Moja los bizcochos en el zumo y pon una capa en el fondo. Cubre con crema de mascarpone. Añade una capa de melocotones.",
+            "Repite las capas: bizcochos, crema y melocotones.",
+            "Refrigera: Tapa y enfría al menos 4 horas en la nevera.",
+            "Decora y sirve: Antes de servir, espolvorea con azúcar glas o cacao y decora con menta."
+        ],
+        prepTime: "25 min + 4h de frío",
+        difficulty: "Fácil",
+        servings: "4-6 vasitos",
+        href: "/recipes/melomisu",
+        dataAiHint: "peach tiramisu",
+        publishedAt: '2024-07-28',
+        videoUrl: "https://youtu.be/8rbw6KwMzZ8"
     },
     {
         id: 'tarta-de-queso-la-vina',
