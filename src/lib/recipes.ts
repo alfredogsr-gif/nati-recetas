@@ -24,6 +24,84 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'pan-de-espinacas-esponjoso',
+        title: "Pan de Espinacas Esponjoso",
+        description: "Un pan original y delicioso con un color vibrante y textura esponjosa. Perfecto para un brunch, acompañar tus comidas o simplemente disfrutar de un bocado diferente y nutritivo.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_rgz6strgz6strgz6.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_vz446gvz446gvz44.jpg",
+        tags: ["Panes", "Vegano", "Fácil"],
+        ingredients: [
+            "400 g de harina de fuerza",
+            "150 g de espinacas frescas",
+            "10 g de levadura fresca (o 3.5 g de seca)",
+            "200 ml de agua tibia",
+            "1 cucharadita de sal",
+            "1 cucharadita de azúcar",
+            "30 ml de aceite de oliva virgen extra",
+            "Opcional: Semillas de sésamo o chía"
+        ],
+        steps: [
+            "Escalda y tritura las espinacas hasta obtener un puré fino. Escúrrelas muy bien.",
+            "Activa la levadura en agua tibia con azúcar durante 5-10 minutos.",
+            "En un bol, mezcla harina y sal. Añade la levadura, el puré de espinacas y el aceite. Amasa 10-15 min hasta que esté elástica.",
+            "Forma una bola, ponla en un bol aceitado, tapa y deja levar 1 hora o hasta que duplique su tamaño.",
+            "Desgasifica la masa, dale forma y colócala en un molde o bandeja.",
+            "Cubre y deja levar otros 30-45 minutos.",
+            "Precalienta el horno a 200°C. Pincela con agua y espolvorea semillas (opcional).",
+            "Hornea 25-35 minutos. Deja enfriar completamente sobre una rejilla."
+        ],
+        accompanimentSuggestions: [
+            { text: "Tostadas con aceite y tomate", href: "#" },
+            { text: "Sandwiches con hummus o aguacate", href: "#" },
+            { text: "Para mojar en sopas o cremas", href: "#" },
+            { text: "Con huevos revueltos o salmón ahumado", href: "#" }
+        ],
+        prepTime: "2.5h",
+        difficulty: "Media",
+        servings: "1 pan",
+        href: "/recipes/pan-de-espinacas-esponjoso",
+        dataAiHint: "spinach bread",
+        publishedAt: "2025-06-16"
+    },
+    {
+        id: 'zumo-verde-refrescante-menta-lima',
+        title: "Zumo Verde Refrescante con Menta y Lima",
+        description: "Dale un toque fresco y cítrico a tu zumo verde matutino. Esta deliciosa variación incorpora menta refrescante y un toque de lima para una experiencia revitalizante y llena de sabor. ¡Una manera diferente y deliciosa de obtener tus dosis diarias de vitaminas y energía!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras-2.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras.jpeg",
+        tags: ["Desayunos", "Bebidas", "Saludable", "Vegano"],
+        ingredients: [
+            "60 g de espinacas frescas",
+            "1/2 manzana verde mediana",
+            "2 tallos de apio medianos",
+            "1/2 lima (pelada, sin la parte blanca)",
+            "5-6 hojas de menta fresca",
+            "1 cucharadita de semillas de chía (opcional)",
+            "50-100 ml de agua de coco (opcional)"
+        ],
+        steps: [
+            "Lava cuidadosamente todos los ingredientes.",
+            "Corta la manzana y el apio en trozos más pequeños.",
+            "Pela la lima, retirando la parte blanca.",
+            "Introduce las espinacas, la manzana, el apio, la lima y las hojas de menta en la licuadora.",
+            "Si lo deseas, añade las semillas de chía y el agua de coco.",
+            "Licua hasta obtener una consistencia suave. Si es necesario, añade un poco de agua filtrada.",
+            "Prueba y ajusta el sabor añadiendo un poco más de lima o menta si lo prefieres.",
+            "Sirve inmediatamente para disfrutar de su frescura."
+        ],
+        accompanimentSuggestions: [
+            { text: "Unas almendras o nueces", href: "#" },
+            { text: "Un yogur natural", href: "#" },
+            { text: "Unas rodajas de naranja", href: "#" }
+        ],
+        prepTime: "10 min",
+        difficulty: "Muy fácil",
+        servings: "1-2 personas",
+        href: "/recipes/zumo-verde-refrescante-menta-lima",
+        dataAiHint: "green juice mint lime",
+        publishedAt: "2025-05-01"
+    },
+    {
         id: 'trenza-de-frutas-y-queso-crema',
         title: "Trenza de Frutas y Queso Crema: Delicia de Hojaldre Fresca y Colorida",
         description: "Una exquisita trenza de hojaldre rellena de una suave y dulce crema de queso y una variedad de frutas frescas y jugosas, como fresas, kiwis y arándanos, que añaden un toque vibrante y lleno de sabor. Ideal para desayunos, meriendas o como postre ligero.",
@@ -68,159 +146,111 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-04-30"
     },
     {
-        id: 'zumo-verde-refrescante-menta-lima',
-        title: "Zumo Verde Refrescante con Menta y Lima",
-        description: "Dale un toque fresco y cítrico a tu zumo verde matutino. Esta deliciosa variación incorpora menta refrescante y un toque de lima para una experiencia revitalizante y llena de sabor. ¡Una manera diferente y deliciosa de obtener tus dosis diarias de vitaminas y energía!",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras-2.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/zumo-verde-refrescante-con-menta-y-lima-by-nati-recetas-caseras.jpeg",
-        tags: ["Desayunos", "Bebidas", "Saludable", "Vegano"],
+        id: 'mandarinas-en-almibar',
+        title: "Conserva Mandarinas en Almíbar: Receta Fácil",
+        description: "Una forma maravillosa de conservar esta fruta cítrica, permitiéndonos disfrutar de su dulzura y frescura en cualquier momento del año. Perfectas para postres, acompañamientos o simplemente como un bocado dulce y natural.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_5awsm45awsm45aws-1.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_a3b2ija3b2ija3b2.jpeg",
+        tags: ["Conservas", "Postres", "Fruta", "Mandarina"],
         ingredients: [
-            "60 g de espinacas frescas",
-            "1/2 manzana verde mediana",
-            "2 tallos de apio medianos",
-            "1/2 lima (pelada, sin la parte blanca)",
-            "5-6 hojas de menta fresca",
-            "1 cucharadita de semillas de chía (opcional)",
-            "50-100 ml de agua de coco (opcional)"
+            "1 kg de mandarinas firmes y frescas",
+            "500 g de azúcar",
+            "500 ml de agua",
+            "El zumo de medio limón",
+            "Opcional: 1 rama de canela, unos clavos de olor o un trozo de piel de limón"
         ],
         steps: [
-            "Lava cuidadosamente todos los ingredientes.",
-            "Corta la manzana y el apio en trozos más pequeños.",
-            "Pela la lima, retirando la parte blanca.",
-            "Introduce las espinacas, la manzana, el apio, la lima y las hojas de menta en la licuadora.",
-            "Si lo deseas, añade las semillas de chía y el agua de coco.",
-            "Licua hasta obtener una consistencia suave. Si es necesario, añade un poco de agua filtrada.",
-            "Prueba y ajusta el sabor añadiendo un poco más de lima o menta si lo prefieres.",
-            "Sirve inmediatamente para disfrutar de su frescura."
+            "Prepara las mandarinas: Lávalas y pélalas, retirando la membrana blanca. Puedes separarlas en gajos.",
+            "Prepara el almíbar: En una olla grande, hierve el agua y el azúcar hasta que se disuelva.",
+            "Añade el zumo de limón y los aromatizantes (si los usas).",
+            "Cuece las mandarinas: Añade las mandarinas al almíbar y cocina a fuego bajo 20-30 minutos, hasta que estén tiernas pero mantengan su forma.",
+            "Enfriar en el almíbar: Deja que las mandarinas se enfríen completamente dentro del almíbar.",
+            "Envasar: Introduce las mandarinas en tarros esterilizados y cúbrelas con el almíbar.",
+            "Sella los tarros: Limpia los bordes, cierra herméticamente y, si quieres, procesa al baño María para mayor duración."
         ],
-        accompanimentSuggestions: [
-            { text: "Unas almendras o nueces", href: "#" },
-            { text: "Un yogur natural", href: "#" },
-            { text: "Unas rodajas de naranja", href: "#" }
+        natiTip: "Son ideales para enriquecer yogures, helados o incluso como relleno de tartas.",
+        variations: [
+            "Acompañamiento para helados, yogures, tartas, bizcochos.",
+            "Sobre tostadas, con queso fresco o en un bowl de granola.",
+            "El almíbar puede utilizarse para endulzar cócteles.",
+            "Con carnes asadas (cerdo, pato) para un contraste agridulce.",
+            "Rellenos de pasteles y tartaletas."
         ],
-        prepTime: "10 min",
-        difficulty: "Muy fácil",
-        servings: "1-2 personas",
-        href: "/recipes/zumo-verde-refrescante-menta-lima",
-        dataAiHint: "green juice mint lime",
-        publishedAt: "2025-05-01"
-    },
-    {
-        id: 'pan-de-espinacas-esponjoso',
-        title: "Pan de Espinacas Esponjoso",
-        description: "Un pan original y delicioso con un color vibrante y textura esponjosa. Perfecto para un brunch, acompañar tus comidas o simplemente disfrutar de un bocado diferente y nutritivo.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_rgz6strgz6strgz6.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_vz446gvz446gvz44.jpg",
-        tags: ["Panes", "Vegano", "Fácil"],
-        ingredients: [
-            "400 g de harina de fuerza",
-            "150 g de espinacas frescas",
-            "10 g de levadura fresca (o 3.5 g de seca)",
-            "200 ml de agua tibia",
-            "1 cucharadita de sal",
-            "1 cucharadita de azúcar",
-            "30 ml de aceite de oliva virgen extra",
-            "Opcional: Semillas de sésamo o chía"
-        ],
-        steps: [
-            "Escalda y tritura las espinacas hasta obtener un puré fino. Escúrrelas muy bien.",
-            "Activa la levadura en agua tibia con azúcar durante 5-10 minutos.",
-            "En un bol, mezcla harina y sal. Añade la levadura, el puré de espinacas y el aceite. Amasa 10-15 min hasta que esté elástica.",
-            "Forma una bola, ponla en un bol aceitado, tapa y deja levar 1 hora o hasta que duplique su tamaño.",
-            "Desgasifica la masa, dale forma y colócala en un molde o bandeja.",
-            "Cubre y deja levar otros 30-45 minutos.",
-            "Precalienta el horno a 200°C. Pincela con agua y espolvorea semillas (opcional).",
-            "Hornea 25-35 minutos. Deja enfriar completamente sobre una rejilla."
-        ],
-        accompanimentSuggestions: [
-            { text: "Tostadas con aceite y tomate", href: "#" },
-            { text: "Sandwiches con hummus o aguacate", href: "#" },
-            { text: "Para mojar en sopas o cremas", href: "#" },
-            { text: "Con huevos revueltos o salmón ahumado", href: "#" }
-        ],
-        prepTime: "2.5h",
-        difficulty: "Media",
-        servings: "1 pan",
-        href: "/recipes/pan-de-espinacas-esponjoso",
-        dataAiHint: "spinach bread",
-        publishedAt: "2025-06-16"
-    },
-    {
-        id: 'pan-rustico-arandanos-pistachos',
-        title: "Pan Rústico con Arándanos y Pistachos: Receta Fácil",
-        description: "Deleita tus sentidos con este pan rústico, una combinación exquisita de la dulzura jugosa de los arándanos y el toque crujiente y ligeramente salado de los pistachos. Su miga tierna y su corteza dorada lo convierten en el acompañamiento perfecto para tus desayunos, meriendas o incluso como un regalo horneado con cariño.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_lopcgolopcgolopc.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_kw3qcukw3qcukw3q.jpeg",
-        tags: ["Panes", "Fácil", "Arándanos", "Pistachos"],
-        ingredients: [
-            "300 g de harina de trigo de fuerza",
-            "7 g de levadura seca de panadero",
-            "1 cucharadita de sal",
-            "200 ml de agua tibia (aproximadamente 30-35°C)",
-            "50 g de arándanos frescos o congelados (si son congelados, no los descongeles)",
-            "50 g de pistachos pelados y ligeramente picados",
-            "1 cucharada de aceite de oliva virgen extra (para engrasar)"
-        ],
-        steps: [
-            "Activar la levadura: En un bol pequeño, disuelve la levadura seca en el agua tibia con una pizca de azúcar. Deja reposar durante 5-10 minutos hasta que se forme una espuma en la superficie.",
-            "Mezclar los ingredientes secos: En un bol grande, mezcla la harina de trigo y la sal.",
-            "Incorporar los líquidos: Vierte la mezcla de levadura activada en el bol con la harina y mezcla hasta que no queden restos de harina seca.",
-            "Añadir los frutos: Incorpora los arándanos y los pistachos picados a la masa, mezclando suavemente para distribuirlos.",
-            "Primer levado: Cubre el bol y deja reposar en un lugar cálido durante 1-1.5 horas, o hasta que haya duplicado su tamaño.",
-            "Dar forma al pan: Vuelca la masa en una superficie enharinada y dale forma redonda o alargada.",
-            "Segundo levado: Coloca la masa en una olla de hierro engrasada o en una bandeja de horno. Cubre y deja reposar durante 30-45 minutos.",
-            "Hornear: Precalienta el horno a 220°C. Si usas olla, hornea 30 min tapado y 15-20 min destapado. Si usas bandeja, hornea 30-35 min. El pan debe estar dorado y sonar hueco.",
-            "Enfriar: Deja enfriar completamente sobre una rejilla antes de cortarlo."
-        ],
-        accompanimentSuggestions: [
-            { text: "Mantequilla simple o aromatizada", href: "#" },
-            { text: "Queso crema", href: "#" },
-            { text: "Mermelada de frutos rojos", href: "#" }
-        ],
-        prepTime: "2.5h",
+        prepTime: "50 min",
         difficulty: "Fácil",
-        servings: "1 pan",
-        href: "/recipes/pan-rustico-arandanos-pistachos",
-        dataAiHint: "cranberry pistachio bread",
-        publishedAt: "2025-05-03"
+        servings: "2-3 tarros",
+        href: "/recipes/mandarinas-en-almibar",
+        dataAiHint: "candied tangerines",
+        publishedAt: "2025-04-20"
     },
     {
-        id: 'pan-de-semillas-miel-frutos-secos',
-        title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
-        quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
-        description: "Este pan es perfecto para cortar en rebanadas, tostarlo y acompañarlo con dulce o salado. Lleva pipas, anacardos, lino y un toque de miel que lo hace suave, jugoso y lleno de energía. Ideal para desayunar, merendar o presumir de pan en redes. 🥰",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2020/02/dsc03241-2.jpg",
-        tags: ["Panes", "Fácil", "Semillas"],
+        id: 'compota-de-manzana-aromatica',
+        title: "Compota de Manzana: Receta Irresistible y Aromática",
+        description: "Una compota reconfortante y aromática, perfecta para desayunos, postres o como acompañamiento de platos salados. La combinación de manzanas dulces con especias cálidas crea un sabor irresistible.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_ts6b46ts6b46ts6b.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_2f2ztw2f2ztw2f2z.jpg",
+        tags: ["Conservas", "Postres", "Fácil", "Vegano"],
         ingredients: [
-            "25 g de levadura fresca",
-            "275 ml de leche de avena tibia",
-            "500 g de harina de trigo (puedes usar integral o mezcla)",
-            "1 cucharadita de sal",
-            "50 g de anacardos picados",
-            "25 g de semillas de lino",
-            "50 g de pipas de calabaza + extra para decorar",
-            "3 cucharadas de miel",
-            "3 cucharaditas de aceite de oliva virgen extra",
-            "1 huevo (para pincelar)"
+            "1 kg de manzanas (preferiblemente variedades dulces y jugosas)",
+            "1/2 taza de agua",
+            "1/2 taza de panela (o azúcar moreno)",
+            "1 cucharadita de canela en polvo",
+            "1/2 cucharadita de cardamomo molido",
+            "2 anís estrellados"
         ],
         steps: [
-            "Activa la levadura: disuélvela en la leche de avena tibia con una pizca de azúcar si quieres. Deja reposar 10 minutos hasta que haga espumita.",
-            "En un bol grande (o en la amasadora), mezcla la harina con la sal. Añade las semillas y frutos secos: lino, pipas y anacardos.",
-            "Agrega la mezcla de levadura activada, el aceite de oliva y la miel. Amasa hasta conseguir una masa homogénea y elástica (unos 10-15 minutos en máquina, algo más a mano).",
-            "Unta un bol limpio con un poco de aceite. Mete la masa, cúbrela con papel film y deja levar hasta que doble su tamaño (aprox. 1 hora, según la temperatura ambiente).",
-            "Enharina un poco la mesa, vuelca la masa, aplánala suavemente y forma un rulo.",
-            "Coloca el rulo en un molde de 27 x 11 x 7 cm previamente engrasado. Tápalo con un trapo bonito y deja que leve de nuevo unos 30-40 minutos.",
-            "Cuando haya subido, pincela con huevo batido y decora con pipas de calabaza por encima.",
-            "Hornea a 180 ºC con calor arriba y abajo durante 30 minutos, o hasta que al pinchar con un palillo salga limpio.",
-            "Deja enfriar sobre una rejilla. Corta en rebanadas y congélalo perfectamente, porque este pan aguanta como un campeón y se descongela suave."
+            "Preparar las manzanas: Lava, pela y descorazona las manzanas. Córtalas en trozos medianos.",
+            "Cocinar las manzanas: Coloca las manzanas en una olla grande junto con el agua. Cocina a fuego medio-bajo hasta que las manzanas comiencen a ablandarse, aproximadamente 10 minutos.",
+            "Añadir especias y panela: Agrega la panela, la canela, el cardamomo y el anís estrellado. Remueve bien para combinar todos los ingredientes.",
+            "Cocinar a fuego lento: Reduce el fuego a bajo y cocina a fuego lento durante 20-30 minutos, o hasta que las manzanas estén muy tiernas y la compota haya espesado. Remueve ocasionalmente para evitar que se pegue.",
+            "Triturar (opcional): Si prefieres una compota más suave, puedes triturarla con una batidora de mano o un procesador de alimentos.",
+            "Retirar el anís estrellado: Retira los anís estrellados antes de servir.",
+            "Servir: Sirve la compota caliente o fría."
         ],
-        natiTip: "¿Quieres que el pan te quede más jugoso aún? Después de hornear, tápalo con un trapo limpio mientras enfría. Así retiene la humedad y la corteza queda tiernita. Y si lo tuestas al día siguiente… se convierte en desayuno celestial.",
-        prepTime: "2h",
+        variations: [
+            "Puedes añadir otras especias, como clavo de olor o nuez moscada.",
+            "Si no tienes panela, puedes usar azúcar blanco o miel.",
+            "Para una compota más cremosa, puedes añadir una cucharada de mantequilla al final de la cocción."
+        ],
+        accompanimentSuggestions: [
+            { text: "Yogur o helado", href: "#" },
+            { text: "Pan tostado o galletas", href: "#" },
+            { text: "Avena o granola", href: "#" },
+            { text: "Carnes asadas, especialmente cerdo o pollo", href: "#" }
+        ],
+        prepTime: "45 min",
         difficulty: "Fácil",
-        href: "/recipes/pan-de-semillas-miel-frutos-secos",
-        dataAiHint: "seed bread honey",
-        publishedAt: "2025-06-18",
-        videoUrl: "https://youtu.be/pejF9LKqyCk"
+        href: "/recipes/compota-de-manzana-aromatica",
+        dataAiHint: "apple compote",
+        publishedAt: "2025-03-30"
+    },
+    {
+        id: 'mermelada-pimientos-rojos-asados',
+        title: "Mermelada de Pimientos Rojos Asados: Receta Fácil y Sabrosa",
+        description: "Esta mermelada combina la dulzura natural de los pimientos rojos asados con el toque agridulce y complejo del vinagre balsámico, creando una explosión de sabor. Perfecta para acompañar quesos, carnes, patés o para dar un toque gourmet a tus tostadas.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_4t7d8p4t7d8p4t7d.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_n3npidn3npidn3np.jpeg",
+        tags: ["Conservas", "Pimientos", "Aperitivos", "Vegano"],
+        ingredients: [
+            "750 g de pimientos rojos",
+            "250 g de azúcar moreno",
+            "100 ml de vinagre balsámico de buena calidad",
+            "El zumo de 1/2 limón",
+            "Una pizca de sal",
+            "Opcional: 1 guindilla pequeña sin semillas picada finamente"
+        ],
+        steps: [
+            "Asar los pimientos en el horno a 200°C hasta que la piel esté ennegrecida.",
+            "Una vez fríos, pelar, despepitar y cortar en tiras.",
+            "En una olla, combinar los pimientos, azúcar moreno, vinagre balsámico, zumo de limón y sal (y guindilla si se usa).",
+            "Llevar a ebullición, luego reducir a fuego lento y cocinar 30-40 minutos, removiendo con frecuencia, hasta que espese.",
+            "Envasar en caliente en tarros esterilizados."
+        ],
+        natiTip: "Pruébala con huevos fritos, en hamburguesas gourmet o como base para salsas agridulces. ¡Es increíblemente versátil!",
+        servings: "2-3 tarros medianos",
+        href: "/recipes/mermelada-pimientos-rojos-asados",
+        dataAiHint: "red pepper jam",
+        publishedAt: "2025-04-21"
     },
     {
         id: 'mini-volcanes-espinacas-huevo',
@@ -264,32 +294,43 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-04-16"
     },
     {
-        id: 'mermelada-pimientos-rojos-asados',
-        title: "Mermelada de Pimientos Rojos Asados: Receta Fácil y Sabrosa",
-        description: "Esta mermelada combina la dulzura natural de los pimientos rojos asados con el toque agridulce y complejo del vinagre balsámico, creando una explosión de sabor. Perfecta para acompañar quesos, carnes, patés o para dar un toque gourmet a tus tostadas.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_4t7d8p4t7d8p4t7d.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_n3npidn3npidn3np.jpeg",
-        tags: ["Conservas", "Pimientos", "Aperitivos", "Vegano"],
+        id: 'pan-rustico-arandanos-pistachos',
+        title: "Pan Rústico con Arándanos y Pistachos: Receta Fácil",
+        description: "Deleita tus sentidos con este pan rústico, una combinación exquisita de la dulzura jugosa de los arándanos y el toque crujiente y ligeramente salado de los pistachos. Su miga tierna y su corteza dorada lo convierten en el acompañamiento perfecto para tus desayunos, meriendas o incluso como un regalo horneado con cariño.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_lopcgolopcgolopc.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_kw3qcukw3qcukw3q.jpeg",
+        tags: ["Panes", "Fácil", "Arándanos", "Pistachos"],
         ingredients: [
-            "750 g de pimientos rojos",
-            "250 g de azúcar moreno",
-            "100 ml de vinagre balsámico de buena calidad",
-            "El zumo de 1/2 limón",
-            "Una pizca de sal",
-            "Opcional: 1 guindilla pequeña sin semillas picada finamente"
+            "300 g de harina de trigo de fuerza",
+            "7 g de levadura seca de panadero",
+            "1 cucharadita de sal",
+            "200 ml de agua tibia (aproximadamente 30-35°C)",
+            "50 g de arándanos frescos o congelados (si son congelados, no los descongeles)",
+            "50 g de pistachos pelados y ligeramente picados",
+            "1 cucharada de aceite de oliva virgen extra (para engrasar)"
         ],
         steps: [
-            "Asar los pimientos en el horno a 200°C hasta que la piel esté ennegrecida.",
-            "Una vez fríos, pelar, despepitar y cortar en tiras.",
-            "En una olla, combinar los pimientos, azúcar moreno, vinagre balsámico, zumo de limón y sal (y guindilla si se usa).",
-            "Llevar a ebullición, luego reducir a fuego lento y cocinar 30-40 minutos, removiendo con frecuencia, hasta que espese.",
-            "Envasar en caliente en tarros esterilizados."
+            "Activar la levadura: En un bol pequeño, disuelve la levadura seca en el agua tibia con una pizca de azúcar. Deja reposar durante 5-10 minutos hasta que se forme una espuma en la superficie.",
+            "Mezclar los ingredientes secos: En un bol grande, mezcla la harina de trigo y la sal.",
+            "Incorporar los líquidos: Vierte la mezcla de levadura activada en el bol con la harina y mezcla hasta que no queden restos de harina seca.",
+            "Añadir los frutos: Incorpora los arándanos y los pistachos picados a la masa, mezclando suavemente para distribuirlos.",
+            "Primer levado: Cubre el bol y deja reposar en un lugar cálido durante 1-1.5 horas, o hasta que haya duplicado su tamaño.",
+            "Dar forma al pan: Vuelca la masa en una superficie enharinada y dale forma redonda o alargada.",
+            "Segundo levado: Coloca la masa en una olla de hierro engrasada o en una bandeja de horno. Cubre y deja reposar durante 30-45 minutos.",
+            "Hornear: Precalienta el horno a 220°C. Si usas olla, hornea 30 min tapado y 15-20 min destapado. Si usas bandeja, hornea 30-35 min. El pan debe estar dorado y sonar hueco.",
+            "Enfriar: Deja enfriar completamente sobre una rejilla antes de cortarlo."
         ],
-        natiTip: "Pruébala con huevos fritos, en hamburguesas gourmet o como base para salsas agridulces. ¡Es increíblemente versátil!",
-        servings: "2-3 tarros medianos",
-        href: "/recipes/mermelada-pimientos-rojos-asados",
-        dataAiHint: "red pepper jam",
-        publishedAt: "2025-04-21"
+        accompanimentSuggestions: [
+            { text: "Mantequilla simple o aromatizada", href: "#" },
+            { text: "Queso crema", href: "#" },
+            { text: "Mermelada de frutos rojos", href: "#" }
+        ],
+        prepTime: "2.5h",
+        difficulty: "Fácil",
+        servings: "1 pan",
+        href: "/recipes/pan-rustico-arandanos-pistachos",
+        dataAiHint: "cranberry pistachio bread",
+        publishedAt: "2025-05-03"
     },
     {
         id: 'panecillos-rubi-remolacha',
@@ -555,7 +596,10 @@ export const allRecipes: Recipe[] = [
             "Monta el Espectáculo: Coloca dos tortillas fritas en cada plato. Cubre generosamente cada tortilla con la salsa picante. Con cuidado, coloca un huevo frito encima de cada tortilla. Ahora viene la fiesta: esparce el aguacate, el queso, el cilantro. Si usas frijoles, ponlos también. Termina con un chorrito de crema agria (o yogur) y un gajo de lima al lado para exprimir justo antes de hincarle el diente."
         ],
         natiTip: "¡Personaliza el picante! Si te gusta el fuego infernal, no quites las semillas al jalapeño o añade un poco de guindilla en polvo. Si eres más suave, usa pimiento rojo en lugar de jalapeño. ¡Añade proteína extra! Un poco de chorizo picante frito, carne picada especiada o incluso unas tiras de pollo a la plancha pueden convertirlo en un plato único. ¡Queso al poder! Prueba con queso Cotija (si lo encuentras), Monterey Jack, o cualquier queso que se derrita bien y le dé un toque cremoso.",
-        variations: [],
+        variations: [
+            "¡Añade proteína extra! Un poco de chorizo picante frito, carne picada especiada o incluso unas tiras de pollo a la plancha pueden convertirlo en un plato único.",
+            "¡Queso al poder! Prueba con queso Cotija (si lo encuentras), Monterey Jack, o cualquier queso que se derrita bien y le dé un toque cremoso."
+        ],
         servings: "2 personas",
         href: "/recipes/huevos-rancheros-a-tu-bola",
         dataAiHint: "huevos rancheros breakfast",
@@ -653,7 +697,7 @@ export const allRecipes: Recipe[] = [
             "Para la vinagreta:",
             "1 cucharada de mostaza antigua",
             "1 cucharada de miel",
-            "2 cucharadas de vinagre de manzana",
+            "2 cucharadas de vinagre de manzana o Jerez",
             "3 cucharadas de aceite de oliva virgen extra",
             "Sal y pimienta al gusto"
         ],
@@ -1187,10 +1231,50 @@ export const allRecipes: Recipe[] = [
         href: '/recipes/brownies-de-aguacate',
         dataAiHint: "avocado brownies",
         publishedAt: '2024-06-10'
+    },
+    {
+        id: 'pan-de-semillas-miel-frutos-secos',
+        title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
+        quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
+        description: "Este pan es perfecto para cortar en rebanadas, tostarlo y acompañarlo con dulce o salado. Lleva pipas, anacardos, lino y un toque de miel que lo hace suave, jugoso y lleno de energía. Ideal para desayunar, merendar o presumir de pan en redes. 🥰",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2020/02/dsc03241-2.jpg",
+        tags: ["Panes", "Fácil", "Semillas"],
+        ingredients: [
+            "25 g de levadura fresca",
+            "275 ml de leche de avena tibia",
+            "500 g de harina de trigo (puedes usar integral o mezcla)",
+            "1 cucharadita de sal",
+            "50 g de anacardos picados",
+            "25 g de semillas de lino",
+            "50 g de pipas de calabaza + extra para decorar",
+            "3 cucharadas de miel",
+            "3 cucharaditas de aceite de oliva virgen extra",
+            "1 huevo (para pincelar)"
+        ],
+        steps: [
+            "Activa la levadura: disuélvela en la leche de avena tibia con una pizca de azúcar si quieres. Deja reposar 10 minutos hasta que haga espumita.",
+            "En un bol grande (o en la amasadora), mezcla la harina con la sal. Añade las semillas y frutos secos: lino, pipas y anacardos.",
+            "Agrega la mezcla de levadura activada, el aceite de oliva y la miel. Amasa hasta conseguir una masa homogénea y elástica (unos 10-15 minutos en máquina, algo más a mano).",
+            "Unta un bol limpio con un poco de aceite. Mete la masa, cúbrela con papel film y deja levar hasta que doble su tamaño (aprox. 1 hora, según la temperatura ambiente).",
+            "Enharina un poco la mesa, vuelca la masa, aplánala suavemente y forma un rulo.",
+            "Coloca el rulo en un molde de 27 x 11 x 7 cm previamente engrasado. Tápalo con un trapo bonito y deja que leve de nuevo unos 30-40 minutos.",
+            "Cuando haya subido, pincela con huevo batido y decora con pipas de calabaza por encima.",
+            "Hornea a 180 ºC con calor arriba y abajo durante 30 minutos, o hasta que al pinchar con un palillo salga limpio.",
+            "Deja enfriar sobre una rejilla. Corta en rebanadas y congélalo perfectamente, porque este pan aguanta como un campeón y se descongela suave."
+        ],
+        natiTip: "¿Quieres que el pan te quede más jugoso aún? Después de hornear, tápalo con un trapo limpio mientras enfría. Así retiene la humedad y la corteza queda tiernita. Y si lo tuestas al día siguiente… se convierte en desayuno celestial.",
+        prepTime: "2h",
+        difficulty: "Fácil",
+        href: "/recipes/pan-de-semillas-miel-frutos-secos",
+        dataAiHint: "seed bread honey",
+        publishedAt: "2025-06-18",
+        videoUrl: "https://youtu.be/pejF9LKqyCk"
     }
 ];
 
     
+
+
 
 
 
