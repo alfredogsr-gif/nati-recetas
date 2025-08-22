@@ -51,20 +51,30 @@ const rouletteDescriptions = [
 ];
 
 const getPrizes = (): Prize[] => {
-    // Shuffle all recipes and take the first 7
-    const shuffledRecipes = [...allRecipes].sort(() => 0.5 - Math.random());
-    const randomRecipes = shuffledRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' as const }));
+    // Use a fixed list of recipes to ensure consistency and avoid sync issues.
+    const fixedRecipeIds = [
+        'pollo-caprese-de-supermercado',
+        'tacos-de-carnitas-caseros',
+        'ensalada-cesar-con-pollo-crujiente',
+        'melomisu',
+        'tosta-de-pollo-a-limon',
+        'peras-asadas-queso-azul',
+        'vasitos-yogur-melocoton-asado'
+    ];
+    
+    const fixedRecipes = fixedRecipeIds
+        .map(id => allRecipes.find(r => r.id === id))
+        .filter((r): r is Recipe => !!r) // Filter out any undefined recipes
+        .map(r => ({ ...r, type: 'recipe' as const }));
 
-    // Get the fixed ebook prize
     const ebookPrize = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' as const } : undefined;
 
-    const prizes: Prize[] = [...randomRecipes];
+    const prizes: Prize[] = [...fixedRecipes];
     if (ebookPrize) {
-        // Add ebook and shuffle the final pool so the ebook position is random
         prizes.push(ebookPrize);
-        return prizes.sort(() => 0.5 - Math.random());
     }
     
+    // Do NOT shuffle the prizes. The order must be consistent.
     return prizes;
 };
 
@@ -77,14 +87,12 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   
-  // Store the prize pool in state to keep it consistent for the entire session
   const [prizePool, setPrizePool] = useState<Prize[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const currentRotation = useRef(0);
 
   useEffect(() => {
-    // Generate prizes only once on component mount
     setPrizePool(getPrizes());
 
     let storedStats;
@@ -161,21 +169,16 @@ export default function RoulettePage() {
     const winningPrize = prizePool[winningPrizeIndex];
     
     const fullRotations = 5 * 360;
-    // The stop angle should point to the middle of the winning segment
     const stopAngle = winningPrizeIndex * segmentAngle;
     const targetRotation = fullRotations + (360 - stopAngle);
 
     const finalRotation = currentRotation.current + targetRotation;
 
     if (rouletteRef.current) {
-        // Reset animation for a clean start
         rouletteRef.current.style.transition = 'none';
         rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`;
-        
-        // Force a reflow to apply the reset
         rouletteRef.current.offsetHeight; 
         
-        // Apply the new spin animation
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
@@ -222,11 +225,11 @@ export default function RoulettePage() {
                 <div
                   key={prize.id}
                   className="absolute top-0 left-0 w-full h-full flex justify-center"
-                  style={{ transform: `rotate(${index * segmentAngle}deg)` }}
+                  style={{ transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)` }}
                 >
                   <div 
                     className="absolute top-0 w-full h-1/2 flex justify-center pt-5"
-                    style={{ transform: 'translateX(0)'}}
+                    style={{ transform: `rotate(${-(index * segmentAngle + segmentAngle / 2)}deg)`}}
                     >
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
@@ -305,5 +308,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
