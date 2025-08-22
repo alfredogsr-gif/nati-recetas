@@ -36,7 +36,7 @@ export function RoulettePromo() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
 
   useEffect(() => {
-     let storedStats;
+    let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
     } catch (e) {
@@ -44,26 +44,30 @@ export function RoulettePromo() {
     }
 
     const now = Date.now();
-    const oneDay = 24 * 60 * 60 * 1000;
+    
+    let currentSpins = storedStats.spins || 0;
+    let currentPrizes = storedStats.prizes || 0;
+    let currentVisits = storedStats.visits || 0;
 
-    if (storedStats.timestamp && (now - storedStats.timestamp < oneDay)) {
-        // Less than a day, increment slowly based on time passed
+    if (storedStats.timestamp) {
         const hoursPassed = (now - storedStats.timestamp) / (1000 * 60 * 60);
-        storedStats.spins += Math.floor(Math.random() * 5 * hoursPassed);
-        storedStats.prizes += Math.floor(Math.random() * 1 * hoursPassed);
-        storedStats.visits += Math.floor(Math.random() * 10 * hoursPassed);
-        setStats(storedStats);
+        currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
+        currentPrizes += Math.floor(Math.random() * 1 * hoursPassed);
+        currentVisits += Math.floor(Math.random() * 10 * hoursPassed);
     } else {
-        // First visit or more than a day ago, generate new base stats
-        const newStats = {
-            spins: 1400 + Math.floor(Math.random() * 200),
-            prizes: 150 + Math.floor(Math.random() * 50),
-            visits: 8000 + Math.floor(Math.random() * 1000),
-            timestamp: now,
-        };
-        setStats(newStats);
-        localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+        currentSpins = 1400 + Math.floor(Math.random() * 200);
+        currentPrizes = 150 + Math.floor(Math.random() * 50);
+        currentVisits = 8000 + Math.floor(Math.random() * 1000);
     }
+
+    const newStats = {
+        spins: currentSpins,
+        prizes: currentPrizes,
+        visits: currentVisits
+    };
+    
+    setStats(newStats);
+    // We don't save back to local storage here to avoid conflicts with the main roulette page
   }, []);
 
   if (stats.visits === 0 || !prizeEbook) {
@@ -146,3 +150,5 @@ export function RoulettePromo() {
     </Dialog>
   );
 }
+
+    

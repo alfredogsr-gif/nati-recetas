@@ -103,27 +103,32 @@ export default function RoulettePage() {
     }
 
     const now = Date.now();
-    const oneDay = 24 * 60 * 60 * 1000;
+    
+    // Always start with the stored stats if they exist
+    let currentSpins = storedStats.spins || 1400 + Math.floor(Math.random() * 200);
+    let currentPrizes = storedStats.prizes || 150 + Math.floor(Math.random() * 50);
+    let currentVisits = storedStats.visits || 8000 + Math.floor(Math.random() * 1000);
 
-    if (storedStats.timestamp && (now - storedStats.timestamp < oneDay)) {
+    // If there is a stored timestamp, calculate increments since then
+    if (storedStats.timestamp) {
         const hoursPassed = Math.max(1, (now - storedStats.timestamp) / (1000 * 60 * 60));
-        storedStats.spins += Math.floor(Math.random() * 5 * hoursPassed);
-        storedStats.prizes += Math.floor(Math.random() * 1 * hoursPassed);
-        storedStats.visits += Math.floor(Math.random() * 10 * hoursPassed);
-        setStats(storedStats);
-    } else {
-        const newStats = {
-            spins: 1400 + Math.floor(Math.random() * 200),
-            prizes: 150 + Math.floor(Math.random() * 50),
-            visits: 8000 + Math.floor(Math.random() * 1000),
-            timestamp: now,
-        };
-        setStats(newStats);
-         try {
-            localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
-        } catch (error) {
-             console.error("Failed to save initial stats to localStorage", error);
-        }
+        currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
+        currentPrizes += Math.floor(Math.random() * 1 * hoursPassed);
+        currentVisits += Math.floor(Math.random() * 10 * hoursPassed);
+    }
+
+    const newStats = {
+        spins: currentSpins,
+        prizes: currentPrizes,
+        visits: currentVisits,
+        timestamp: now,
+    };
+
+    setStats(newStats);
+    try {
+        localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+    } catch (error) {
+        console.error("Failed to save initial stats to localStorage", error);
     }
     
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
@@ -152,7 +157,7 @@ export default function RoulettePage() {
       setSelectedPrize(prize);
       setIsPrizeModalOpen(true);
       setIsSpinning(false);
-      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits);
+      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
     }, 8000); 
   };
   
@@ -263,3 +268,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
