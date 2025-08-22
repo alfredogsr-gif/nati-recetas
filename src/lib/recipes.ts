@@ -24,6 +24,158 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'sandwich-pollo-asado-citrus-alioli-lima',
+        title: "Sándwich Pollo Asado al Cítrus y Alioli de Lima con Toque Cañero",
+        quote: "“Cuando el pollo se pone playero y el alioli se vuelve rockstar, el bocado no perdona.” 🍋🌶️",
+        description: "Este sándwich es puro fuego y frescura, una fiesta de sabores que no pide permiso. El pollo marinado al cítrus te trae ese toque jugoso y refrescante, mientras que el alioli de lima con chipotle le pone la banda sonora picante y cremosa que lo convierte en un hit. Entre pan brioche dorado y suave, cada bocado es un viaje playero con actitud rockera.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/sandwich-pollo-asado-al-citrus-y-alioli-de-lima-con-toque-canero.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/sandwich-pollo-asado-al-citrus-y-alioli-de-lima-con-toque-canero-1.jpg",
+        tags: ["Comidas", "Cenas", "Pollo", "Fácil"],
+        ingredients: [
+            "2 pechugas de pollo deshuesadas",
+            "Zumo de 1 naranja",
+            "Zumo de 1 limón verde (lima)",
+            "2 dientes de ajo picados",
+            "1 cucharadita de comino molido",
+            "Sal y pimienta al gusto",
+            "4 panes brioche o molletes",
+            "1 aguacate maduro en láminas",
+            "1/2 cebolla roja encurtida (vinagre de manzana, azúcar y sal, 15 min)",
+            "1 puñado de rúcula fresca",
+            "1 pepino en rodajas finas",
+            "2 cucharadas de queso fresco desmenuzado (tipo cotija o feta)",
+            "1/2 taza de cilantro fresco picado",
+            "Para el alioli de lima y chipotle: 1/2 taza de mayonesa, 1 diente de ajo, ralladura y zumo de 1 lima, 1 chile chipotle picado, sal"
+        ],
+        steps: [
+            "Marinado del pollo: Mezcla el zumo de naranja, limón, ajo, comino, sal y pimienta. Marina las pechugas mínimo 1 hora.",
+            "Asa las pechugas en sartén o parrilla hasta que estén doradas y jugosas. Reserva.",
+            "Mientras, prepara el alioli: mezcla la mayonesa con ajo, ralladura y zumo de lima, chipotle picado y sal. Bate bien y refrigera.",
+            "Prepara la cebolla encurtida rápida mezclando vinagre de manzana, azúcar y sal. Añade la cebolla en juliana y deja 15 minutos.",
+            "Tuesta ligeramente los panes brioche.",
+            "Monta el sándwich: unta alioli generosamente en el pan, coloca la pechuga, luego el aguacate, la cebolla encurtida, rúcula, pepino, cilantro y queso fresco por encima.",
+            "Cierra y aprieta con ganas."
+        ],
+        natiTip: "Si quieres un plus, añade un chorrito de miel al marinado para un contraste dulce-picante que es pura fiesta.",
+        href: "/recipes/sandwich-pollo-asado-citrus-alioli-lima",
+        dataAiHint: "chicken sandwich citrus",
+        publishedAt: "2025-08-18"
+    },
+    {
+        id: 'salsa-miel-mostaza-ahumada',
+        title: "Salsa de Miel y Mostaza con Toque Ahumado",
+        description: "Una mezcla cremosa, brillante y con carácter: dulce por la miel, intensa por la mostaza, profunda por el toque ahumado. Esta salsa no es una simple acompañante… ¡es la que convierte una receta normal en un escándalo de sabor!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/salsa-de-miel-y-mostaza-con-toque-ahumado-e28093-facil-rapida-y-deliciosa-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/salsa-de-miel-y-mostaza-con-toque-ahumado-e28093-facil-rapida-y-deliciosa-.jpg",
+        tags: ["Salsas y Guarniciones", "Fácil", "Rápido"],
+        ingredients: [
+            "3 cucharadas de miel",
+            "2 cucharadas de mostaza antigua (de grano)",
+            "1 cucharadita de mostaza de Dijon",
+            "1 cucharadita de zumo de limón",
+            "1/2 cucharadita de pimentón ahumado",
+            "1 pizca de sal",
+            "1 cucharadita de aceite de oliva virgen extra"
+        ],
+        steps: [
+            "En un bol pequeño, mezcla las dos mostazas con el zumo de limón y el pimentón.",
+            "Añade la miel poco a poco, batiendo con una cuchara de madera.",
+            "Incorpora el aceite y una pizquita de sal. Bate hasta que emulsione.",
+            "Prueba, sonríe y ajusta si hace falta (más dulce, más punzante, más picante… lo que te diga el cuerpo)."
+        ],
+        natiTip: "Mézclala con un poco de yogur griego para hacer una versión más suave y cremosa ideal para dipear crudités o chips de boniato.",
+        variations: [
+            "Añade un ajo asado machacado para un sabor más profundo.",
+            "Cámbiala con sirope de dátil si quieres que sea vegana.",
+            "Agrega unas gotas de tabasco si buscas picantito sexy."
+        ],
+        accompanimentSuggestions: [
+            { text: "Pollo al horno o a la plancha", href: "#"},
+            { text: "Verduras asadas (calabaza, zanahoria...)", href: "#"},
+            { text: "Ensaladas con queso curado", href: "#"},
+            { text: "Bocadillos con fiambres potentes", href: "#"}
+        ],
+        href: "/recipes/salsa-miel-mostaza-ahumada",
+        dataAiHint: "honey mustard sauce",
+        publishedAt: "2025-08-12"
+    },
+    {
+        id: 'peramisu-tiramisu-peras-vino',
+        title: "Tiramisú de Peras al Vino con Especias – El Peramisu™ más canalla",
+        quote: "«La fruta madura, el vino caliente… y el postre con más peligro que una mirada de reojo.» 😈🍷",
+        description: "Este no es un tiramisú cualquiera. Es un postre jugoso, especiado, con peras al vino tinto y un toque canalla que te acaricia y te muerde. Tiene capas de mascarpone ligero, galletas de almendra empapadas en vino especiado y ese dulzor descarado que deja huella. No apto para almas sosas.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tiramisu-de-peras-al-vino-con-especias-e28093-el-peramisue284a2-mas-canalla-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tiramisu-de-peras-al-vino-con-especias-e28093-el-peramisue284a2-mas-canalla-1.jpg",
+        tags: ["Postres", "La familia misú", "Fruta", "Vino"],
+        ingredients: [
+            "Para las peras: 3 peras conferencia, 500 ml de vino tinto, 80 g de azúcar moreno, 1 rama de canela, 3 clavos, 2 vainas de cardamomo, 1 piel de naranja, 1 estrella de anís, chorrito de brandy (opcional).",
+            "Para la crema: 250 g de mascarpone, 200 ml de nata para montar (35% MG), 2 cucharadas de azúcar glas, 1 cucharadita de esencia de vainilla.",
+            "Para montar: 12-14 galletas de almendra o savoiardi, Cacao en polvo, Almendras laminadas."
+        ],
+        steps: [
+            "Pela y corta las peras. Ponlas en un cazo con el vino, azúcar, especias y piel de naranja. Cocina a fuego lento 25-30 min.",
+            "Saca las peras y reduce el vino otros 10 min hasta que quede como un almíbar. Cuela.",
+            "Monta la nata con el azúcar y la vainilla. Añade el mascarpone y bate suavemente hasta obtener una crema firme. Refrigera.",
+            "Moja las galletas en el vino reducido y monta capas en vasitos: galleta, crema, peras troceadas. Repite y termina con crema.",
+            "Decora con cacao, almendras y, si quieres, pera fresca. Enfría al menos 4 horas."
+        ],
+        natiTip: "Guarda un poquito del vino reducido y mézclalo con una cucharada de mermelada de frutos rojos. Calienta y sirve como sirope por encima… y ya no responde nadie de sus actos.",
+        variations: [
+            "Hazlo sin alcohol con mosto especiado o zumo de uva.",
+            "Sustituye las galletas por bizcochos caseros de chocolate o pan de especias.",
+            "Añade una capa crujiente de frutos secos caramelizados entre capas."
+        ],
+        accompanimentSuggestions: [
+            { text: "Copita de brandy o vino dulce", href: "#" },
+            { text: "Café negro fuerte", href: "#" },
+            { text: "Vermut rojo con piel de naranja", href: "#" }
+        ],
+        prepTime: "50 min + 4h de frío",
+        difficulty: "Media",
+        servings: "6-8 vasitos",
+        href: "/recipes/peramisu-tiramisu-peras-vino",
+        dataAiHint: "pear tiramisu wine",
+        publishedAt: "2025-08-03"
+    },
+    {
+        id: 'pan-de-semillas-miel-frutos-secos',
+        title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
+        quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
+        description: "Este pan es perfecto para cortar en rebanadas, tostarlo y acompañarlo con dulce o salado. Lleva pipas, anacardos, lino y un toque de miel que lo hace suave, jugoso y lleno de energía. Ideal para desayunar, merendar o presumir de pan en redes. 🥰",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2020/02/dsc03241-2.jpg",
+        tags: ["Panes", "Fácil", "Semillas"],
+        ingredients: [
+            "25 g de levadura fresca",
+            "275 ml de leche de avena tibia",
+            "500 g de harina de trigo (puedes usar integral o mezcla)",
+            "1 cucharadita de sal",
+            "50 g de anacardos picados",
+            "25 g de semillas de lino",
+            "50 g de pipas de calabaza + extra para decorar",
+            "3 cucharadas de miel",
+            "3 cucharaditas de aceite de oliva virgen extra",
+            "1 huevo (para pincelar)"
+        ],
+        steps: [
+            "Activa la levadura: disuélvela en la leche de avena tibia con una pizca de azúcar si quieres. Deja reposar 10 minutos hasta que haga espumita.",
+            "En un bol grande (o en la amasadora), mezcla la harina con la sal. Añade las semillas y frutos secos: lino, pipas y anacardos.",
+            "Agrega la mezcla de levadura activada, el aceite de oliva y la miel. Amasa hasta conseguir una masa homogénea y elástica (unos 10-15 minutos en máquina, algo más a mano).",
+            "Unta un bol limpio con un poco de aceite. Mete la masa, cúbrela con papel film y deja levar hasta que doble su tamaño (aprox. 1 hora, según la temperatura ambiente).",
+            "Enharina un poco la mesa, vuelca la masa, aplánala suavemente y forma un rulo.",
+            "Coloca el rulo en un molde de 27 x 11 x 7 cm previamente engrasado. Tápalo con un trapo bonito y deja que leve de nuevo unos 30-40 minutos.",
+            "Cuando haya subido, pincela con huevo batido y decora con pipas de calabaza por encima.",
+            "Hornea a 180 ºC con calor arriba y abajo durante 30 minutos, o hasta que al pinchar con un palillo salga limpio.",
+            "Deja enfriar sobre una rejilla. Corta en rebanadas y congélalo perfectamente, porque este pan aguanta como un campeón y se descongela suave."
+        ],
+        natiTip: "¿Quieres que el pan te quede más jugoso aún? Después de hornear, tápalo con un trapo limpio mientras enfría. Así retiene la humedad y la corteza queda tiernita. Y si lo tuestas al día siguiente… se convierte en desayuno celestial.",
+        prepTime: "2h",
+        difficulty: "Fácil",
+        href: "/recipes/pan-de-semillas-miel-frutos-secos",
+        dataAiHint: "seed bread honey",
+        publishedAt: "2025-06-18",
+        videoUrl: "https://youtu.be/pejF9LKqyCk"
+    },
+    {
         id: 'pan-de-espinacas-esponjoso',
         title: "Pan de Espinacas Esponjoso",
         description: "Un pan original y delicioso con un color vibrante y textura esponjosa. Perfecto para un brunch, acompañar tus comidas o simplemente disfrutar de un bocado diferente y nutritivo.",
@@ -1231,48 +1383,11 @@ export const allRecipes: Recipe[] = [
         href: '/recipes/brownies-de-aguacate',
         dataAiHint: "avocado brownies",
         publishedAt: '2024-06-10'
-    },
-    {
-        id: 'pan-de-semillas-miel-frutos-secos',
-        title: "Pan de semillas con miel y frutos secos – tierno, nutritivo y congelable",
-        quote: "¿Pan casero que aguanta en el congelador, lleva frutos secos, semillas y además está buenísimo? Sí, existe, y lo haces tú en casa.",
-        description: "Este pan es perfecto para cortar en rebanadas, tostarlo y acompañarlo con dulce o salado. Lleva pipas, anacardos, lino y un toque de miel que lo hace suave, jugoso y lleno de energía. Ideal para desayunar, merendar o presumir de pan en redes. 🥰",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2020/02/dsc03241-2.jpg",
-        tags: ["Panes", "Fácil", "Semillas"],
-        ingredients: [
-            "25 g de levadura fresca",
-            "275 ml de leche de avena tibia",
-            "500 g de harina de trigo (puedes usar integral o mezcla)",
-            "1 cucharadita de sal",
-            "50 g de anacardos picados",
-            "25 g de semillas de lino",
-            "50 g de pipas de calabaza + extra para decorar",
-            "3 cucharadas de miel",
-            "3 cucharaditas de aceite de oliva virgen extra",
-            "1 huevo (para pincelar)"
-        ],
-        steps: [
-            "Activa la levadura: disuélvela en la leche de avena tibia con una pizca de azúcar si quieres. Deja reposar 10 minutos hasta que haga espumita.",
-            "En un bol grande (o en la amasadora), mezcla la harina con la sal. Añade las semillas y frutos secos: lino, pipas y anacardos.",
-            "Agrega la mezcla de levadura activada, el aceite de oliva y la miel. Amasa hasta conseguir una masa homogénea y elástica (unos 10-15 minutos en máquina, algo más a mano).",
-            "Unta un bol limpio con un poco de aceite. Mete la masa, cúbrela con papel film y deja levar hasta que doble su tamaño (aprox. 1 hora, según la temperatura ambiente).",
-            "Enharina un poco la mesa, vuelca la masa, aplánala suavemente y forma un rulo.",
-            "Coloca el rulo en un molde de 27 x 11 x 7 cm previamente engrasado. Tápalo con un trapo bonito y deja que leve de nuevo unos 30-40 minutos.",
-            "Cuando haya subido, pincela con huevo batido y decora con pipas de calabaza por encima.",
-            "Hornea a 180 ºC con calor arriba y abajo durante 30 minutos, o hasta que al pinchar con un palillo salga limpio.",
-            "Deja enfriar sobre una rejilla. Corta en rebanadas y congélalo perfectamente, porque este pan aguanta como un campeón y se descongela suave."
-        ],
-        natiTip: "¿Quieres que el pan te quede más jugoso aún? Después de hornear, tápalo con un trapo limpio mientras enfría. Así retiene la humedad y la corteza queda tiernita. Y si lo tuestas al día siguiente… se convierte en desayuno celestial.",
-        prepTime: "2h",
-        difficulty: "Fácil",
-        href: "/recipes/pan-de-semillas-miel-frutos-secos",
-        dataAiHint: "seed bread honey",
-        publishedAt: "2025-06-18",
-        videoUrl: "https://youtu.be/pejF9LKqyCk"
     }
 ];
 
     
+
 
 
 
