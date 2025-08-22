@@ -69,13 +69,13 @@ export default function RoulettePage() {
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   const [transitionDuration, setTransitionDuration] = useState('8s');
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   
   const currentRotation = useRef(0);
 
-  const prizePool: Prize[] = useMemo(() => {
-    // Get 7 random recipes
+  useEffect(() => {
+    // This effect runs once on mount to set the initial prize pool
     const randomRecipes = shuffleArray(allRecipes).slice(0, 7).map(r => ({ ...r, type: 'recipe' as const }));
-
     const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
       ? { ...prizeEbooks[0], type: 'ebook' as const } 
       : undefined;
@@ -85,32 +85,8 @@ export default function RoulettePage() {
       pool.push(ebookPrize);
     }
     
-    // Shuffle the final pool to randomize the ebook position
-    return shuffleArray(pool).slice(0, 8);
-  }, []);
+    setPrizePool(shuffleArray(pool).slice(0, 8));
 
-  const segmentAngle = 360 / prizePool.length;
-
-  const gradientParts = prizePool.map((_, index) => {
-    const color = rouletteColors[index % rouletteColors.length];
-    const startAngle = index * segmentAngle;
-    const endAngle = (index + 1) * segmentAngle;
-    return `${color} ${startAngle}deg ${endAngle}deg`;
-  }).join(', ');
-
-  const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
-
-  const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
-    const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
-    setStats(newStats);
-    try {
-      localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
-    } catch (error) {
-      console.error("Failed to save stats to localStorage", error);
-    }
-  };
-
-  useEffect(() => {
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -149,13 +125,38 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
   }, []);
 
+  if (prizePool.length === 0) {
+    // You can return a loading spinner or null here
+    return null;
+  }
+
+  const segmentAngle = 360 / prizePool.length;
+
+  const gradientParts = prizePool.map((_, index) => {
+    const color = rouletteColors[index % rouletteColors.length];
+    const startAngle = index * segmentAngle;
+    const endAngle = (index + 1) * segmentAngle;
+    return `${color} ${startAngle}deg ${endAngle}deg`;
+  }).join(', ');
+
+  const conicGradient = `conic-gradient(from ${-segmentAngle / 2}deg, ${gradientParts})`;
+
+  const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
+    const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
+    setStats(newStats);
+    try {
+      localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
+    } catch (error) {
+      console.error("Failed to save stats to localStorage", error);
+    }
+  };
+
 
   const handleSpin = () => {
     if (isSpinning) return;
     
     setIsSpinning(true);
     
-    // Smooth reset of rotation
     setTransitionDuration('0.1s');
     const normalizedRotation = currentRotation.current % 360;
     setRotation(normalizedRotation);
