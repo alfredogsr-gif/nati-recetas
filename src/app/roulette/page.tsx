@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Gift, Users, Eye, Sparkles } from "lucide-react";
@@ -15,6 +15,7 @@ import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
@@ -83,6 +84,9 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
+  const wheelRef = useRef<HTMLDivElement>(null);
+  const currentRotation = useRef(0);
 
   const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
     const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
@@ -141,24 +145,34 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     setSelectedPrize(null);
+    setTransitionEnabled(false); // Disable transition to reset position instantly
 
-    const prizeIndex = Math.floor(Math.random() * prizePool.length);
-    const prize = prizePool[prizeIndex];
-
-    const fullRotations = Math.floor(Math.random() * 3) + 4; 
-    const prizeAngle = 360 - (segmentAngle * prizeIndex);
-    const randomOffsetInSegment = Math.random() * (segmentAngle * 0.8) + (segmentAngle * 0.1);
+    // Reset rotation to a normalized value to avoid large numbers
+    const normalizedRotation = currentRotation.current % 360;
+    setRotation(normalizedRotation);
     
-    const newRotationValue = (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
-    
-    setRotation(newRotationValue);
-
     setTimeout(() => {
-      setSelectedPrize(prize);
-      setIsPrizeModalOpen(true);
-      setIsSpinning(false);
-      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
-    }, 8000); 
+      setTransitionEnabled(true); // Re-enable transition for the spin animation
+
+      const prizeIndex = Math.floor(Math.random() * prizePool.length);
+      const prize = prizePool[prizeIndex];
+
+      const fullRotations = Math.floor(Math.random() * 3) + 4; 
+      const prizeAngle = 360 - (segmentAngle * prizeIndex);
+      const randomOffsetInSegment = (Math.random() * (segmentAngle * 0.8)) + (segmentAngle * 0.1);
+      
+      const newRotationValue = (360 * fullRotations) + prizeAngle - randomOffsetInSegment + normalizedRotation;
+      currentRotation.current = newRotationValue;
+      
+      setRotation(newRotationValue);
+
+      setTimeout(() => {
+        setSelectedPrize(prize);
+        setIsPrizeModalOpen(true);
+        setIsSpinning(false);
+        updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
+      }, 8000); 
+    }, 50); // A small delay to ensure the DOM updates
   };
   
   return (
@@ -183,10 +197,11 @@ export default function RoulettePage() {
 
             {/* The roulette wheel itself */}
             <div 
+              ref={wheelRef}
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
-                transition: 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)',
+                transition: transitionEnabled ? 'transform 8s cubic-bezier(0.25, 1, 0.5, 1)' : 'none',
                 background: conicGradient,
               }}
             >
