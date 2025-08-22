@@ -152,7 +152,7 @@ export const allRecipes: Recipe[] = [
         servings: "4 personas",
         dataAiHint: "chicken caprese", 
         href: "/recipes/pollo-caprese-de-supermercado",
-        publishedAt: '2024-07-01', // Past date, so it won't show as new
+        publishedAt: '2024-07-01',
         videoUrl: 'https://www.youtube.com/watch?v=sB2-I6c31x4'
     },
     {
@@ -259,19 +259,49 @@ export const allRecipes: Recipe[] = [
         publishedAt: '2024-07-22' // Very Recent!
     },
     {
-        id: 'cafe-dalgona',
-        title: 'Café Dalgona Viral',
-        description: 'El café cremoso que revolucionó internet. ¿Aún no lo has probado? ¡Es súper fácil!',
-        image: 'https://i.imgur.com/u54o2Er.jpeg',
-        tags: ['Bebidas', 'Café', 'Postres', 'Viral'],
-        ingredients: ['2 cucharadas de café soluble', '2 cucharadas de azúcar', '2 cucharadas de agua caliente', 'Leche'],
-        steps: ['Bate el café, el azúcar y el agua hasta conseguir una espuma densa y cremosa.', 'Sirve un vaso de leche (fría o caliente).', 'Cubre la leche con la espuma de café.'],
-        prepTime: '5 min',
-        difficulty: 'Muy fácil',
-        servings: '1 persona',
-        href: '/recipes/cafe-dalgona',
-        dataAiHint: "dalgona coffee",
-        publishedAt: '2023-04-11'
+        id: 'mini-cheesecakes-de-yogur',
+        title: 'Mini Cheesecakes de Yogur con Coulis de Frutos Rojos y Menta',
+        quote: '“Pequeños bocados ácidos y dulces que hacen bailar la lengua” 🍓',
+        description: 'Pequeños bocados que combinan la suavidad del queso crema y yogur con la explosión frutal de un coulis de frutos rojos. Cada cápsula es un momento de placer, con base crujiente, menta fresca y un toque canalla que te hace querer repetir sin culpa. Perfectos para brunchs, fiestas o simplemente darte un capricho casero con estilo.',
+        image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta-1.jpg',
+        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecakes-de-yogur-con-coulis-de-frutos-rojos-y-menta-1.jpg',
+        tags: ['Postres', 'Tartas', 'Fácil', 'Yogur'],
+        ingredients: [
+            '140 g de galletas (tipo Digestive o María)',
+            '50 g de mantequilla derretida',
+            '300 g de queso crema',
+            '140 g de azúcar',
+            '2 huevos grandes',
+            '1 cucharadita de vainilla',
+            '2 cucharadas de maicena',
+            '1 yogur natural',
+            'Coulis de frutos rojos (fresas, frambuesas, arándanos)',
+            'Hojas de menta fresca'
+        ],
+        steps: [
+            'Tritura las galletas y mezcla con mantequilla derretida. Coloca la mezcla en cápsulas de magdalena y presiona con una cuchara para formar la base.',
+            'Mezcla queso crema, azúcar, huevos, vainilla, maicena y yogur hasta obtener una mezcla homogénea.',
+            'Rellena las cápsulas hasta casi el borde con la crema.',
+            'Hornea a 160°C durante 20-25 minutos hasta que los bordes estén firmes y el centro ligeramente tembloroso.',
+            'Deja enfriar a temperatura ambiente y luego refrigera al menos 2 horas.',
+            'Antes de servir, añade un poco de coulis de frutos rojos y una hoja de menta fresca encima de cada cheesecake.'
+        ],
+        natiTip: 'Para un coulis más brillante, calienta los frutos rojos con un poco de azúcar y licúa hasta obtener un puré liso. Añade unas gotas de limón para realzar el color y la acidez.',
+        variations: [
+            'Cambia la base de galleta por galletas de chocolate para un sabor más intenso.',
+            'Sustituye el coulis por mermelada de arándanos o frutas tropicales.',
+            'Añade ralladura de naranja o limón a la crema para un toque cítrico.'
+        ],
+        accompanimentSuggestions: [
+            { text: 'Perfectas con un café suave, té verde o infusión de frutos rojos.', href: '#' },
+            { text: 'Ideales para bandejas de postres en cumpleaños o brunchs.', href: '#' }
+        ],
+        prepTime: '40 min + 2h frío',
+        difficulty: 'Fácil',
+        servings: '12-14 mini cheesecakes',
+        href: '/recipes/mini-cheesecakes-de-yogur',
+        dataAiHint: 'mini yogurt cheesecakes',
+        publishedAt: '2024-08-22'
     },
     {
         id: 'cloud-bread',
