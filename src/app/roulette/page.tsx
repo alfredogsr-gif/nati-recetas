@@ -63,18 +63,20 @@ const getPrizes = (): Prize[] => {
         'pollo-caprese-de-supermercado'
     ];
     
-    const fixedRecipes = fixedRecipeIds
+    let fixedRecipes = fixedRecipeIds
         .map(id => allRecipes.find(r => r.id === id))
         .filter((r): r is Recipe => !!r)
         .map(r => ({ ...r, type: 'recipe' as const }));
 
     const prizes: Prize[] = [];
     if (ebookPrize) {
+        // Asegurar que el ebook siempre esté en la primera posición para el color rosa
         prizes.push(ebookPrize);
     }
+    
+    // Añadir el resto de recetas fijas hasta completar 8 premios
     prizes.push(...fixedRecipes);
     
-    // Ensure we always have exactly 8 prizes to match the colors
     return prizes.slice(0, 8);
 };
 
@@ -228,7 +230,7 @@ export default function RoulettePage() {
                   <div
                     className="flex flex-col items-center justify-center w-full h-full"
                     style={{
-                      transform: `rotate(${segmentAngle / 2}deg) translateY(-50%)`,
+                      transform: `rotate(${segmentAngle / 2}deg) translateY(-65%)`,
                     }}
                   >
                      {prize.type === 'ebook' ? (
