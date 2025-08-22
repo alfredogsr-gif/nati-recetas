@@ -58,7 +58,7 @@ export const allRecipes: Recipe[] = [
         natiTip: "Para un sabor más intenso, deja reposar los pimientos en el refrigerador durante al menos 24 horas antes de consumirlos. ¡La paciencia tiene su recompensa!",
         prepTime: "30 min",
         difficulty: "Fácil",
-        servings: "2-3 frascos",
+        servings: "1 frasco",
         href: "/recipes/como-hacer-pimientos-encurtidos-tricolor",
         dataAiHint: "pickled peppers",
         publishedAt: "2024-07-29",
@@ -300,5 +300,3 @@ export const allRecipes: Recipe[] = [
         publishedAt: '2024-06-10'
     }
 ];
-
-    
