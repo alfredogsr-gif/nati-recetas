@@ -63,7 +63,6 @@ export default function RoulettePage() {
   const prizeIndexRef = useRef<number | null>(null);
 
   const prizePool: Prize[] = useMemo(() => {
-    // Define a fixed pool of prizes for consistency
     const recipeIds = [
       'tacos-de-carnitas-caseros',
       'ensalada-cesar-con-pollo-crujiente',
@@ -85,17 +84,15 @@ export default function RoulettePage() {
 
     const pool = [...recipePrizes];
     if (ebookPrize) {
-        // Insert ebook at a specific position (e.g., 4th)
         pool.splice(3, 0, ebookPrize);
     }
     
-    // Ensure we have exactly 8 prizes
     while (pool.length < 8 && allRecipes.length > pool.filter(p => p.type === 'recipe').length) {
       const nextRecipe = allRecipes.find(r => !pool.some(p => p.id === r.id));
       if (nextRecipe) {
         pool.push({ ...nextRecipe, type: 'recipe' });
       } else {
-        break; // No more unique recipes
+        break;
       }
     }
 
@@ -160,7 +157,7 @@ export default function RoulettePage() {
     
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
-  }, []);
+  }, [prizePool]);
 
 
   const handleSpin = () => {
@@ -304,3 +301,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
