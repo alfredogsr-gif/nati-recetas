@@ -40,10 +40,13 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <div className="flex items-center gap-2 flex-shrink-0">
-          <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu />
-              <span className="sr-only">Toggle Menu</span>
-          </Button>
+          {/* Este botón ahora está asociado al menú lateral de PC */}
+          <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon" className="hidden md:inline-flex" onClick={toggleSidebar}>
+                  <Menu />
+                  <span className="sr-only">Toggle Sidebar</span>
+              </Button>
+          </div>
           <Link href="/" className="flex items-center gap-2">
             <Logo />
             <span className={cn(
