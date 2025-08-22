@@ -70,7 +70,7 @@ export const allRecipes: Recipe[] = [
     },
     {
         id: 'melocotones-a-la-plancha-apio-y-burrata',
-        title: "Melocotones a la Plancha, Apio y Burrata con Aceite de Albahaca y Sal Negra",
+        title: "Melocotones a la Plancha, Apio y Burrata",
         quote: "Hay frutas que nacen para el postre… hasta que alguien como tú se las lleva al lado salvaje.” 🔥",
         description: "Una ensalada que grita verano en retirada y otoño en puertas. El melocotón dorado a la plancha se mezcla con apio crudo y crujiente, burrata cremosa que se desparrama con gusto, y un aceite verde de albahaca que lo eleva todo. Y sí, la sal negra no es postureo, es puro contraste.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/melocotones-a-la-plancha-apio-y-burrata-con-aceite-de-albahaca-y-sal-negra-1.jpg",
@@ -102,7 +102,7 @@ export const allRecipes: Recipe[] = [
         ],
         prepTime: "15 min",
         difficulty: "Fácil",
-        servings: "2-4 personas",
+        servings: "2 personas",
         href: "/recipes/melocotones-a-la-plancha-apio-y-burrata",
         dataAiHint: "grilled peach burrata salad",
         publishedAt: "2024-08-16",
@@ -374,18 +374,35 @@ export const allRecipes: Recipe[] = [
     },
     {
         id: 'tosta-de-pollo-a-limon',
-        title: 'Tosta de Pollo a Limón',
-        description: 'Una cena rápida, fácil y con un toque cítrico que te va a sorprender. ¡La reina de las tostas!',
+        title: 'Tosta de pollo a limón con aglio e limonesina salvaje y rúcula rebelde',
+        quote: "La tosta que te salva la cena con sabor, garra y un puntito ácido que despierta.",
+        description: 'Hoy te traigo una tosta de pollo a limón con aglio e limonesina salvaje y rúcula rebelde, una receta tan fácil que hasta tu vecino que no sabe freír un huevo puede hacerse una. No me hagas un drama, que esta receta viene a salvarte la cena sin complicaciones ni historias.',
         image: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde.jpg',
-        tags: ['Pollo', 'Tosta', 'Cenas'],
-        ingredients: ['Pan de hogaza', 'Pechuga de pollo', 'Limón', 'Mayonesa', 'Ajo', 'Rúcula'],
-        steps: ['Haz el pollo a la plancha con limón.', 'Prepara un alioli con la mayonesa, el ajo y un toque de lima.', 'Tuesta el pan, unta el alioli, pon el pollo y corona con rúcula.'],
+        image2: 'https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/tosta-de-pollo-a-limon-con-aglio-e-limonesina-salvaje-y-rucula-rebelde-1.jpg',
+        tags: ['Pollo', 'Tosta', 'Cenas', 'Fácil'],
+        ingredients: ['Pechuga de pollo', 'Pan de barra del panadero de confianza', 'Una lima fresca', 'Ajo', 'Mayonesa para el alioli', 'Rúcula rebelde'],
+        steps: [
+            'Corta la pechuga de pollo en tiras gruesas, que se note que no estás haciendo un puzzle.',
+            'Corta el pan en rebanadas que aguanten el peso del pollo y el alioli sin que se te venga abajo.',
+            'Prepara tu “aglio e limonesina salvaje”: machaca el ajo bien, mezcla con mayonesa y añade zumo de lima fresca, salpimienta al gusto.',
+            'Unta ese alioli sin miedo sobre el pan tostado. Que sea generoso, que la vida es corta para racionar alioli.',
+            'Pon las tiras de pollo encima, sin timidez ni miramientos.',
+            'Corona con la rúcula rebelde para el toque picante y fresco que te despierta.',
+            'Si te apetece, dale un chorrito de aceite de oliva virgen extra y pimienta negra recién molida para rematar la faena.'
+        ],
+        natiTip: "El secreto de este alioli “aglio e limonesina salvaje” está en usar ajo machacado a mano, no triturado a lo loco, y ese chute de lima fresca que le da un ácido limpio y potente, perfecto para que te levante el ánimo y te haga querer repetir.",
+        variations: [
+            'Si quieres más frescura, añade unas hojas de menta fresca junto con la rúcula.',
+            'Para un toque crujiente, pon unas almendras laminadas tostadas por encima.',
+            'Cambia la pechuga por pollo asado que tengas de restos para un sabor más casero y jugoso.',
+            'Si te gusta el picante, un poco de chile en polvo o unas gotas de tabasco en el alioli le dan un puntazo rebelde.'
+        ],
         prepTime: '15 min',
         difficulty: 'Muy fácil',
         servings: '2 personas',
         href: '/recipes/tosta-de-pollo-a-limon',
         dataAiHint: "chicken toast",
-        publishedAt: '2024-07-22' // Very Recent!
+        publishedAt: '2024-07-22'
     },
     {
         id: 'cloud-bread',
