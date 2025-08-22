@@ -76,7 +76,6 @@ export default function RoulettePage() {
   const currentRotation = useRef(0);
 
   useEffect(() => {
-    // We create the prize pool to draw the segments
     setPrizePool(getPrizes());
 
     let storedStats;
@@ -202,6 +201,7 @@ export default function RoulettePage() {
               <div className="absolute w-full h-full" style={{
                   transform: `rotate(${-segmentAngle / 2}deg)`
               }}>
+                {/* Segment dividers */}
                 {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
                     <div
                         key={index}
@@ -211,9 +211,11 @@ export default function RoulettePage() {
                         }}
                     />
                 ))}
+                {/* Prize Images */}
                  {prizePool.map((prize, index) => {
                     if (!prize) return null;
                     const rotation = index * segmentAngle;
+                    const prizeColor = rouletteColors[index % rouletteColors.length];
                     return (
                         <div
                             key={index}
@@ -222,12 +224,21 @@ export default function RoulettePage() {
                                 transform: `rotate(${rotation}deg)`,
                             }}
                         >
-                            <span 
-                                className="text-sm font-bold text-foreground/70 -rotate-90 origin-center translate-y-[-70px] md:translate-y-[-80px] whitespace-nowrap"
-                                style={{ transform: `rotate(${-90 + segmentAngle/2}deg) translateY(-80px)` }}
+                             <div 
+                                className="absolute rounded-full overflow-hidden shadow-lg p-1"
+                                style={{ 
+                                    transform: `rotate(${segmentAngle / 2}deg) translate(0, -65%)`,
+                                    backgroundColor: prizeColor,
+                                 }}
                             >
-                                {prize.title}
-                            </span>
+                                <Image
+                                    src={prize.image}
+                                    alt={prize.title}
+                                    width={56}
+                                    height={56}
+                                    className="rounded-full object-cover w-14 h-14"
+                                />
+                            </div>
                         </div>
                     );
                 })}
@@ -235,7 +246,7 @@ export default function RoulettePage() {
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
@@ -288,5 +299,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
