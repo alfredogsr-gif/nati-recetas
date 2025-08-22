@@ -191,7 +191,7 @@ export default function RoulettePage() {
   };
 
   return (
-    <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
+    <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4 no-scrollbar">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
         <CardHeader>
           <div className="mx-auto w-fit mb-4">
@@ -221,10 +221,13 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute w-full h-full flex justify-center"
+                  className="absolute top-0 left-0 w-full h-full flex justify-center"
                   style={{ transform: `rotate(${index * segmentAngle}deg)` }}
                 >
-                  <div className="absolute top-0 pt-5">
+                  <div 
+                    className="absolute top-0 w-full h-1/2 flex justify-center pt-5"
+                    style={{ transform: 'translateX(0)'}}
+                    >
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
                     ) : (
@@ -302,6 +305,5 @@ export default function RoulettePage() {
     </div>
   );
 }
-
 
     
