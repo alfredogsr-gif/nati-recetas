@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Gift, Users, Eye, Sparkles } from "lucide-react";
@@ -85,7 +85,7 @@ export default function RoulettePage() {
       pool.push(ebookPrize);
     }
     
-    setPrizePool(shuffleArray(pool).slice(0, 8));
+    setPrizePool(shuffleArray(pool));
 
     let storedStats;
     try {
@@ -157,35 +157,36 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     
-    setTransitionDuration('0.1s'); // Short duration to "snap" to the start position
-    const normalizedRotation = currentRotation.current % 360;
-    setRotation(normalizedRotation);
+    const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
+    const prize = prizePool[newPrizeIndex];
+    
+    const fullRotations = Math.floor(Math.random() * 3) + 5; // 5 to 8 full rotations
+    // The target angle points to the middle of the prize segment.
+    // CSS rotation is clockwise, so we need to calculate the angle to stop at.
+    // 0deg is at 3 o'clock. Pointer is at 12 o'clock (270deg or -90deg).
+    // We want segment `newPrizeIndex` to land under the pointer.
+    const prizeAngle = newPrizeIndex * segmentAngle + (segmentAngle / 2);
+    const targetAngle = 360 - prizeAngle;
+    
+    const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8); // Jitter within the segment
+    
+    const finalRotation = (360 * fullRotations) + targetAngle + randomOffsetInSegment;
+    
+    setTransitionDuration('0s');
+    setRotation(currentRotation.current % 360);
+    
+    setTimeout(() => {
+      setTransitionDuration('8s');
+      setRotation(finalRotation);
+      currentRotation.current = finalRotation;
+    }, 50);
 
     setTimeout(() => {
-      setTransitionDuration('8s'); // Long duration for the actual spin
-
-      const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
-      const prize = prizePool[newPrizeIndex];
       setSelectedPrize(prize);
-
-      const fullRotations = Math.floor(Math.random() * 3) + 4;
-      // Corrected calculation for the prize angle
-      const prizeAngle = newPrizeIndex * segmentAngle;
-      const targetAngle = 360 - prizeAngle - (segmentAngle / 2); // Center the pointer in the middle of the segment
-      
-      const randomOffsetInSegment = (Math.random() * 0.8 - 0.4) * segmentAngle;
-      
-      const newRotationValue = (360 * fullRotations) + targetAngle + randomOffsetInSegment;
-      currentRotation.current = newRotationValue;
-      
-      setRotation(newRotationValue);
-
-      setTimeout(() => {
-        setIsPrizeModalOpen(true);
-        setIsSpinning(false);
-        updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
-      }, 8000); 
-    }, 100); 
+      setIsPrizeModalOpen(true);
+      setIsSpinning(false);
+      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
+    }, 8050); 
   };
 
   return (
