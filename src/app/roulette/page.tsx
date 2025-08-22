@@ -157,10 +157,12 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     
+    // The prize pool is now shuffled, so we just pick an index.
     const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const prize = prizePool[newPrizeIndex];
     
     const fullRotations = Math.floor(Math.random() * 3) + 5; // 5 to 8 full rotations
+    
     // The target angle points to the middle of the prize segment.
     // CSS rotation is clockwise, so we need to calculate the angle to stop at.
     // 0deg is at 3 o'clock. Pointer is at 12 o'clock (270deg or -90deg).
@@ -170,17 +172,11 @@ export default function RoulettePage() {
     
     const randomOffsetInSegment = (Math.random() - 0.5) * (segmentAngle * 0.8); // Jitter within the segment
     
-    const finalRotation = (360 * fullRotations) + targetAngle + randomOffsetInSegment;
+    const finalRotation = currentRotation.current + (360 * fullRotations) + targetAngle + randomOffsetInSegment;
     
-    setTransitionDuration('0s');
-    setRotation(currentRotation.current % 360);
+    setRotation(finalRotation);
+    currentRotation.current = finalRotation;
     
-    setTimeout(() => {
-      setTransitionDuration('8s');
-      setRotation(finalRotation);
-      currentRotation.current = finalRotation;
-    }, 50);
-
     setTimeout(() => {
       setSelectedPrize(prize);
       setIsPrizeModalOpen(true);
@@ -302,3 +298,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
