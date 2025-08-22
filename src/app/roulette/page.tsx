@@ -169,16 +169,21 @@ export default function RoulettePage() {
     const winningPrize = prizePool[winningPrizeIndex];
     
     const fullRotations = 5 * 360;
-    const stopAngle = winningPrizeIndex * segmentAngle;
+    const stopAngle = winningPrizeIndex * segmentAngle + (segmentAngle / 2); // Center of the segment
     const targetRotation = fullRotations + (360 - stopAngle);
 
     const finalRotation = currentRotation.current + targetRotation;
 
     if (rouletteRef.current) {
+        // Reset transition to apply new transform instantly
         rouletteRef.current.style.transition = 'none';
+        // Apply the current rotation state (modulo 360 to avoid huge numbers)
         rouletteRef.current.style.transform = `rotate(${currentRotation.current % 360}deg)`;
+        
+        // Force a reflow, so the browser recognizes the change
         rouletteRef.current.offsetHeight; 
         
+        // Re-enable transition and apply the final rotation
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
@@ -224,12 +229,12 @@ export default function RoulettePage() {
                {prizePool.map((prize, index) => (
                 <div
                   key={prize.id}
-                  className="absolute top-0 left-0 w-full h-full flex justify-center"
-                  style={{ transform: `rotate(${index * segmentAngle + segmentAngle / 2}deg)` }}
+                  className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left flex justify-center items-start"
+                  style={{ transform: `rotate(${index * segmentAngle}deg)` }}
                 >
                   <div 
-                    className="absolute top-0 w-full h-1/2 flex justify-center pt-5"
-                    style={{ transform: `rotate(${-(index * segmentAngle + segmentAngle / 2)}deg)`}}
+                    className="absolute text-center"
+                    style={{ transform: `rotate(${segmentAngle / 2}deg) translateY(35px) rotate(-${segmentAngle / 2}deg) rotate(-${index * segmentAngle}deg)`}}
                     >
                      {prize.type === 'ebook' ? (
                        <Gift className="w-12 h-12 text-primary-foreground/80" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.3))' }} />
@@ -308,3 +313,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
