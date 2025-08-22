@@ -61,9 +61,9 @@ export const allRecipes: Recipe[] = [
             "Cerveza → sidra para un toque frutal sofisticado."
         ],
         accompanimentSuggestions: [
-            { text: "Frijoles refritos o guacamole", href: "/recipes/tacos-de-carnitas-caseros" },
-            { text: "Arroz mexicano con maíz y cilantro", href: "/recipes/tacos-de-carnitas-caseros" },
-            { text: "Salsa verde o roja al gusto", href: "/recipes/tacos-de-carnitas-caseros" }
+            { text: "Frijoles refritos o guacamole", href: "#" },
+            { text: "Arroz mexicano con maíz y cilantro", href: "#" },
+            { text: "Salsa verde o roja al gusto", href: "#" }
         ],
         prepTime: "2h",
         difficulty: "Media",
