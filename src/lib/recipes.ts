@@ -24,6 +24,70 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'yogur-de-coco-casero-vegano',
+        title: "Yogur de Coco Casero Vegano: ¡El Paraíso Cremoso en tu Taza!",
+        quote: "¿Cansado de los yogures sosos y sin vida? ¿Buscas una alternativa vegana que realmente te haga vibrar?",
+        description: "¡Pues prepárate para descubrir el yogur de coco casero que te va a volar la cabeza! Es cremoso, delicioso y sorprendentemente fácil de hacer. Olvídate de los procesados y únete a la revolución del yogur natural. ¡Tu paladar te lo agradecerá!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_i738b0i738b0i738.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_weyxovweyxovweyx.jpg",
+        tags: ["Desayunos", "Postres", "Vegano", "Yogur", "Coco"],
+        ingredients: [
+            "2 latas (400 ml cada una) de leche de coco entera y de buena calidad (más del 60% de grasa)",
+            "2 cucharadas de almidón de maíz (Maicena)",
+            "2-3 cucharadas de sirope de arce o agave",
+            "1 cucharadita de extracto de vainilla",
+            "2 cápsulas de probióticos veganos (o 2-3 cdas de otro yogur vegano con cultivos)"
+        ],
+        steps: [
+            "Refrigera las latas de leche de coco boca abajo durante 24 horas para separar la crema.",
+            "En una cacerola, pon solo la crema de coco sólida. Reserva el agua.",
+            "En un bol, disuelve el almidón de maíz en 2-3 cucharadas del agua de coco reservada.",
+            "Calienta la crema de coco a fuego medio-bajo. Añade la mezcla de almidón y el sirope. Remueve hasta que espese ligeramente, sin que hierva.",
+            "Retira del fuego y deja enfriar a temperatura ambiente (38-43°C).",
+            "Añade la vainilla y el polvo de las cápsulas de probióticos. Mezcla bien con una cuchara de madera.",
+            "Vierte en frascos de cristal esterilizados, cúbrelos con una tela y deja fermentar a temperatura ambiente (22-26°C) durante 24-48 horas.",
+            "Una vez tenga el sabor deseado, cierra los frascos y refrigera al menos 4 horas antes de consumir para que espese más."
+        ],
+        natiTip: "Si no tienes cápsulas de probióticos, puedes usar 2-3 cucharadas de un yogur vegano comercial con 'cultivos vivos' como iniciador. Asegúrate de que tu mezcla de coco esté tibia, no caliente, para no matar los probióticos. ¡La temperatura es la clave!",
+        prepTime: "20 min + fermentación",
+        difficulty: "Media",
+        servings: "2-3 raciones",
+        href: "/recipes/yogur-de-coco-casero-vegano",
+        dataAiHint: "vegan coconut yogurt",
+        publishedAt: "2024-06-19"
+    },
+    {
+        id: 'desayuno-mediterraneo-saludable',
+        title: "Desayuno Mediterráneo Saludable: Energía y Sabor para Empezar el Día",
+        description: "Un desayuno mediterráneo completo y delicioso con tostadas integrales, tomate fresco, jamón serrano y yogur, ideal para aquellos que buscan una comida saludable y sabrosa. Esta receta es una excelente manera de comenzar el día lleno de energía y nutrientes.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_s3v3gos3v3gos3v3.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_1zgolb1zgolb1zgo.jpg",
+        tags: ["Desayunos", "Saludable", "Fácil", "Jamón Serrano"],
+        ingredients: [
+            "2 rebanadas de pan integral",
+            "1 tomate maduro",
+            "Aceite de oliva virgen extra",
+            "Jamón serrano (al gusto)",
+            "1 vaso de zumo de naranja recién exprimido",
+            "1 yogur natural",
+            "Un puñado de nueces",
+            "Miel (opcional)"
+        ],
+        steps: [
+            "Prepara las tostadas: Tuesta las rebanadas de pan integral hasta que estén doradas.",
+            "Ralla el tomate: Ralla el tomate maduro y extiéndelo sobre las tostadas.",
+            "Añade el aceite y el jamón: Rocía las tostadas con aceite de oliva virgen extra y coloca las lonchas de jamón serrano encima.",
+            "Prepara el yogur: En un bol, vierte el yogur natural y añade las nueces. Si lo deseas, puedes endulzar con un poco de miel.",
+            "Sirve el zumo: Exprime el zumo de naranja y sírvelo junto con las tostadas y el yogur."
+        ],
+        prepTime: "10 min",
+        difficulty: "Muy fácil",
+        servings: "1 persona",
+        href: "/recipes/desayuno-mediterraneo-saludable",
+        dataAiHint: "mediterranean breakfast toast",
+        publishedAt: "2024-03-19"
+    },
+    {
         id: 'muffins-zanahoria-jengibre-coco',
         title: "Muffins de Zanahoria, Jengibre y Coco: ¡Un Desayuno Tropical y Especiado!",
         description: "Comienza tu día con una cálida explosión de sabor tropical y especiado que seguramente alegrará tu mañana. Estos muffins de zanahoria, jengibre y coco son una deliciosa reinterpretación del clásico muffin de zanahoria, ofreciéndote un toque exótico que probablemente adorarás. La zanahoria no solo aporta humedad y dulzor, sino que también simboliza un comienzo fresco, mientras que el jengibre añade un suave picante, y el coco rallado brinda una textura que te abrazará con cada bocado. ¡Prepara estos muffins y regálate un desayuno o merienda que será realmente inolvidable!",
@@ -820,3 +884,4 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
