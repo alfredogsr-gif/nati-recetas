@@ -12,10 +12,8 @@ import { EbookCard } from '@/components/ebook-card';
 import { prizeEbooks } from '@/lib/ebooks';
 import type { Ebook } from '@/lib/ebooks';
 import Image from 'next/image';
-import { Separator } from '@/components/ui/separator';
 import { RouletteIcon } from '@/components/roulette-icon';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 type Prize = (Recipe & { type: 'recipe' }) | (Ebook & { type: 'ebook' });
 
@@ -55,30 +53,53 @@ const rouletteDescriptions = [
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
   const [isPrizeModalOpen, setIsPrizeModalOpen] = useState(false);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   const [transitionEnabled, setTransitionEnabled] = useState(true);
-  const wheelRef = useRef<HTMLDivElement>(null);
+  
   const currentRotation = useRef(0);
   const prizeIndexRef = useRef<number | null>(null);
 
   const prizePool: Prize[] = useMemo(() => {
-    const recipePrizes: Prize[] = allRecipes.slice(0, 7).map(r => ({ ...r, type: 'recipe' }));
-    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 ? { ...prizeEbooks[0], type: 'ebook' } : undefined;
+    // Define a fixed pool of prizes for consistency
+    const recipeIds = [
+      'tacos-de-carnitas-caseros',
+      'ensalada-cesar-con-pollo-crujiente',
+      'tosta-de-pollo-a-limon',
+      'tarta-de-queso-la-vina',
+      'mini-cheesecakes-de-yogur',
+      'melomisu',
+      'pollo-caprese-de-supermercado',
+    ];
 
-    const pool: Prize[] = [...recipePrizes];
+    const recipePrizes: Prize[] = recipeIds
+      .map(id => allRecipes.find(r => r.id === id))
+      .filter((r): r is Recipe => !!r)
+      .map(r => ({ ...r, type: 'recipe' }));
+      
+    const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
+      ? { ...prizeEbooks[0], type: 'ebook' } 
+      : undefined;
+
+    const pool = [...recipePrizes];
     if (ebookPrize) {
-        pool.push(ebookPrize);
+        // Insert ebook at a specific position (e.g., 4th)
+        pool.splice(3, 0, ebookPrize);
     }
-    const needed = 8 - pool.length;
-    if (needed > 0 && allRecipes.length > recipePrizes.length) {
-      const moreRecipes = allRecipes.slice(recipePrizes.length, recipePrizes.length + needed).map(r => ({ ...r, type: 'recipe' as const }));
-      pool.push(...moreRecipes);
+    
+    // Ensure we have exactly 8 prizes
+    while (pool.length < 8 && allRecipes.length > pool.filter(p => p.type === 'recipe').length) {
+      const nextRecipe = allRecipes.find(r => !pool.some(p => p.id === r.id));
+      if (nextRecipe) {
+        pool.push({ ...nextRecipe, type: 'recipe' });
+      } else {
+        break; // No more unique recipes
+      }
     }
-    return pool;
+
+    return pool.slice(0, 8);
   }, []);
 
   const segmentAngle = 360 / prizePool.length;
@@ -167,9 +188,6 @@ export default function RoulettePage() {
       setRotation(newRotationValue);
 
       setTimeout(() => {
-        if (prizeIndexRef.current !== null) {
-          setSelectedPrize(prizePool[prizeIndexRef.current]);
-        }
         setIsPrizeModalOpen(true);
         setIsSpinning(false);
         updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
@@ -177,6 +195,8 @@ export default function RoulettePage() {
     }, 50); 
   };
   
+  const selectedPrize = prizeIndexRef.current !== null ? prizePool[prizeIndexRef.current] : null;
+
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
@@ -199,7 +219,6 @@ export default function RoulettePage() {
 
             {/* The roulette wheel itself */}
             <div 
-              ref={wheelRef}
               className="absolute w-full h-full rounded-full border-8 border-foreground/30 shadow-inner" 
               style={{ 
                 transform: `rotate(${rotation}deg)`,
