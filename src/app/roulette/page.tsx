@@ -157,22 +157,25 @@ export default function RoulettePage() {
     
     setIsSpinning(true);
     
-    setTransitionDuration('0.1s');
+    setTransitionDuration('0.1s'); // Short duration to "snap" to the start position
     const normalizedRotation = currentRotation.current % 360;
     setRotation(normalizedRotation);
 
     setTimeout(() => {
-      setTransitionDuration('8s');
+      setTransitionDuration('8s'); // Long duration for the actual spin
 
       const newPrizeIndex = Math.floor(Math.random() * prizePool.length);
       const prize = prizePool[newPrizeIndex];
       setSelectedPrize(prize);
 
       const fullRotations = Math.floor(Math.random() * 3) + 4;
-      const prizeAngle = 360 - (segmentAngle * newPrizeIndex) - (segmentAngle / 2);
+      // Corrected calculation for the prize angle
+      const prizeAngle = newPrizeIndex * segmentAngle;
+      const targetAngle = 360 - prizeAngle - (segmentAngle / 2); // Center the pointer in the middle of the segment
+      
       const randomOffsetInSegment = (Math.random() * 0.8 - 0.4) * segmentAngle;
       
-      const newRotationValue = normalizedRotation + (360 * fullRotations) + prizeAngle + randomOffsetInSegment;
+      const newRotationValue = (360 * fullRotations) + targetAngle + randomOffsetInSegment;
       currentRotation.current = newRotationValue;
       
       setRotation(newRotationValue);
