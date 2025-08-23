@@ -196,7 +196,6 @@ export default function RoulettePage() {
 
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
             
-            {/* The spinner arrow is static at the top */}
             <div className="absolute top-0 mt-[-2px] left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
@@ -220,7 +219,7 @@ export default function RoulettePage() {
             </div>
 
             {/* Prize layer - static */}
-            <div className="absolute inset-0 w-full h-full">
+            <div className="absolute inset-0 w-full h-full z-10">
               {prizePool.map((prize, index) => {
                   if (!prize) return null;
                   const angle = index * segmentAngle + segmentAngle / 2;
@@ -301,4 +300,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
