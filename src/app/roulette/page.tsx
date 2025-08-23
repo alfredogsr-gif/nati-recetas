@@ -91,7 +91,7 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const baseRecipePrizes: (Recipe | null)[] = [
+        const recipePrizes: (Recipe | null)[] = [
             allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
             allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
             allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
@@ -101,14 +101,14 @@ export default function RoulettePage() {
             allRecipes.find(r => r.id === 'melomisu')
         ];
 
-        let finalPrizes: Prize[] = baseRecipePrizes
+        let finalPrizes: Prize[] = recipePrizes
             .filter((p): p is Recipe => p !== null)
             .map(p => ({ ...p, type: 'recipe' }));
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-            const ebookPrize = prizeEbooks.find(ebook => !myEbookIds.includes(ebook.id));
-            if (ebookPrize) {
+            const ebookPrize = prizeEbooks[0]; // Always check for the first prize ebook
+            if (ebookPrize && !myEbookIds.includes(ebookPrize.id)) {
                 finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
             }
         } catch (e) {
