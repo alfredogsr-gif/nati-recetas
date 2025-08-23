@@ -66,7 +66,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>(baseRecipePrizes);
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
@@ -128,7 +128,13 @@ export default function RoulettePage() {
   }, []);
 
   const segments = prizePool.length;
-  if (segments === 0) return null; // Don't render if no prizes
+  if (segments === 0) {
+      // Small patch to prevent crash if localstorage fails and pool is empty
+      if (prizePool.length === 0 && baseRecipePrizes.length > 0) {
+          setPrizePool(baseRecipePrizes);
+      }
+      return null;
+  }
   const segmentAngle = 360 / segments;
 
   const gradientParts = Array.from({ length: segments }).map((_, index) => {
@@ -330,12 +336,3 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-    
-
-    
-
-    
-
-    
-
-    
