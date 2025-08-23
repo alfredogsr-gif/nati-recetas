@@ -69,9 +69,10 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>(baseRecipePrizes);
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   const [isMounted, setIsMounted] = useState(false);
+  const [wheelRadius, setWheelRadius] = useState(0);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
@@ -108,20 +109,21 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
 
     // --- Prize Pool Logic ---
+    let finalPrizes = [...baseRecipePrizes];
     if (ebookPrize) {
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
             if (!myEbookIds.includes(ebookPrize.id)) {
-                setPrizePool([...baseRecipePrizes, ebookPrize]);
-            } else {
-                setPrizePool(baseRecipePrizes);
+                finalPrizes.push(ebookPrize);
             }
         } catch (e) {
             console.error("Error checking for ebook prize", e);
-            setPrizePool(baseRecipePrizes);
         }
-    } else {
-        setPrizePool(baseRecipePrizes);
+    }
+    setPrizePool(finalPrizes);
+
+    if (rouletteRef.current) {
+      setWheelRadius(rouletteRef.current.offsetWidth / 2);
     }
 
   }, []);
@@ -207,7 +209,7 @@ export default function RoulettePage() {
   };
 
   const PrizeImage = ({ prize, index, radius }: { prize: Prize | null, index: number, radius: number }) => {
-    if (!prize) return null;
+    if (!prize || radius === 0) return null;
     
     const angle = (segmentAngle * index) + (segmentAngle / 2); // Center in segment
     const x = radius * Math.cos((angle - 90) * Math.PI / 180); // adjust for 12 o'clock start
@@ -266,7 +268,6 @@ export default function RoulettePage() {
               style={{ background: conicGradient }}
             >
                 {prizePool.map((prize, index) => {
-                    const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
                     const prizeRadius = wheelRadius * 0.65;
                     return (
                       <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={prizeRadius} />
@@ -339,5 +340,7 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
 
     
