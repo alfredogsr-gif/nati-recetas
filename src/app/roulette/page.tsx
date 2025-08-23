@@ -53,7 +53,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
@@ -93,6 +93,7 @@ export default function RoulettePage() {
     const getPrizes = () => {
         const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
         const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
+        const tartaHorchataRecipe = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
         
         const prizes: (Prize | null)[] = Array.from({ length: 8 }).map(() => null);
 
@@ -102,8 +103,11 @@ export default function RoulettePage() {
         if (tacosRecipe) {
             prizes[1] = {...tacosRecipe, type: 'recipe' as const};
         }
+        if (tartaHorchataRecipe) {
+            prizes[2] = {...tartaHorchataRecipe, type: 'recipe' as const};
+        }
         
-        setPrizePool(prizes as Prize[]);
+        setPrizePool(prizes);
     }
     getPrizes();
   }, []);
@@ -175,7 +179,9 @@ export default function RoulettePage() {
     }, 6050);
   };
 
-  const PrizeImage = ({ prize, index, radius }: { prize: Prize, index: number, radius: number }) => {
+  const PrizeImage = ({ prize, index, radius }: { prize: Prize | null, index: number, radius: number }) => {
+    if (!prize) return null;
+    
     const angle = (segmentAngle * index) + (segmentAngle / 2); // Center in segment
     const x = radius * Math.cos((angle - 90) * Math.PI / 180); // adjust for 12 o'clock start
     const y = radius * Math.sin((angle - 90) * Math.PI / 180);
@@ -228,14 +234,13 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-              {prizePool.map((prize, index) => {
-                if (!prize) return null;
-                const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
-                const prizeRadius = wheelRadius * 0.65;
-                return (
-                  <PrizeImage key={prize.id} prize={prize} index={index} radius={prizeRadius} />
-                )
-              })}
+                {prizePool.map((prize, index) => {
+                    const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
+                    const prizeRadius = wheelRadius * 0.65;
+                    return (
+                      <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={prizeRadius} />
+                    )
+                })}
             </div>
 
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
@@ -303,5 +308,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
