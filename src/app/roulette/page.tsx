@@ -269,7 +269,7 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {wheelRadius > 0 && prizePool.map((prize, index) => (
+                {prizePool.map((prize, index) => (
                    <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
                 ))}
             </div>
