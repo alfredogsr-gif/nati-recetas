@@ -46,7 +46,7 @@ export default function AppHeader() {
               "text-xl font-bold",
                isSidebarOpen ? 'md:hidden' : 'md:inline-block'
             )}>
-              Nati Recetas 🍃
+              Nati 🍃
             </span>
           </Link>
       </div>
