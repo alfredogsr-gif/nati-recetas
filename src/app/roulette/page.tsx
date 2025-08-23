@@ -60,6 +60,9 @@ const baseRecipePrizes: Prize[] = [
 .filter((p): p is Recipe => !!p)
 .map(p => ({ ...p, type: 'recipe' as const }));
 
+const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
+    ? { ...prizeEbooks[0], type: 'ebook' as const }
+    : undefined;
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -104,16 +107,36 @@ export default function RoulettePage() {
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
 
+    // --- Prize Pool Logic ---
+    if (ebookPrize) {
+        try {
+            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+            if (!myEbookIds.includes(ebookPrize.id)) {
+                setPrizePool([...baseRecipePrizes, ebookPrize]);
+            } else {
+                setPrizePool(baseRecipePrizes);
+            }
+        } catch (e) {
+            console.error("Error checking for ebook prize", e);
+            setPrizePool(baseRecipePrizes);
+        }
+    } else {
+        setPrizePool(baseRecipePrizes);
+    }
+
   }, []);
 
   const segments = prizePool.length;
 
-  if (segments === 0) {
-    if (baseRecipePrizes.length > 0) {
-      setPrizePool(baseRecipePrizes);
-    }
-    return null;
+  if (!isMounted || segments === 0) {
+    // Render a placeholder or spinner while prizes are being determined
+    return (
+        <div className="flex items-center justify-center h-full">
+            <Loader2 className="w-12 h-12 animate-spin text-primary" />
+        </div>
+    );
   }
+
   const segmentAngle = 360 / segments;
 
   const gradientParts = Array.from({ length: segments }).map((_, index) => {
@@ -242,7 +265,7 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {isMounted && prizePool.map((prize, index) => {
+                {prizePool.map((prize, index) => {
                     const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
                     const prizeRadius = wheelRadius * 0.65;
                     return (
@@ -316,3 +339,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
