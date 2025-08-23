@@ -100,19 +100,22 @@ export default function RoulettePage() {
             allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
             allRecipes.find(r => r.id === 'melomisu')
         ]
-        .filter((p): p is Recipe => p !== null)
+        .filter((p): p is Recipe => !!p)
         .map(p => ({ ...p, type: 'recipe' }));
-
+    
+        const ebookPrize = prizeEbooks[0];
         let finalPrizes: Prize[] = [...recipePrizes];
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-            const ebookPrize = prizeEbooks[0]; // Always check for the first prize ebook
             if (ebookPrize && !myEbookIds.includes(ebookPrize.id)) {
                 finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
             }
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
+             if (ebookPrize) {
+                finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
+            }
         }
         
         setPrizePool(finalPrizes);
@@ -323,6 +326,8 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+
+    
 
     
 
