@@ -213,14 +213,17 @@ export default function RoulettePage() {
     if (!prize || radius === 0) return null;
     
     const angle = (segmentAngle * index) + (segmentAngle / 2); // Center in segment
-    const x = radius * Math.cos((angle - 90) * Math.PI / 180); // adjust for 12 o'clock start
-    const y = radius * Math.sin((angle - 90) * Math.PI / 180);
+    const prizeRadius = radius * 0.65;
+    const x = prizeRadius * Math.cos((angle - 90) * Math.PI / 180); // adjust for 12 o'clock start
+    const y = prizeRadius * Math.sin((angle - 90) * Math.PI / 180);
 
     return (
       <div 
-        className="absolute w-14 h-14 top-1/2 left-1/2"
+        className="absolute top-1/2 left-1/2"
         style={{
           transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
+          width: `${radius * 0.35}px`, // Make prize image size responsive
+          height: `${radius * 0.35}px`,
         }}
       >
         <div 
@@ -233,7 +236,7 @@ export default function RoulettePage() {
               alt={prize.title}
               width={52}
               height={52}
-              className="rounded-full object-cover"
+              className="rounded-full object-cover w-full h-full"
             />
           ) : (
              <Gift className="w-8 h-8 text-primary" />
@@ -269,9 +272,8 @@ export default function RoulettePage() {
               style={{ background: conicGradient }}
             >
                 {showPrizes && prizePool.map((prize, index) => {
-                    const prizeRadius = wheelRadius * 0.65;
                     return (
-                      <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={prizeRadius} />
+                      <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
                     )
                 })}
             </div>
@@ -341,3 +343,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
