@@ -105,19 +105,6 @@ function RecipeSkeleton() {
   );
 }
 
-// Main component that fetches data
-export default function RecipePage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
-    const params = use(paramsPromise);
-    const recipe = allRecipes.find((r) => r.id === params.slug);
-
-    if (!recipe) {
-        notFound();
-    }
-
-    return <RecipeContent recipe={recipe} />;
-}
-
-
 // This component remains a client component for interactivity
 export function RecipeContent({ recipe }: { recipe: Recipe }) {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
@@ -539,4 +526,16 @@ export function RecipeContent({ recipe }: { recipe: Recipe }) {
         )}
     </div>
   );
-};
+}
+
+// Main component that fetches data
+export default function RecipePage({ params: paramsPromise }: { params: { slug: string } }) {
+    const { slug } = paramsPromise;
+    const recipe = allRecipes.find((r) => r.id === slug);
+
+    if (!recipe) {
+        notFound();
+    }
+
+    return <RecipeContent recipe={recipe} />;
+}
