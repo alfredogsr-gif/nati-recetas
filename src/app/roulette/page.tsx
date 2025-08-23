@@ -102,30 +102,14 @@ export default function RoulettePage() {
         
         const prizes: (Prize | null)[] = Array.from({ length: 8 }).map(() => null);
 
-        if (melomisuRecipe) {
-            prizes[0] = {...melomisuRecipe, type: 'recipe' as const};
-        }
-        if (tacosRecipe) {
-            prizes[1] = {...tacosRecipe, type: 'recipe' as const};
-        }
-        if (tartaHorchataRecipe) {
-            prizes[2] = {...tartaHorchataRecipe, type: 'recipe' as const};
-        }
-        if (polloCapreseRecipe) {
-            prizes[3] = {...polloCapreseRecipe, type: 'recipe' as const};
-        }
-        if (sandwichRecipe) {
-            prizes[4] = {...sandwichRecipe, type: 'recipe' as const};
-        }
-         if (huevosRancherosRecipe) {
-            prizes[5] = {...huevosRancherosRecipe, type: 'recipe' as const};
-        }
-        if (tostaPolloRecipe) {
-            prizes[6] = {...tostaPolloRecipe, type: 'recipe' as const};
-        }
-        if (prizeEbook) {
-            prizes[7] = {...prizeEbook, type: 'ebook' as const};
-        }
+        if (melomisuRecipe) prizes[0] = {...melomisuRecipe, type: 'recipe' as const};
+        if (tacosRecipe) prizes[1] = {...tacosRecipe, type: 'recipe' as const};
+        if (tartaHorchataRecipe) prizes[2] = {...tartaHorchataRecipe, type: 'recipe' as const};
+        if (polloCapreseRecipe) prizes[3] = {...polloCapreseRecipe, type: 'recipe' as const};
+        if (sandwichRecipe) prizes[4] = {...sandwichRecipe, type: 'recipe' as const};
+        if (huevosRancherosRecipe) prizes[5] = {...huevosRancherosRecipe, type: 'recipe' as const};
+        if (tostaPolloRecipe) prizes[6] = {...tostaPolloRecipe, type: 'recipe' as const};
+        if (prizeEbook) prizes[7] = {...prizeEbook, type: 'ebook' as const};
         
         setPrizePool(prizes);
     }
@@ -214,16 +198,20 @@ export default function RoulettePage() {
         }}
       >
         <div 
-          className="relative w-full h-full bg-white rounded-full shadow-md flex items-center justify-center p-1"
-          style={{ transform: `rotate(${-angle}deg)`}} // Counter-rotate the prize image
+          className="relative w-full h-full bg-white/70 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center p-1"
+          style={{ transform: `rotate(${-angle}deg)`}} // Counter-rotate the prize
         >
-          <Image
-            src={prize.image}
-            alt={prize.title}
-            width={52}
-            height={52}
-            className="rounded-full object-cover"
-          />
+          {prize.type === 'recipe' ? (
+            <Image
+              src={prize.image}
+              alt={prize.title}
+              width={52}
+              height={52}
+              className="rounded-full object-cover"
+            />
+          ) : (
+             <Gift className="w-8 h-8 text-primary" />
+          )}
         </div>
       </div>
     );
