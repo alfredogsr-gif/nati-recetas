@@ -91,7 +91,7 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const recipePrizes: Prize[] = [
+        let recipes: Prize[] = [
             allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
             allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
             allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
@@ -103,29 +103,22 @@ export default function RoulettePage() {
         .filter((p): p is Recipe => !!p)
         .map(p => ({ ...p, type: 'recipe' as const }));
 
-        const ebookPrizes: Prize[] = [];
         const prizeEbook = prizeEbooks[0];
-        const welcomeEbook = giftEbook;
+        let finalPrizes = [...recipes];
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
             if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
-                ebookPrizes.push({ ...prizeEbook, type: 'ebook' });
-            }
-             if (welcomeEbook && !myEbookIds.includes(welcomeEbook.id)) {
-                ebookPrizes.push({ ...welcomeEbook, type: 'ebook' });
+                finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
             }
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
              if (prizeEbook) {
-                ebookPrizes.push({ ...prizeEbook, type: 'ebook' });
-            }
-            if (welcomeEbook) {
-                ebookPrizes.push({ ...welcomeEbook, type: 'ebook' });
+                finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
             }
         }
         
-        setPrizePool([...ebookPrizes, ...recipePrizes]);
+        setPrizePool(finalPrizes);
     }
     getPrizes();
   }, []);
@@ -339,3 +332,4 @@ export default function RoulettePage() {
     
 
     
+
