@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -168,10 +169,7 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      // The prize is selected from the original, non-reversed pool.
-      // We must calculate the correct index from the visual winning index.
-      const prizeIndex = (segments - 1) - winningSegmentIndex;
-      const prize = prizePool[prizeIndex];
+      const prize = prizePool[(segments - 1) - winningSegmentIndex];
 
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
