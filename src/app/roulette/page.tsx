@@ -140,15 +140,15 @@ export default function RoulettePage() {
 
 
   const handleSpin = () => {
-    const realPrizes = prizePool.filter(p => p !== null) as Prize[];
-    if (isSpinning || realPrizes.length === 0) return;
+    const availablePrizes = prizePool.filter(p => p !== null);
+    if (isSpinning || availablePrizes.length === 0) return;
 
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    const winningPrize = realPrizes[Math.floor(Math.random() * realPrizes.length)];
-    const winningPrizeIndex = prizePool.findIndex(p => p?.id === winningPrize.id);
-    
+    const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
+    const winningPrize = prizePool[winningPrizeIndex];
+
     const fullRotations = 5 * 360;
     const targetAngle = 270 - (winningPrizeIndex * segmentAngle) - (segmentAngle / 2);
 
@@ -161,10 +161,14 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      setSelectedPrize(winningPrize);
-      setIsPrizeModalOpen(true);
+      if(winningPrize) {
+        setSelectedPrize(winningPrize);
+        setIsPrizeModalOpen(true);
+        updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
+      } else {
+        // Handle "no prize" scenario if needed
+      }
       setIsSpinning(false);
-      updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
     }, 6050);
   };
 
@@ -293,4 +297,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
