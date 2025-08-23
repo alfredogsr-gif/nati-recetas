@@ -12,6 +12,7 @@ import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
 import Link from 'next/link';
+import { PrizeImage } from '@/components/roulette-prize';
 
 type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
@@ -56,43 +57,6 @@ const ebookPrize: Prize | undefined = prizeEbooks.length > 0
     ? { ...prizeEbooks[0], type: 'ebook' as const }
     : undefined;
 
-const PrizeImage = ({ prize, index, radius, segmentAngle }: { prize: Prize | null, index: number, radius: number, segmentAngle: number }) => {
-    if (!prize || radius === 0) return null;
-    
-    const angle = segmentAngle * index + segmentAngle / 2; // Center of the segment
-    const prizeRadius = radius * 0.65; // Position from center
-    const x = prizeRadius * Math.cos((angle - 90) * (Math.PI / 180));
-    const y = prizeRadius * Math.sin((angle - 90) * (Math.PI / 180));
-    const prizeSize = radius * 0.35; // Size of the prize image container
-
-    return (
-      <div 
-        className="absolute top-1/2 left-1/2 flex items-center justify-center"
-        style={{
-          width: `${prizeSize}px`,
-          height: `${prizeSize}px`,
-          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
-        }}
-      >
-        <div 
-          className="relative w-full h-full bg-white/70 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center p-1"
-          style={{ transform: `rotate(${-angle}deg)`}} // Counter-rotate the prize content
-        >
-          {prize.type === 'recipe' ? (
-            <Image
-              src={prize.image}
-              alt={prize.title}
-              width={52}
-              height={52}
-              className="rounded-full object-cover w-full h-full"
-            />
-          ) : (
-             <Gift className="w-8 h-8 text-primary" />
-          )}
-        </div>
-      </div>
-    );
-};
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -160,8 +124,7 @@ export default function RoulettePage() {
         setWheelRadius(rouletteRef.current.offsetWidth / 2);
       }
     };
-    // We need to call it once, but also make sure it runs after the initial render.
-    setTimeout(updateRadius, 0); 
+    updateRadius();
     window.addEventListener('resize', updateRadius);
     return () => window.removeEventListener('resize', updateRadius);
 
