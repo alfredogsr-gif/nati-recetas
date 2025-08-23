@@ -22,7 +22,7 @@ const rouletteColors = [
 ];
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
-    <Card className="flex-1 bg-muted/50 border-dashed w-full">
+    <Card className="flex-1 bg-muted/50 border-dashed w-full sm:w-auto">
         <CardContent className="p-4 flex items-center gap-3 justify-center">
             <div className="bg-primary/10 p-2 rounded-lg">
                 {icon}
@@ -131,7 +131,7 @@ export default function RoulettePage() {
     };
 
     // Use a timeout to ensure the element is rendered and has a size
-    const timer = setTimeout(updateRadius, 0);
+    const timer = setTimeout(updateRadius, 100); // Increased delay slightly for stability
     window.addEventListener('resize', updateRadius);
 
     return () => {
@@ -139,7 +139,7 @@ export default function RoulettePage() {
         window.removeEventListener('resize', updateRadius);
     };
 
-  }, [wheelRadius]);
+  }, []); // Changed wheelRadius dependency to run once
 
   const segments = prizePool.length;
 
@@ -320,3 +320,4 @@ export default function RoulettePage() {
   );
 }
 
+    
