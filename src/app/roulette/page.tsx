@@ -105,13 +105,14 @@ export default function RoulettePage() {
     // --- Prize Logic ---
     const getPrizes = () => {
         let finalPrizes: Prize[] = [...baseRecipePrizes];
-        const prizeEbook = prizeEbooks[0];
+        const prizeEbook = prizeEbooks.find(e => e.href === 'https://payhip.com/b/Pdjiy');
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
             
             if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
                 const prizeEbookWithType: Prize = { ...prizeEbook, type: 'ebook' };
+                // Add the ebook to the prize pool
                 finalPrizes.unshift(prizeEbookWithType); 
             }
         } catch (e) {
@@ -336,3 +337,5 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+
+    
