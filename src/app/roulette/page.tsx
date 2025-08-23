@@ -96,37 +96,25 @@ export default function RoulettePage() {
         
         const prizeEbook = availableEbooks.length > 0 ? availableEbooks[0] : null;
 
-        const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
-        const tartaHorchataRecipe = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
-        const polloCapreseRecipe = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
-        const sandwichRecipe = allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima');
-        const huevosRancherosRecipe = allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola');
-        const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
-        const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+        const recipePrizes: (Recipe | null)[] = [
+            allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
+            allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
+            allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
+            allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima'),
+            allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola'),
+            allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
+            allRecipes.find(r => r.id === 'melomisu')
+        ];
 
-        const allPrizeRecipes = [
-            prizeEbook,
-            tacosRecipe,
-            tartaHorchataRecipe,
-            polloCapreseRecipe,
-            sandwichRecipe,
-            huevosRancherosRecipe,
-            tostaPolloRecipe,
-            melomisuRecipe
-        ].filter(Boolean); // Filter out null/undefined
+        let finalPrizes: Prize[] = recipePrizes
+            .filter((p): p is Recipe => p !== null)
+            .map(p => ({ ...p, type: 'recipe' }));
 
-        let prizes: Prize[] = [];
-        allPrizeRecipes.forEach(p => {
-            if (p) { // Type guard
-                if ('price' in p || 'isStoreItem' in p) {
-                    prizes.push({ ...(p as Ebook), type: 'ebook' });
-                } else {
-                    prizes.push({ ...(p as Recipe), type: 'recipe' });
-                }
-            }
-        });
+        if (prizeEbook) {
+            finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
+        }
         
-        setPrizePool(prizes);
+        setPrizePool(finalPrizes);
     }
     getPrizes();
   }, []);
@@ -309,7 +297,7 @@ export default function RoulettePage() {
                   fill
                   style={{objectFit: 'cover'}}
                 />
-                 <div className="absolute top-4 right-16 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                 <div className="absolute top-4 left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
                     ¡PREMIO!
                 </div>
               </div>
@@ -334,7 +322,5 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-
-    
 
     
