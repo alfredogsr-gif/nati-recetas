@@ -194,12 +194,12 @@ export default function RoulettePage() {
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
-
+            
             {/* The spinner arrow is static at the top */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
+            <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
-            
+
             {/* The spinning part */}
             <div 
               ref={rouletteRef}
