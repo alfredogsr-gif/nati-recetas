@@ -148,9 +148,8 @@ export default function RoulettePage() {
     
     const winningSegmentIndex = 5; // Math.floor(Math.random() * segments);
     
-    const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
-    
     const baseRotation = 5 * 360; 
+    const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
     const finalRotation = baseRotation + (360 - targetAngle);
     
     if (rouletteRef.current) {
