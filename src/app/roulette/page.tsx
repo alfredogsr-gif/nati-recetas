@@ -148,11 +148,15 @@ export default function RoulettePage() {
     // FOR DEBUGGING: Force a winner
     const winningSegmentIndex = 3; //Math.floor(Math.random() * segments);
     
+    // Correct angle calculation for the visual spin
+    const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
-    const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
+    const finalAngle = targetAngle + randomOffset;
     
     const baseRotation = 5 * 360; 
-    const finalRotation = baseRotation + (360 - targetAngle);
+    // The final rotation is the base rotation plus the extra rotation to land on the correct segment.
+    // The target is `360 - finalAngle` because rotation is clockwise.
+    const finalRotation = baseRotation + (360 - finalAngle);
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
@@ -222,10 +226,7 @@ export default function RoulettePage() {
       </div>
     );
   };
-
-  // Reverse the prize pool for visual rendering so it matches the conic gradient direction
-  const visualPrizePool = [...prizePool].reverse();
-
+  
   return (
     <div className="animate-fade-in-up flex flex-col items-center justify-center h-full text-center p-4 no-scrollbar">
       <Card className="w-full max-w-2xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
@@ -251,7 +252,7 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {visualPrizePool.map((prize, index) => {
+                {prizePool.map((prize, index) => {
                     const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
                     const prizeRadius = wheelRadius * 0.65;
                     return (
