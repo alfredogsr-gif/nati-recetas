@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -100,7 +99,7 @@ export default function RoulettePage() {
         const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
         const prizeEbook = prizeEbooks[0];
         
-        const prizes: (Prize | null)[] = [];
+        let prizes: (Prize | null)[] = [];
         if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
         if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
         if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
@@ -110,6 +109,8 @@ export default function RoulettePage() {
         if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
         
+        // Reverse for visual drawing order to match conic-gradient
+        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -144,17 +145,14 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    // Forcing the first prize for testing
-    const winningSegmentIndex = 0; // Math.floor(Math.random() * segments);
-    
-    // The visual prize and the logical prize must match
-    const prize = prizePool[winningSegmentIndex];
+    // Forcing a prize for testing
+    const winningSegmentIndex = 1; // Math.floor(Math.random() * segments);
     
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
     
     const baseRotation = 5 * 360; 
-    const finalRotation = baseRotation - targetAngle; // We subtract to spin counter-clockwise, matching the visual order
+    const finalRotation = baseRotation - targetAngle;
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
@@ -170,6 +168,11 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
+      // The prize is selected from the original, non-reversed pool.
+      // We must calculate the correct index from the visual winning index.
+      const prizeIndex = (segments - 1) - winningSegmentIndex;
+      const prize = prizePool.length > prizeIndex ? prizePool[prizeIndex] : null;
+
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
         setWinningPrize(prize);
@@ -322,5 +325,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
