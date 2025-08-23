@@ -21,17 +21,15 @@ const rouletteColors = [
 ];
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
-    <Card className="flex-1 bg-muted/50 border-dashed w-full sm:w-auto">
-        <CardContent className="p-4 flex items-center gap-3 justify-center">
-            <div className="bg-primary/10 p-2 rounded-lg">
-                {icon}
-            </div>
-            <div>
-                <p className="font-bold text-lg text-foreground">{value}</p>
-                <p className="text-xs text-muted-foreground">{label}</p>
-            </div>
-        </CardContent>
-    </Card>
+    <div className="flex items-center gap-3">
+        <div className="bg-primary/10 p-2 rounded-lg">
+            {icon}
+        </div>
+        <div>
+            <p className="font-bold text-lg text-foreground">{value}</p>
+            <p className="text-xs text-muted-foreground">{label}</p>
+        </div>
+    </div>
 );
 
 const rouletteTitles = [
@@ -276,11 +274,13 @@ export default function RoulettePage() {
             </Button>
           </div>
 
-          <div className="w-full flex flex-col sm:flex-row justify-around items-center gap-4">
-              <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
-              <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
-              <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
-          </div>
+           <Card className="w-full bg-muted/50 border-dashed">
+                <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4 sm:gap-8">
+                    <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
+                    <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
+                    <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
+                </CardContent>
+            </Card>
         </CardContent>
       </Card>
 
@@ -321,3 +321,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
