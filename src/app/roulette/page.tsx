@@ -68,11 +68,13 @@ export default function RoulettePage() {
   const [randomDescription, setRandomDescription] = useState('');
   const [prizePool, setPrizePool] = useState<Prize[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
 
   useEffect(() => {
+    setIsMounted(true);
     // --- Stats Logic ---
     let storedStats;
     try {
@@ -129,12 +131,12 @@ export default function RoulettePage() {
   }, []);
 
   const segments = prizePool.length;
+
   if (segments === 0) {
-      // Small patch to prevent crash if localstorage fails and pool is empty
-      if (prizePool.length === 0 && baseRecipePrizes.length > 0) {
-          setPrizePool(baseRecipePrizes);
-      }
-      return null;
+    if (baseRecipePrizes.length > 0) {
+      setPrizePool(baseRecipePrizes);
+    }
+    return null;
   }
   const segmentAngle = 360 / segments;
 
@@ -264,7 +266,7 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {prizePool.map((prize, index) => {
+                {isMounted && prizePool.map((prize, index) => {
                     const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
                     const prizeRadius = wheelRadius * 0.65;
                     return (
@@ -339,5 +341,6 @@ export default function RoulettePage() {
   );
 
     
+
 
 
