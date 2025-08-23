@@ -105,7 +105,7 @@ export default function RoulettePage() {
     // --- Prize Logic ---
     const getPrizes = () => {
         let finalPrizes: Prize[] = [...baseRecipePrizes];
-        const prizeEbook = prizeEbooks.find(e => e.href === 'https://payhip.com/b/Pdjiy');
+        const prizeEbook = prizeEbooks.find(e => e.id === 'ebook-premio-ruleta');
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
@@ -339,3 +339,4 @@ export default function RoulettePage() {
   );
 
     
+
