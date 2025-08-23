@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Loader2, Gift, Users, Eye } from "lucide-react";
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
-import { prizeEbooks, type Ebook } from '@/lib/ebooks';
+import { prizeEbooks, giftEbook, type Ebook } from '@/lib/ebooks';
 import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
@@ -17,7 +17,7 @@ type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
 const rouletteColors = [
     '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf',
-    '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff',
+    '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff', '#e0c6ff'
 ];
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
@@ -101,24 +101,31 @@ export default function RoulettePage() {
             allRecipes.find(r => r.id === 'melomisu')
         ]
         .filter((p): p is Recipe => !!p)
-        .map(p => ({ ...p, type: 'recipe' }));
-    
-        const ebookPrize = prizeEbooks[0];
-        let finalPrizes: Prize[] = [...recipePrizes];
+        .map(p => ({ ...p, type: 'recipe' as const }));
+
+        const ebookPrizes: Prize[] = [];
+        const prizeEbook = prizeEbooks[0];
+        const welcomeEbook = giftEbook;
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-            if (ebookPrize && !myEbookIds.includes(ebookPrize.id)) {
-                finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
+            if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
+                ebookPrizes.push({ ...prizeEbook, type: 'ebook' });
+            }
+             if (welcomeEbook && !myEbookIds.includes(welcomeEbook.id)) {
+                ebookPrizes.push({ ...welcomeEbook, type: 'ebook' });
             }
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
-             if (ebookPrize) {
-                finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
+             if (prizeEbook) {
+                ebookPrizes.push({ ...prizeEbook, type: 'ebook' });
+            }
+            if (welcomeEbook) {
+                ebookPrizes.push({ ...welcomeEbook, type: 'ebook' });
             }
         }
         
-        setPrizePool(finalPrizes);
+        setPrizePool([...ebookPrizes, ...recipePrizes]);
     }
     getPrizes();
   }, []);
