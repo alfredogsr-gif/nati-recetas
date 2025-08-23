@@ -144,14 +144,13 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    // Forcing a prize for testing
-    const winningSegmentIndex = 1; // Math.floor(Math.random() * segments);
+    const winningSegmentIndex = 2; // Math.floor(Math.random() * segments);
     
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
     
     const baseRotation = 5 * 360; 
-    const finalRotation = baseRotation - targetAngle;
+    const finalRotation = baseRotation + (360 - targetAngle);
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
