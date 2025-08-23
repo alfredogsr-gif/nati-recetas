@@ -146,17 +146,13 @@ export default function RoulettePage() {
     setWinningPrize(null);
     
     // FOR DEBUGGING: Force a winner
-    const winningSegmentIndex = 3; //Math.floor(Math.random() * segments);
+    const winningSegmentIndex = 4; // Math.floor(Math.random() * segments);
     
     // Correct angle calculation for the visual spin
-    const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
-    const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
-    const finalAngle = targetAngle + randomOffset;
+    const targetAngle = 360 - (winningSegmentIndex * segmentAngle) - (segmentAngle / 2);
     
     const baseRotation = 5 * 360; 
-    // The final rotation is the base rotation plus the extra rotation to land on the correct segment.
-    // The target is `360 - finalAngle` because rotation is clockwise.
-    const finalRotation = baseRotation + (360 - finalAngle);
+    const finalRotation = baseRotation + targetAngle;
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
