@@ -58,6 +58,21 @@ const getPrizes = (): (Prize | null)[] => {
     prizes[0] = { ...melomisuRecipe, type: 'recipe' }; // Top slice (pink)
   }
 
+  const ebookPrize = prizeEbooks[0];
+  if (ebookPrize) {
+      prizes[2] = { ...ebookPrize, type: 'ebook' }; // light yellow
+  }
+
+  const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
+  if (tacosRecipe) {
+    prizes[4] = { ...tacosRecipe, type: 'recipe' }; // light blue
+  }
+
+  const tartaHorchata = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
+  if (tartaHorchata) {
+      prizes[6] = { ...tartaHorchata, type: 'recipe' }; // light purple
+  }
+
   return prizes;
 };
 
@@ -73,6 +88,7 @@ export default function RoulettePage() {
   const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
+  const rotationRef = useRef(0);
 
   useEffect(() => {
     setPrizePool(getPrizes());
@@ -127,7 +143,8 @@ export default function RoulettePage() {
 
   const conicGradient = `conic-gradient(${gradientParts})`;
 
-  const updateAndSaveStats = (newSpins: number, newPrizes: number, newVisits: number) => {
+  const updateAndSaveStats = (newSpins: number, hasWon: boolean, newVisits: number) => {
+    const newPrizes = hasWon ? stats.prizes + 1 : stats.prizes;
     const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
     setStats(newStats);
     try {
@@ -144,24 +161,25 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
     
-    const winningPrizeIndex = 0; // Hardcoded to Melomisu for now
+    const winningPrizeIndex = Math.floor(Math.random() * segments);
     
-    // Calculate the angle to stop at the middle of the winning segment
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
-    const targetAngle = 360 - (winningPrizeIndex * segmentAngle + segmentAngle / 2 + randomOffset);
+    const targetAngle = winningPrizeIndex * segmentAngle + segmentAngle / 2 + randomOffset;
     
     const baseRotation = 5 * 360; 
     const finalRotation = baseRotation + targetAngle;
     
     if (rouletteRef.current) {
+        const currentRotation = rotationRef.current % 360;
         rouletteRef.current.style.transition = 'none';
-        rouletteRef.current.style.transform = `rotate(0deg)`;
-
-        // Force a reflow to apply the reset before the animation
+        rouletteRef.current.style.transform = `rotate(${currentRotation}deg)`;
+        
         rouletteRef.current.offsetHeight; 
         
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
         rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
+        
+        rotationRef.current = finalRotation;
     }
     
     setTimeout(() => {
@@ -169,8 +187,8 @@ export default function RoulettePage() {
       if (actualWinningPrize) {
         setSelectedPrize(actualWinningPrize);
         setIsPrizeModalOpen(true);
-        updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
       }
+      updateAndSaveStats(stats.spins + 1, !!actualWinningPrize, stats.visits + 1);
       setIsSpinning(false);
     }, 6050);
   };
@@ -195,20 +213,22 @@ export default function RoulettePage() {
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
             
-            <div 
-              ref={rouletteRef}
-              className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
-              style={{ background: conicGradient }}
-            >
-              {Array.from({ length: segments }).map((_, index) => (
-                  <div
-                      key={index}
-                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-0"
-                      style={{
-                          transform: `rotate(${index * segmentAngle}deg)`,
-                      }}
-                  />
-              ))}
+            <div className="absolute inset-0 w-full h-full pointer-events-none rounded-full">
+              <div 
+                ref={rouletteRef}
+                className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
+                style={{ background: conicGradient }}
+              >
+                {Array.from({ length: segments }).map((_, index) => (
+                    <div
+                        key={index}
+                        className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-0"
+                        style={{
+                            transform: `rotate(${index * segmentAngle}deg)`,
+                        }}
+                    />
+                ))}
+              </div>
             </div>
 
             {/* Static Prize Images Layer */}
@@ -292,5 +312,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
