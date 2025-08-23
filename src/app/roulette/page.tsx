@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Loader2, Gift, Users, Eye } from "lucide-react";
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
-import { prizeEbooks, giftEbook, type Ebook } from '@/lib/ebooks';
+import { prizeEbooks, type Ebook } from '@/lib/ebooks';
 import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
@@ -48,12 +48,25 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
+const baseRecipePrizes: Prize[] = [
+    allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
+    allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
+    allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
+    allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima'),
+    allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola'),
+    allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
+    allRecipes.find(r => r.id === 'melomisu')
+]
+.filter((p): p is Recipe => !!p)
+.map(p => ({ ...p, type: 'recipe' as const }));
+
+
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  const [prizePool, setPrizePool] = useState<Prize[]>(baseRecipePrizes);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
@@ -91,20 +104,8 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        let recipes: Prize[] = [
-            allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
-            allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
-            allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
-            allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima'),
-            allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola'),
-            allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
-            allRecipes.find(r => r.id === 'melomisu')
-        ]
-        .filter((p): p is Recipe => !!p)
-        .map(p => ({ ...p, type: 'recipe' as const }));
-
+        let finalPrizes: Prize[] = [...baseRecipePrizes];
         const prizeEbook = prizeEbooks[0];
-        let finalPrizes = [...recipes];
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
@@ -326,10 +327,4 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-
     
-
-    
-
-    
-
