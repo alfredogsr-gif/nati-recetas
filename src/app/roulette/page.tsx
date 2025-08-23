@@ -167,7 +167,11 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      const prize = prizePool[winningSegmentIndex];
+      // FIX: The visual segments are in opposite order of the prizePool array.
+      // We calculate the correct prize index based on the visual stop.
+      const actualPrizeIndex = (segments - winningSegmentIndex) % segments;
+      const prize = prizePool[actualPrizeIndex];
+
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
         setWinningPrize(prize);
