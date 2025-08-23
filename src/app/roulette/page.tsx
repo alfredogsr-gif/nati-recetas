@@ -97,6 +97,7 @@ export default function RoulettePage() {
         const polloCapreseRecipe = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
         const sandwichRecipe = allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima');
         const huevosRancherosRecipe = allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola');
+        const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
         
         const prizes: (Prize | null)[] = Array.from({ length: 8 }).map(() => null);
 
@@ -117,6 +118,9 @@ export default function RoulettePage() {
         }
          if (huevosRancherosRecipe) {
             prizes[5] = {...huevosRancherosRecipe, type: 'recipe' as const};
+        }
+        if (tostaPolloRecipe) {
+            prizes[6] = {...tostaPolloRecipe, type: 'recipe' as const};
         }
         
         setPrizePool(prizes);
