@@ -148,17 +148,16 @@ export default function RoulettePage() {
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const winningPrize = prizePool[winningPrizeIndex];
 
-    const baseRotation = currentRotation.current;
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = (winningPrizeIndex * segmentAngle) + (segmentAngle / 2) + randomOffset;
     
-    const finalRotation = (5 * 360) + (360 - targetAngle);
-
-    currentRotation.current = finalRotation;
+    const finalRotation = currentRotation.current + (5 * 360) + (360 - targetAngle);
+    
+    currentRotation.current = finalRotation % 360;
 
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
-        rouletteRef.current.style.transform = `rotate(${currentRotation.current}deg)`;
+        rouletteRef.current.style.transform = `rotate(${finalRotation}deg)`;
     }
     
     setTimeout(() => {
@@ -194,37 +193,24 @@ export default function RoulettePage() {
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[30px] border-b-primary"></div>
             </div>
 
-            {/* The spinning part */}
+            {/* The spinning part with colors and prizes */}
             <div 
               ref={rouletteRef}
               className="absolute w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
-              style={{ background: conicGradient, transform: `rotate(${currentRotation.current}deg)` }}
+              style={{ background: conicGradient }}
             >
-              {/* Segment dividers */}
-              {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
-                  <div
-                      key={index}
-                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
-                      style={{
-                          transform: `rotate(${index * segmentAngle}deg)`,
-                      }}
-                  />
-              ))}
-            </div>
-
-            {/* Prize images are inside a static container now */}
-            <div className="absolute w-full h-full z-10">
+              {/* Prize images are inside the spinning part now, but rotated to stay upright */}
                {prizePool.map((prize, index) => {
                   if (!prize) return null;
                   const angle = index * segmentAngle + segmentAngle / 2;
-                  const radius = '35%'; // Distance from center
+                  const radius = '35%';
                   const prizeColor = rouletteColors[index % rouletteColors.length];
                   return (
                       <div
                           key={index}
                           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center"
                           style={{
-                             transform: `rotate(${angle}deg) translate(0, -${radius}) rotate(-${angle}deg)`,
+                             transform: `rotate(${angle}deg) translateY(-${radius}) rotate(-${angle}deg)`,
                           }}
                       >
                            <div 
@@ -242,8 +228,19 @@ export default function RoulettePage() {
                       </div>
                   );
               })}
+
+               {/* Segment dividers */}
+              {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
+                  <div
+                      key={index}
+                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-10"
+                      style={{
+                          transform: `rotate(${index * segmentAngle}deg)`,
+                      }}
+                  />
+              ))}
             </div>
-            
+
             {/* Center button */}
             <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-20 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
