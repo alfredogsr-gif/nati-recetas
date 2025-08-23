@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Loader2, Gift, Users, Eye } from "lucide-react";
 import type { Recipe } from '@/lib/recipes';
 import { allRecipes } from '@/lib/recipes';
-import { prizeEbooks, type Ebook } from '@/lib/ebooks';
+import { prizeEbooks, giftEbook, type Ebook } from '@/lib/ebooks';
 import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
@@ -109,16 +109,28 @@ export default function RoulettePage() {
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+            
+            // Add the welcome gift ebook if the user doesn't have it
+            if (giftEbook && !myEbookIds.includes(giftEbook.id)) {
+                const welcomeEbookWithTpe: Prize = { ...giftEbook, type: 'ebook' };
+                finalPrizes.unshift(welcomeEbookWithTpe);
+            }
+
+            // Add the exclusive prize ebook if the user doesn't have it
             if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
-                // Add the prize ebook if the user doesn't have it
                 const prizeEbookWithTpe: Prize = { ...prizeEbook, type: 'ebook' };
                 finalPrizes.unshift(prizeEbookWithTpe);
             }
+
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
              if (prizeEbook) {
                 const prizeEbookWithTpe: Prize = { ...prizeEbook, type: 'ebook' };
                 finalPrizes.unshift(prizeEbookWithTpe);
+            }
+             if (giftEbook) {
+                const welcomeEbookWithTpe: Prize = { ...giftEbook, type: 'ebook' };
+                finalPrizes.unshift(welcomeEbookWithTpe);
             }
         }
         
@@ -330,6 +342,8 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+    
+
     
 
     
