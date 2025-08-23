@@ -91,7 +91,7 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const recipePrizes: (Recipe | null)[] = [
+        const recipePrizes: Prize[] = [
             allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
             allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
             allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
@@ -99,11 +99,11 @@ export default function RoulettePage() {
             allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola'),
             allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
             allRecipes.find(r => r.id === 'melomisu')
-        ];
+        ]
+        .filter((p): p is Recipe => p !== null)
+        .map(p => ({ ...p, type: 'recipe' }));
 
-        let finalPrizes: Prize[] = recipePrizes
-            .filter((p): p is Recipe => p !== null)
-            .map(p => ({ ...p, type: 'recipe' }));
+        let finalPrizes: Prize[] = [...recipePrizes];
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
@@ -323,5 +323,7 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+
+    
 
     
