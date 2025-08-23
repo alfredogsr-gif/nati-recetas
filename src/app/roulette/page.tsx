@@ -4,14 +4,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Gift, Users, Eye, Sparkles } from "lucide-react";
-import { allRecipes } from '@/lib/recipes';
-import { RecipeCard } from '@/components/recipe-card';
+import { Loader2, Gift, Users, Eye } from "lucide-react";
 import type { Recipe } from '@/lib/recipes';
-import { EbookCard } from '@/components/ebook-card';
-import { prizeEbooks } from '@/lib/ebooks';
 import type { Ebook } from '@/lib/ebooks';
-import Image from 'next/image';
 import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -50,49 +45,16 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-const getPrizes = (): (Prize | null)[] => {
-  const prizes: (Prize | null)[] = Array(8).fill(null);
-  
-  const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
-  if (melomisuRecipe) {
-    prizes[0] = { ...melomisuRecipe, type: 'recipe' }; // Top slice (pink)
-  }
-
-  const ebookPrize = prizeEbooks[0];
-  if (ebookPrize) {
-      prizes[2] = { ...ebookPrize, type: 'ebook' }; // light yellow
-  }
-
-  const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
-  if (tacosRecipe) {
-    prizes[4] = { ...tacosRecipe, type: 'recipe' }; // light blue
-  }
-
-  const tartaHorchata = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
-  if (tartaHorchata) {
-      prizes[6] = { ...tartaHorchata, type: 'recipe' }; // light purple
-  }
-
-  return prizes;
-};
-
-
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
-  const [isPrizeModalOpen, setIsPrizeModalOpen] = useState(false);
-  const [selectedPrize, setSelectedPrize] = useState<Prize | null>(null);
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  
-  const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
 
   useEffect(() => {
-    setPrizePool(getPrizes());
-
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -131,7 +93,7 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
   }, []);
 
-  const segments = prizePool.length > 0 ? prizePool.length : 8;
+  const segments = 8;
   const segmentAngle = 360 / segments;
 
   const gradientParts = Array.from({ length: segments }).map((_, index) => {
@@ -143,9 +105,8 @@ export default function RoulettePage() {
 
   const conicGradient = `conic-gradient(${gradientParts})`;
 
-  const updateAndSaveStats = (newSpins: number, hasWon: boolean, newVisits: number) => {
-    const newPrizes = hasWon ? stats.prizes + 1 : stats.prizes;
-    const newStats = { spins: newSpins, prizes: newPrizes, visits: newVisits, timestamp: Date.now() };
+  const updateAndSaveStats = (newSpins: number, newVisits: number) => {
+    const newStats = { ...stats, spins: newSpins, visits: newVisits, timestamp: Date.now() };
     setStats(newStats);
     try {
       localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
@@ -159,7 +120,6 @@ export default function RoulettePage() {
     if (isSpinning) return;
 
     setIsSpinning(true);
-    setSelectedPrize(null);
     
     const winningPrizeIndex = Math.floor(Math.random() * segments);
     
@@ -183,12 +143,7 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      const actualWinningPrize = prizePool[winningPrizeIndex];
-      if (actualWinningPrize) {
-        setSelectedPrize(actualWinningPrize);
-        setIsPrizeModalOpen(true);
-      }
-      updateAndSaveStats(stats.spins + 1, !!actualWinningPrize, stats.visits + 1);
+      updateAndSaveStats(stats.spins + 1, stats.visits + 1);
       setIsSpinning(false);
     }, 6050);
   };
@@ -213,59 +168,29 @@ export default function RoulettePage() {
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
             
-            <div className="absolute inset-0 w-full h-full pointer-events-none rounded-full">
-              <div 
-                ref={rouletteRef}
-                className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
-                style={{ background: conicGradient }}
-              >
-                {Array.from({ length: segments }).map((_, index) => (
-                    <div
-                        key={index}
-                        className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-0"
-                        style={{
-                            transform: `rotate(${index * segmentAngle}deg)`,
-                        }}
-                    />
-                ))}
-              </div>
+            <div 
+              ref={rouletteRef}
+              className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
+              style={{ background: conicGradient }}
+            >
+              {Array.from({ length: segments }).map((_, index) => (
+                  <div
+                      key={index}
+                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-0"
+                      style={{
+                          transform: `rotate(${index * segmentAngle}deg)`,
+                      }}
+                  />
+              ))}
             </div>
 
-            {/* Static Prize Images Layer */}
-            <div className="absolute inset-0 w-full h-full z-10 pointer-events-none rounded-full">
-              {prizePool.map((prize, index) => {
-                  if (!prize) return null;
-                  const angle = index * segmentAngle;
-                  const radius = '35%'; // Adjust this to position prizes
-                  return (
-                      <div
-                          key={index}
-                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center"
-                          style={{
-                              transform: `rotate(${angle + segmentAngle / 2}deg) translateY(-${radius}) rotate(-${angle + segmentAngle / 2}deg)`,
-                          }}
-                      >
-                          <div className="absolute rounded-full overflow-hidden shadow-lg p-1 bg-white/50 backdrop-blur-sm">
-                              <Image
-                                  src={prize.image}
-                                  alt={prize.title}
-                                  width={56}
-                                  height={56}
-                                  className="rounded-full object-cover w-14 h-14"
-                              />
-                          </div>
-                      </div>
-                  );
-              })}
-            </div>
-            
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-30 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
           
           <div className="flex justify-center">
-            <Button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
+            <Button onClick={handleSpin} disabled={isSpinning} size="lg" className="text-lg font-bold min-w-[200px] rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-150">
               {isSpinning ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -287,28 +212,6 @@ export default function RoulettePage() {
 
         </CardContent>
       </Card>
-      
-       <Dialog open={isPrizeModalOpen} onOpenChange={setIsPrizeModalOpen}>
-        <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl shadow-2xl">
-          {selectedPrize && (
-            <>
-              <DialogHeader className="p-6 pb-0">
-                <div className="flex items-center gap-3 mb-2">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                    <DialogTitle className="text-2xl font-bold text-left !m-0">¡Y el premio es...!</DialogTitle>
-                </div>
-              </DialogHeader>
-              <div className="p-6 pt-2">
-                {selectedPrize.type === 'recipe' ? (
-                    <RecipeCard recipe={selectedPrize} />
-                ) : (
-                    <EbookCard ebook={selectedPrize} />
-                )}
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
