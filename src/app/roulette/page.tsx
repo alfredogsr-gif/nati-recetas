@@ -146,7 +146,7 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    const winningSegmentIndex = 6;
+    const winningSegmentIndex = 5; // Math.floor(Math.random() * segments);
     
     const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
     
