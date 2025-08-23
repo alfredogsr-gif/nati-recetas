@@ -66,7 +66,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  const [prizePool, setPrizePool] = useState<Prize[]>(baseRecipePrizes);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   
@@ -104,30 +104,6 @@ export default function RoulettePage() {
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
 
-    // --- Prize Logic ---
-    const getPrizes = () => {
-        let finalPrizes: Prize[] = [...baseRecipePrizes];
-        const prizeEbook = prizeEbooks.find(e => e.id === 'ebook-premio-ruleta');
-
-        try {
-            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-            
-            if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
-                const prizeEbookWithType: Prize = { ...prizeEbook, type: 'ebook' };
-                // Add the ebook to the prize pool
-                finalPrizes.unshift(prizeEbookWithType); 
-            }
-        } catch (e) {
-            console.error("Error reading ebooks from localStorage", e);
-             if (prizeEbook) {
-                const prizeEbookWithType: Prize = { ...prizeEbook, type: 'ebook' };
-                finalPrizes.unshift(prizeEbookWithType);
-            }
-        }
-        
-        setPrizePool(finalPrizes);
-    }
-    getPrizes();
   }, []);
 
   const segments = prizePool.length;
@@ -339,8 +315,4 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-
-    
-
-
-
+}
