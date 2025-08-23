@@ -110,9 +110,7 @@ export default function RoulettePage() {
         if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
         
-        // The visual segments are in reverse order of the prizePool array.
-        // We reverse the prizePool so logic and visual match.
-        setPrizePool(prizes.reverse());
+        setPrizePool(prizes);
     }
     getPrizes();
   }, []);
@@ -141,19 +139,22 @@ export default function RoulettePage() {
   };
 
   const handleSpin = () => {
-    if (isSpinning) return;
+    if (isSpinning || prizePool.length === 0) return;
 
     setIsSpinning(true);
     setWinningPrize(null);
     
+    // Forcing the first prize for testing
     const winningSegmentIndex = 0; // Math.floor(Math.random() * segments);
+    
+    // The visual prize and the logical prize must match
     const prize = prizePool[winningSegmentIndex];
     
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
     
     const baseRotation = 5 * 360; 
-    const finalRotation = baseRotation + targetAngle;
+    const finalRotation = baseRotation - targetAngle; // We subtract to spin counter-clockwise, matching the visual order
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
@@ -173,10 +174,14 @@ export default function RoulettePage() {
       if (prize) {
         setWinningPrize(prize);
         if (prize.type === 'ebook') {
-            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-            if (!myEbookIds.includes(prize.id)) {
-                myEbookIds.push(prize.id);
-                localStorage.setItem('myEbooks', JSON.stringify(myEbookIds));
+            try {
+                const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+                if (!myEbookIds.includes(prize.id)) {
+                    myEbookIds.push(prize.id);
+                    localStorage.setItem('myEbooks', JSON.stringify(myEbookIds));
+                }
+            } catch (e) {
+                console.error("Error saving ebook prize", e);
             }
         }
       }
@@ -288,8 +293,8 @@ export default function RoulettePage() {
                 <Image
                   src={winningPrize.image}
                   alt={winningPrize.title}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{objectFit: 'cover'}}
                 />
                  <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
                     ¡PREMIO!
