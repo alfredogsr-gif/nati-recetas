@@ -276,7 +276,7 @@ export default function RoulettePage() {
           </div>
 
            <Card className="w-full bg-muted/50 border-dashed">
-                <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4 sm:gap-8">
+                <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4 sm:gap-6">
                     <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
                     <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
                     <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
@@ -322,4 +322,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
