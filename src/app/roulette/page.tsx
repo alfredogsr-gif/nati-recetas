@@ -55,7 +55,7 @@ const getPrizes = (): (Prize | null)[] => {
   
   const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
   if (melomisuRecipe) {
-    prizes[7] = { ...melomisuRecipe, type: 'recipe' }; // Pink slice
+    prizes[0] = { ...melomisuRecipe, type: 'recipe' }; // Top slice (pink)
   }
 
   return prizes;
@@ -144,13 +144,11 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setSelectedPrize(null);
 
-    // Before spinning, reset transition and rotation to avoid compounding
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'none';
         rouletteRef.current.style.transform = `rotate(0deg)`;
     }
 
-    // Force a reflow to apply the reset instantly
     rouletteRef.current?.offsetHeight; 
     
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
@@ -173,8 +171,6 @@ export default function RoulettePage() {
         setSelectedPrize(actualWinningPrize);
         setIsPrizeModalOpen(true);
         updateAndSaveStats(stats.spins + 1, stats.prizes + 1, stats.visits + 1);
-      } else {
-        // Handle "no prize" scenario if needed
       }
       setIsSpinning(false);
     }, 6050);
@@ -200,13 +196,11 @@ export default function RoulettePage() {
               <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
             </div>
 
-            {/* The spinning part */}
             <div 
               ref={rouletteRef}
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-              {/* Segment dividers */}
               {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
                   <div
                       key={index}
@@ -217,13 +211,12 @@ export default function RoulettePage() {
                   />
               ))}
             </div>
-
-            {/* Prize layer - static */}
-            <div className="absolute inset-0 w-full h-full z-10">
+            
+            <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
               {prizePool.map((prize, index) => {
                   if (!prize) return null;
                   const angle = index * segmentAngle + segmentAngle / 2;
-                  const radius = '35%'; // Distance from center
+                  const radius = '35%';
                   return (
                       <div
                           key={index}
@@ -246,7 +239,6 @@ export default function RoulettePage() {
               })}
             </div>
 
-            {/* Center button */}
             <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-30 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
@@ -300,3 +292,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
