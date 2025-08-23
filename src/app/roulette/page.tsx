@@ -309,7 +309,7 @@ export default function RoulettePage() {
                   fill
                   style={{objectFit: 'cover'}}
                 />
-                 <div className="absolute top-4 right-14 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                 <div className="absolute top-4 right-16 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
                     ¡PREMIO!
                 </div>
               </div>
@@ -334,5 +334,7 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+
+    
 
     
