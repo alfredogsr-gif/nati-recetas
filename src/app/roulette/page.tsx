@@ -22,15 +22,17 @@ const rouletteColors = [
 ];
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
-    <div className="flex items-center gap-3">
-        <div className="bg-primary/10 p-2 rounded-lg">
-            {icon}
-        </div>
-        <div>
-            <p className="font-bold text-lg text-foreground">{value}</p>
-            <p className="text-xs text-muted-foreground">{label}</p>
-        </div>
-    </div>
+    <Card className="flex-1 bg-muted/50 border-dashed w-full">
+        <CardContent className="p-4 flex items-center gap-3 justify-center">
+            <div className="bg-primary/10 p-2 rounded-lg">
+                {icon}
+            </div>
+            <div>
+                <p className="font-bold text-lg text-foreground">{value}</p>
+                <p className="text-xs text-muted-foreground">{label}</p>
+            </div>
+        </CardContent>
+    </Card>
 );
 
 const rouletteTitles = [
@@ -121,14 +123,23 @@ export default function RoulettePage() {
     // --- Wheel Radius Logic ---
     const updateRadius = () => {
       if (rouletteRef.current) {
-        setWheelRadius(rouletteRef.current.offsetWidth / 2);
+        const newRadius = rouletteRef.current.offsetWidth / 2;
+        if (newRadius !== wheelRadius) {
+            setWheelRadius(newRadius);
+        }
       }
     };
-    updateRadius();
-    window.addEventListener('resize', updateRadius);
-    return () => window.removeEventListener('resize', updateRadius);
 
-  }, []);
+    // Use a timeout to ensure the element is rendered and has a size
+    const timer = setTimeout(updateRadius, 0);
+    window.addEventListener('resize', updateRadius);
+
+    return () => {
+        clearTimeout(timer);
+        window.removeEventListener('resize', updateRadius);
+    };
+
+  }, [wheelRadius]);
 
   const segments = prizePool.length;
 
@@ -263,13 +274,11 @@ export default function RoulettePage() {
             </Button>
           </div>
 
-          <Card className="w-full bg-muted/50 border-dashed">
-              <CardContent className="p-4 flex flex-col sm:flex-row justify-around items-center gap-4">
-                  <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
-                  <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
-                  <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
-              </CardContent>
-          </Card>
+          <div className="w-full flex flex-col sm:flex-row justify-around items-center gap-4">
+              <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
+              <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
+              <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
+          </div>
         </CardContent>
       </Card>
 
@@ -310,3 +319,4 @@ export default function RoulettePage() {
     </div>
   );
 }
+
