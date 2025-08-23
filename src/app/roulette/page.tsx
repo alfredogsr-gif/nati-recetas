@@ -183,26 +183,6 @@ export default function RoulettePage() {
               ))}
             </div>
 
-            {/* Static layer for prizes */}
-            <div className="absolute inset-0 pointer-events-none">
-              {prizeEbooks.length > 0 && (
-                <div 
-                  className="absolute w-16 h-16 top-1/2 left-1/2"
-                  style={{
-                    transform: `translate(-50%, -50%) translateY(-35%) rotate(${segmentAngle / 2}deg) translateY(65%) rotate(-${segmentAngle / 2}deg)`
-                  }}
-                >
-                  <Image 
-                    src={prizeEbooks[0].image}
-                    alt={prizeEbooks[0].title}
-                    width={64}
-                    height={64}
-                    className="rounded-full shadow-md object-cover"
-                  />
-                </div>
-              )}
-            </div>
-
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
