@@ -54,14 +54,7 @@ export default function RoulettePage() {
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
 
-  const [prizePool, setPrizePool] = useState<(Ebook | null)[]>([]);
-
   useEffect(() => {
-    // Populate prize pool
-    const prizes = Array(8).fill(null);
-    prizes[0] = prizeEbooks[0]; // Place the ebook in the first slot
-    setPrizePool(prizes);
-
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -100,7 +93,7 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
   }, []);
 
-  const segments = prizePool.length;
+  const segments = 8;
   const segmentAngle = 360 / segments;
 
   const gradientParts = Array.from({ length: segments }).map((_, index) => {
@@ -182,37 +175,6 @@ export default function RoulettePage() {
                {/* This div rotates */}
             </div>
 
-            {/* Static container for prizes, does not rotate */}
-            <div className="absolute inset-0 pointer-events-none">
-              {prizePool.map((prize, index) => {
-                if (!prize) return null;
-                const angle = segmentAngle * index;
-                const prizeRadius = '70%'; // How far from the center the prize is
-                const x = `calc(50% + ${prizeRadius} * ${Math.cos((angle - 90) * (Math.PI / 180))} - 32px)`;
-                const y = `calc(50% + ${prizeRadius} * ${Math.sin((angle - 90) * (Math.PI / 180))} - 32px)`;
-
-                 if (index === 0) { // Only render the first prize for now
-                   return (
-                      <div 
-                        key={prize.id}
-                        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16"
-                      >
-                         <div className="w-full h-full rounded-full bg-white/70 backdrop-blur-sm shadow-lg p-1 flex items-center justify-center">
-                            <Image
-                                src={prize.image}
-                                alt={prize.title}
-                                width={64}
-                                height={64}
-                                className="rounded-full object-cover"
-                            />
-                         </div>
-                      </div>
-                   );
-                 }
-                 return null;
-              })}
-            </div>
-
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
@@ -244,4 +206,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
