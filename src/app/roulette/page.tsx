@@ -12,6 +12,7 @@ import { RouletteIcon } from '@/components/roulette-icon';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
 import { PrizeImage } from '@/components/roulette-prize';
+import Link from 'next/link';
 
 type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
