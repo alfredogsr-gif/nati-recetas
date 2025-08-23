@@ -73,7 +73,6 @@ export default function RoulettePage() {
   const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
-  const currentRotation = useRef(0);
 
   useEffect(() => {
     setPrizePool(getPrizes());
@@ -144,14 +143,24 @@ export default function RoulettePage() {
 
     setIsSpinning(true);
     setSelectedPrize(null);
+
+    // Before spinning, reset transition and rotation to avoid compounding
+    if (rouletteRef.current) {
+        rouletteRef.current.style.transition = 'none';
+        rouletteRef.current.style.transform = `rotate(0deg)`;
+    }
+
+    // Force a reflow to apply the reset instantly
+    rouletteRef.current?.offsetHeight; 
     
     const winningPrizeIndex = Math.floor(Math.random() * prizePool.length);
     const winningPrize = prizePool[winningPrizeIndex];
-
+    
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = 360 - (winningPrizeIndex * segmentAngle + segmentAngle / 2 + randomOffset);
     
-    const finalRotation = (5 * 360) + targetAngle;
+    const baseRotation = 5 * 360; 
+    const finalRotation = baseRotation + targetAngle;
     
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
@@ -185,55 +194,56 @@ export default function RoulettePage() {
         <CardContent className="p-6 space-y-8 flex flex-col items-center">
 
           <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto flex items-center justify-center">
+
             {/* The spinner arrow is static at the top */}
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
-              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[30px] border-b-primary"></div>
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20" style={{ filter: 'drop-shadow(0 4px 3px rgba(0,0,0,0.2))' }}>
+              <div className="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[30px] border-t-primary"></div>
+            </div>
+            
+            {/* The spinning part */}
+            <div 
+              ref={rouletteRef}
+              className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
+              style={{ background: conicGradient }}
+            >
+              {/* Segment dividers */}
+              {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
+                  <div
+                      key={index}
+                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-10"
+                      style={{
+                          transform: `rotate(${index * segmentAngle}deg)`,
+                      }}
+                  />
+              ))}
             </div>
 
-            <div className="w-full h-full">
-                {/* The spinning part */}
-                <div 
-                  ref={rouletteRef}
-                  className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
-                  style={{ background: conicGradient }}
-                >
-                    {/* Prize images */}
-                   {prizePool.map((prize, index) => {
-                      if (!prize) return null;
-                      const angle = index * segmentAngle + segmentAngle / 2;
-                      const radius = '35%'; // Distance from center
-                      return (
-                          <div
-                              key={index}
-                              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center"
-                              style={{
-                                 transform: `rotate(${angle}deg) translateY(-${radius}) rotate(-${angle}deg)`,
-                              }}
-                          >
-                               <div className="absolute rounded-full overflow-hidden shadow-lg p-1 bg-white/50 backdrop-blur-sm">
-                                  <Image
-                                      src={prize.image}
-                                      alt={prize.title}
-                                      width={56}
-                                      height={56}
-                                      className="rounded-full object-cover w-14 h-14"
-                                  />
-                              </div>
-                          </div>
-                      );
-                  })}
-
-                   {/* Segment dividers */}
-                  {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
+            {/* Prize layer - static */}
+            <div className="absolute inset-0 w-full h-full">
+              {prizePool.map((prize, index) => {
+                  if (!prize) return null;
+                  const angle = index * segmentAngle + segmentAngle / 2;
+                  const radius = '35%'; // Distance from center
+                  return (
                       <div
                           key={index}
-                          className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom z-10"
+                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center"
                           style={{
-                              transform: `rotate(${index * segmentAngle}deg)`,
+                              transform: `rotate(${angle}deg) translateY(-${radius}) rotate(-${angle}deg)`,
                           }}
-                      />
-                  ))}
-                </div>
+                      >
+                           <div className="absolute rounded-full overflow-hidden shadow-lg p-1 bg-white/50 backdrop-blur-sm">
+                              <Image
+                                  src={prize.image}
+                                  alt={prize.title}
+                                  width={56}
+                                  height={56}
+                                  className="rounded-full object-cover w-14 h-14"
+                              />
+                          </div>
+                      </div>
+                  );
+              })}
             </div>
 
             {/* Center button */}
