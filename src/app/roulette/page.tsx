@@ -164,19 +164,21 @@ export default function RoulettePage() {
   };
 
   const PrizeImage = ({ prize, index, radius }: { prize: Prize, index: number, radius: number }) => {
-    const angle = (segmentAngle * index) - (segmentAngle / 2) - 90; // Center in segment, adjust for 12 o'clock start
-    const x = radius * Math.cos(angle * Math.PI / 180);
-    const y = radius * Math.sin(angle * Math.PI / 180);
+    const angle = (segmentAngle * index) + (segmentAngle / 2); // Center in segment
+    const x = radius * Math.cos((angle - 90) * Math.PI / 180); // adjust for 12 o'clock start
+    const y = radius * Math.sin((angle - 90) * Math.PI / 180);
 
     return (
       <div 
         className="absolute w-20 h-20 top-1/2 left-1/2"
         style={{
-          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${-rotationRef.current}deg)`,
-          transition: 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)',
+          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
         }}
       >
-        <div className="relative w-full h-full bg-white rounded-full shadow-md flex items-center justify-center p-1">
+        <div 
+          className="relative w-full h-full bg-white rounded-full shadow-md flex items-center justify-center p-1"
+          style={{ transform: `rotate(${-angle}deg)`}} // Counter-rotate the prize image
+        >
           <Image
             src={prize.image}
             alt={prize.title}
@@ -215,7 +217,7 @@ export default function RoulettePage() {
               style={{ background: conicGradient }}
             >
               {prizePool.map((prize, index) => {
-                const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 1;
+                const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
                 const prizeRadius = wheelRadius * 0.65; // Place prizes at 65% of the radius
                 return (
                   <PrizeImage key={prize.id} prize={prize} index={index} radius={prizeRadius} />
