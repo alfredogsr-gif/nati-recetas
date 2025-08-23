@@ -102,15 +102,14 @@ export default function RoulettePage() {
 
         let prizes: Prize[] = [];
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
-        if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
-        if (huevosRancherosRecipe) prizes.push({...huevosRancherosRecipe, type: 'recipe' as const});
-        if (sandwichRecipe) prizes.push({...sandwichRecipe, type: 'recipe' as const});
-        if (polloCapreseRecipe) prizes.push({...polloCapreseRecipe, type: 'recipe' as const});
-        if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
         if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
+        if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
+        if (polloCapreseRecipe) prizes.push({...polloCapreseRecipe, type: 'recipe' as const});
+        if (sandwichRecipe) prizes.push({...sandwichRecipe, type: 'recipe' as const});
+        if (huevosRancherosRecipe) prizes.push({...huevosRancherosRecipe, type: 'recipe' as const});
+        if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
         
-        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -146,7 +145,7 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    const winningSegmentIndex = 5; // Huevos Rancheros
+    const winningSegmentIndex = Math.floor(Math.random() * prizePool.length);
     
     const baseRotation = 5 * 360; 
     const winningAngle = (winningSegmentIndex * segmentAngle);
