@@ -6,11 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Gift, Users, Eye } from "lucide-react";
 import type { Recipe } from '@/lib/recipes';
-import type { Ebook } from '@/lib/ebooks';
-import { prizeEbooks } from '@/lib/ebooks';
+import { allRecipes } from '@/lib/recipes';
+import { prizeEbooks, type Ebook } from '@/lib/ebooks';
 import { RouletteIcon } from '@/components/roulette-icon';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import Image from 'next/image';
+import Link from 'next/link';
+
+type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
 const rouletteColors = [
     '#ffadad', '#ffd6a5', '#fdffb6', '#caffbf',
@@ -50,38 +53,31 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
+  const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
 
   useEffect(() => {
+    // --- Stats Logic ---
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
     } catch (e) {
       storedStats = {};
     }
-
     const now = Date.now();
-    
     let currentSpins = storedStats.spins || 1400 + Math.floor(Math.random() * 200);
     let currentPrizes = storedStats.prizes || 150 + Math.floor(Math.random() * 50);
     let currentVisits = storedStats.visits || 8000 + Math.floor(Math.random() * 1000);
-
     if (storedStats.timestamp) {
         const hoursPassed = Math.max(1, (now - storedStats.timestamp) / (1000 * 60 * 60));
         currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
         currentPrizes += Math.floor(Math.random() * 1 * hoursPassed);
         currentVisits += Math.floor(Math.random() * 10 * hoursPassed);
     }
-
-    const newStats = {
-        spins: currentSpins,
-        prizes: currentPrizes,
-        visits: currentVisits,
-        timestamp: now,
-    };
-
+    const newStats = { spins: currentSpins, prizes: currentPrizes, visits: currentVisits, timestamp: now };
     setStats(newStats);
     try {
         localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
@@ -89,8 +85,15 @@ export default function RoulettePage() {
         console.error("Failed to save initial stats to localStorage", error);
     }
     
+    // --- Title/Description Logic ---
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
+
+    // --- Prize Logic ---
+    const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+    if (melomisuRecipe) {
+      setPrizePool([{ ...melomisuRecipe, type: 'recipe' }]);
+    }
   }, []);
 
   const segments = 8;
@@ -105,8 +108,9 @@ export default function RoulettePage() {
 
   const conicGradient = `conic-gradient(${gradientParts})`;
 
-  const updateAndSaveStats = (newSpins: number, newVisits: number) => {
-    const newStats = { ...stats, spins: newSpins, visits: newVisits, timestamp: Date.now() };
+  const updateAndSaveStats = (newSpins: number, newVisits: number, hasWon: boolean) => {
+    const newPrizes = hasWon ? stats.prizes + 1 : stats.prizes;
+    const newStats = { ...stats, spins: newSpins, visits: newVisits, prizes: newPrizes, timestamp: Date.now() };
     setStats(newStats);
     try {
       localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
@@ -119,11 +123,12 @@ export default function RoulettePage() {
     if (isSpinning) return;
 
     setIsSpinning(true);
+    setWinningPrize(null);
     
-    const winningPrizeIndex = Math.floor(Math.random() * segments);
+    const winningSegmentIndex = Math.floor(Math.random() * segments);
     
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
-    const targetAngle = winningPrizeIndex * segmentAngle + segmentAngle / 2 + randomOffset;
+    const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
     
     const baseRotation = 5 * 360; 
     const finalRotation = baseRotation + targetAngle;
@@ -142,9 +147,46 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      updateAndSaveStats(stats.spins + 1, stats.visits + 1);
+      const prize = prizePool.find((_, index) => index === winningSegmentIndex);
+      updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
+      if (prize) {
+        setWinningPrize(prize);
+        if (prize.type === 'ebook') {
+            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+            if (!myEbookIds.includes(prize.id)) {
+                myEbookIds.push(prize.id);
+                localStorage.setItem('myEbooks', JSON.stringify(myEbookIds));
+            }
+        }
+      }
       setIsSpinning(false);
     }, 6050);
+  };
+
+  const PrizeImage = ({ prize, index, radius }: { prize: Prize, index: number, radius: number }) => {
+    const angle = (segmentAngle * index) - (segmentAngle / 2) - 90; // Center in segment, adjust for 12 o'clock start
+    const x = radius * Math.cos(angle * Math.PI / 180);
+    const y = radius * Math.sin(angle * Math.PI / 180);
+
+    return (
+      <div 
+        className="absolute w-20 h-20 top-1/2 left-1/2"
+        style={{
+          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${-rotationRef.current}deg)`,
+          transition: 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)',
+        }}
+      >
+        <div className="relative w-full h-full bg-white rounded-full shadow-md flex items-center justify-center p-1">
+          <Image
+            src={prize.image}
+            alt={prize.title}
+            width={72}
+            height={72}
+            className="rounded-full object-cover"
+          />
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -172,7 +214,13 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-               {/* This div rotates */}
+              {prizePool.map((prize, index) => {
+                const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 1;
+                const prizeRadius = wheelRadius * 0.65; // Place prizes at 65% of the radius
+                return (
+                  <PrizeImage key={prize.id} prize={prize} index={index} radius={prizeRadius} />
+                )
+              })}
             </div>
 
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
@@ -200,9 +248,43 @@ export default function RoulettePage() {
                   <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
               </CardContent>
           </Card>
-
         </CardContent>
       </Card>
+
+      <Dialog open={!!winningPrize} onOpenChange={() => setWinningPrize(null)}>
+        <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl shadow-2xl">
+          {winningPrize && (
+            <>
+              <div className="relative h-64 w-full">
+                <Image
+                  src={winningPrize.image}
+                  alt={winningPrize.title}
+                  layout="fill"
+                  objectFit="cover"
+                />
+                 <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                    ¡PREMIO!
+                </div>
+              </div>
+              <div className="p-6 text-center">
+                <DialogHeader>
+                    <DialogTitle className="text-2xl font-bold">{winningPrize.title}</DialogTitle>
+                    <DialogDescription className="text-muted-foreground text-base pt-2">
+                        {winningPrize.description}
+                    </DialogDescription>
+                </DialogHeader>
+                <Button asChild className="w-full mt-4">
+                    {winningPrize.type === 'ebook' ? (
+                         <a href={winningPrize.href} target="_blank" rel="noopener noreferrer">Descargar E-book</a>
+                    ) : (
+                        <Link href={winningPrize.href}>Ver Receta</Link>
+                    )}
+                </Button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
