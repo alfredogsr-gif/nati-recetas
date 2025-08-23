@@ -154,7 +154,7 @@ export default function RoulettePage() {
     
     const finalRotation = (5 * 360) + (360 - targetAngle);
 
-    currentRotation.current += finalRotation;
+    currentRotation.current = finalRotation;
 
     if (rouletteRef.current) {
         rouletteRef.current.style.transition = 'transform 6s cubic-bezier(0.25, 1, 0.5, 1)';
@@ -198,9 +198,22 @@ export default function RoulettePage() {
             <div 
               ref={rouletteRef}
               className="absolute w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
-              style={{ background: conicGradient, transform: 'rotate(0deg)' }}
+              style={{ background: conicGradient, transform: `rotate(${currentRotation.current}deg)` }}
             >
-               {/* Prize images are inside the spinning part */}
+              {/* Segment dividers */}
+              {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
+                  <div
+                      key={index}
+                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
+                      style={{
+                          transform: `rotate(${index * segmentAngle}deg)`,
+                      }}
+                  />
+              ))}
+            </div>
+
+            {/* Prize images are inside a static container now */}
+            <div className="absolute w-full h-full z-10">
                {prizePool.map((prize, index) => {
                   if (!prize) return null;
                   const angle = index * segmentAngle + segmentAngle / 2;
@@ -229,21 +242,10 @@ export default function RoulettePage() {
                       </div>
                   );
               })}
-
-              {/* Segment dividers */}
-              {prizePool.length > 1 && Array.from({ length: segments }).map((_, index) => (
-                  <div
-                      key={index}
-                      className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-foreground/20 origin-bottom"
-                      style={{
-                          transform: `rotate(${index * segmentAngle}deg)`,
-                      }}
-                  />
-              ))}
             </div>
             
             {/* Center button */}
-            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-40 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={handleSpin} disabled={isSpinning || prizePool.filter(p=>p).length === 0} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-20 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
                 <RouletteIcon size="lg" />
             </button>
           </div>
