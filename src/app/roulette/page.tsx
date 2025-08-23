@@ -110,6 +110,8 @@ export default function RoulettePage() {
         if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
         
+        // Reverse the order for visual rendering to match conic gradient
+        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -145,14 +147,13 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    // FOR DEBUGGING: Force a winner
-    const winningSegmentIndex = 4; // Math.floor(Math.random() * segments);
+    const winningSegmentIndex = 5; // Math.floor(Math.random() * segments);
     
     // Correct angle calculation for the visual spin
-    const targetAngle = 360 - (winningSegmentIndex * segmentAngle) - (segmentAngle / 2);
+    const targetAngle = (winningSegmentIndex * segmentAngle) + (segmentAngle / 2);
     
     const baseRotation = 5 * 360; 
-    const finalRotation = baseRotation + targetAngle;
+    const finalRotation = baseRotation + (360 - targetAngle);
     
     if (rouletteRef.current) {
         const currentRotation = rotationRef.current % 360;
