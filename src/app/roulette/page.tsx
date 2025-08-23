@@ -100,18 +100,19 @@ export default function RoulettePage() {
         const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
         const prizeEbook = prizeEbooks[0];
         
-        const prizes: (Prize | null)[] = Array.from({ length: 8 }).map(() => null);
-
-        if (melomisuRecipe) prizes[0] = {...melomisuRecipe, type: 'recipe' as const};
-        if (tacosRecipe) prizes[1] = {...tacosRecipe, type: 'recipe' as const};
-        if (tartaHorchataRecipe) prizes[2] = {...tartaHorchataRecipe, type: 'recipe' as const};
-        if (polloCapreseRecipe) prizes[3] = {...polloCapreseRecipe, type: 'recipe' as const};
-        if (sandwichRecipe) prizes[4] = {...sandwichRecipe, type: 'recipe' as const};
-        if (huevosRancherosRecipe) prizes[5] = {...huevosRancherosRecipe, type: 'recipe' as const};
-        if (tostaPolloRecipe) prizes[6] = {...tostaPolloRecipe, type: 'recipe' as const};
-        if (prizeEbook) prizes[7] = {...prizeEbook, type: 'ebook' as const};
+        const prizes: (Prize | null)[] = [];
+        if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
+        if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
+        if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
+        if (polloCapreseRecipe) prizes.push({...polloCapreseRecipe, type: 'recipe' as const});
+        if (sandwichRecipe) prizes.push({...sandwichRecipe, type: 'recipe' as const});
+        if (huevosRancherosRecipe) prizes.push({...huevosRancherosRecipe, type: 'recipe' as const});
+        if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
+        if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
         
-        setPrizePool(prizes);
+        // The visual segments are in reverse order of the prizePool array.
+        // We reverse the prizePool so logic and visual match.
+        setPrizePool(prizes.reverse());
     }
     getPrizes();
   }, []);
@@ -146,6 +147,7 @@ export default function RoulettePage() {
     setWinningPrize(null);
     
     const winningSegmentIndex = 0; // Math.floor(Math.random() * segments);
+    const prize = prizePool[winningSegmentIndex];
     
     const randomOffset = (Math.random() - 0.5) * (segmentAngle * 0.8);
     const targetAngle = winningSegmentIndex * segmentAngle + segmentAngle / 2 + randomOffset;
@@ -167,11 +169,6 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      // FIX: The visual segments are in opposite order of the prizePool array.
-      // We calculate the correct prize index based on the visual stop.
-      const actualPrizeIndex = (segments - winningSegmentIndex) % segments;
-      const prize = prizePool[actualPrizeIndex];
-
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
         setWinningPrize(prize);
@@ -320,3 +317,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
