@@ -208,24 +208,23 @@ export default function RoulettePage() {
   const PrizeImage = ({ prize, index, radius }: { prize: Prize | null, index: number, radius: number }) => {
     if (!prize || radius === 0) return null;
     
-    const angle = segmentAngle * index;
+    const angle = (segmentAngle * index) + (segmentAngle / 2);
     const prizeRadius = radius * 0.65;
     const x = prizeRadius * Math.cos((angle - 90) * Math.PI / 180);
     const y = prizeRadius * Math.sin((angle - 90) * Math.PI / 180);
-    const prizeAngle = angle + (segmentAngle / 2);
 
     return (
       <div 
         className="absolute top-1/2 left-1/2"
         style={{
-          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${prizeAngle}deg)`,
+          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
           width: `${radius * 0.35}px`,
           height: `${radius * 0.35}px`,
         }}
       >
         <div 
           className="relative w-full h-full bg-white/70 backdrop-blur-sm rounded-full shadow-md flex items-center justify-center p-1"
-          style={{ transform: `rotate(${-prizeAngle}deg)`}} // Counter-rotate the prize
+          style={{ transform: `rotate(${-angle}deg)`}} // Counter-rotate the prize
         >
           {prize.type === 'recipe' ? (
             <Image
@@ -268,11 +267,9 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {wheelRadius > 0 && prizePool.map((prize, index) => {
-                    return (
-                      <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
-                    )
-                })}
+                {wheelRadius > 0 && prizePool.map((prize, index) => (
+                   <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
+                ))}
             </div>
 
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
@@ -340,5 +337,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
