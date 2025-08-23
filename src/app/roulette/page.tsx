@@ -66,7 +66,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<Prize[]>(baseRecipePrizes);
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
@@ -110,12 +110,15 @@ export default function RoulettePage() {
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
             if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
-                finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
+                // Add the prize ebook if the user doesn't have it
+                const prizeEbookWithTpe: Prize = { ...prizeEbook, type: 'ebook' };
+                finalPrizes.unshift(prizeEbookWithTpe);
             }
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
              if (prizeEbook) {
-                finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
+                const prizeEbookWithTpe: Prize = { ...prizeEbook, type: 'ebook' };
+                finalPrizes.unshift(prizeEbookWithTpe);
             }
         }
         
@@ -327,4 +330,6 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
+    
+
     
