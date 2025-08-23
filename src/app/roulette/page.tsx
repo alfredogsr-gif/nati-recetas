@@ -109,17 +109,16 @@ export default function RoulettePage() {
 
         try {
             const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-
-            // Add the exclusive prize ebook if the user doesn't have it
+            
             if (prizeEbook && !myEbookIds.includes(prizeEbook.id)) {
                 const prizeEbookWithType: Prize = { ...prizeEbook, type: 'ebook' };
-                finalPrizes.unshift(prizeEbookWithType); // Add to the beginning
+                finalPrizes.unshift(prizeEbookWithType); 
             }
         } catch (e) {
             console.error("Error reading ebooks from localStorage", e);
              if (prizeEbook) {
-                const prizeEbookWithTpe: Prize = { ...prizeEbook, type: 'ebook' };
-                finalPrizes.unshift(prizeEbookWithTpe);
+                const prizeEbookWithType: Prize = { ...prizeEbook, type: 'ebook' };
+                finalPrizes.unshift(prizeEbookWithType);
             }
         }
         
@@ -306,7 +305,7 @@ export default function RoulettePage() {
                   fill
                   style={{objectFit: 'cover'}}
                 />
-                 <div className="absolute top-4 left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                 <div className="absolute top-4 left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-lg z-10">
                     ¡PREMIO!
                 </div>
               </div>
