@@ -73,6 +73,7 @@ export default function RoulettePage() {
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [wheelRadius, setWheelRadius] = useState(0);
+  const [showPrizes, setShowPrizes] = useState(false);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(0);
@@ -124,6 +125,7 @@ export default function RoulettePage() {
 
     if (rouletteRef.current) {
       setWheelRadius(rouletteRef.current.offsetWidth / 2);
+      setShowPrizes(true);
     }
 
   }, []);
@@ -267,7 +269,7 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {prizePool.map((prize, index) => {
+                {showPrizes && prizePool.map((prize, index) => {
                     const prizeRadius = wheelRadius * 0.65;
                     return (
                       <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={prizeRadius} />
@@ -340,6 +342,8 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
 
     
 
