@@ -91,22 +91,19 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const recipes = allRecipes.filter(r => ['melomisu'].includes(r.id)).map(r => ({...r, type: 'recipe' as const}));
-        // For now, only recipes. Can add ebooks later.
-        // const ebooks = prizeEbooks.map(e => ({...e, type: 'ebook' as const}));
-        const prizes: Prize[] = [...recipes];
+        const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+        const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
         
-        // Fill up to 8 segments, leaving some empty if not enough prizes
-        const finalPrizePool = Array.from({ length: 8 }).map((_, index) => {
-            return prizes[index] || null;
-        });
+        const prizes: (Prize | null)[] = Array.from({ length: 8 }).map(() => null);
 
-        // For this test, we only have one prize, let's put it in the first slot
-        const singlePrize = recipes[0];
-        const prizePoolWithOneItem = Array.from({ length: 8 }).map((_, index) => index === 0 ? singlePrize : null);
-
-
-        setPrizePool(prizePoolWithOneItem as Prize[]);
+        if (melomisuRecipe) {
+            prizes[0] = {...melomisuRecipe, type: 'recipe' as const};
+        }
+        if (tacosRecipe) {
+            prizes[1] = {...tacosRecipe, type: 'recipe' as const};
+        }
+        
+        setPrizePool(prizes as Prize[]);
     }
     getPrizes();
   }, []);
@@ -306,3 +303,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
