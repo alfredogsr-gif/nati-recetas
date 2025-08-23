@@ -53,7 +53,7 @@ export default function RoulettePage() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
-  const [prizePool, setPrizePool] = useState<(Prize | null)[]>([]);
+  const [prizePool, setPrizePool] = useState<Prize[]>([]);
   const [winningPrize, setWinningPrize] = useState<Prize | null>(null);
   
   const rouletteRef = useRef<HTMLDivElement>(null);
@@ -100,7 +100,7 @@ export default function RoulettePage() {
         const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
         const prizeEbook = prizeEbooks[0];
         
-        let prizes: (Prize | null)[] = [];
+        let prizes: Prize[] = [];
         if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
         if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
         if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
@@ -110,8 +110,6 @@ export default function RoulettePage() {
         if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
         
-        // Reverse for visual drawing order to match conic-gradient
-        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -169,7 +167,7 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      const prize = prizePool[(segments - 1) - winningSegmentIndex];
+      const prize = prizePool[winningSegmentIndex];
 
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
