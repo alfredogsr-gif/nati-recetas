@@ -91,7 +91,7 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const recipePrizes: (Recipe | null)[] = [
+        const baseRecipePrizes: (Recipe | null)[] = [
             allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
             allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
             allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
@@ -100,17 +100,19 @@ export default function RoulettePage() {
             allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
             allRecipes.find(r => r.id === 'melomisu')
         ];
-        
-        let finalPrizes: Prize[] = recipePrizes
+
+        let finalPrizes: Prize[] = baseRecipePrizes
             .filter((p): p is Recipe => p !== null)
             .map(p => ({ ...p, type: 'recipe' }));
 
-        const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-        const availableEbooks = prizeEbooks.filter(ebook => !myEbookIds.includes(ebook.id));
-        const prizeEbook = availableEbooks.length > 0 ? availableEbooks[0] : null;
-
-        if (prizeEbook) {
-            finalPrizes.unshift({ ...prizeEbook, type: 'ebook' });
+        try {
+            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+            const ebookPrize = prizeEbooks.find(ebook => !myEbookIds.includes(ebook.id));
+            if (ebookPrize) {
+                finalPrizes.unshift({ ...ebookPrize, type: 'ebook' });
+            }
+        } catch (e) {
+            console.error("Error reading ebooks from localStorage", e);
         }
         
         setPrizePool(finalPrizes);
@@ -321,7 +323,5 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-
-    
 
     
