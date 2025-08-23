@@ -33,7 +33,6 @@ const myKitchenNavItems = [
 const storeNavItems = [
     { href: "/ebooks", label: "Tienda", icon: Store },
     { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
-    { href: "/add-recipe", label: "Añadir", icon: PlusCircle },
 ]
 
 export function BottomNav() {

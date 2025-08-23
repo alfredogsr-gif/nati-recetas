@@ -21,7 +21,6 @@ const myKitchenNavItems = [
   { href: "/favorites", label: "Favoritos", icon: Heart },
   { href: "/shopping-list", label: "Lista de la Compra", icon: ShoppingCart },
   { href: "/my-books", label: "Mis Libros", icon: BookHeart },
-  { href: "/add-recipe", label: "Añadir Receta", icon: PlusCircle },
 ];
 
 const storeNavItems = [
