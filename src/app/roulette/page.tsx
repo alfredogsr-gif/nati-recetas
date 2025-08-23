@@ -269,9 +269,9 @@ export default function RoulettePage() {
               className="relative w-full h-full rounded-full border-8 border-background bg-white shadow-inner"
               style={{ background: conicGradient }}
             >
-                {prizePool.map((prize, index) => (
-                   <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
-                ))}
+              {wheelRadius > 0 && prizePool.map((prize, index) => (
+                 <PrizeImage key={prize?.id || index} prize={prize} index={index} radius={wheelRadius} />
+              ))}
             </div>
 
             <button onClick={handleSpin} disabled={isSpinning} className="absolute w-24 h-24 md:w-32 md:h-32 flex items-center justify-center rounded-full bg-white/50 backdrop-blur-sm shadow-xl z-10 cursor-pointer hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
@@ -339,3 +339,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
