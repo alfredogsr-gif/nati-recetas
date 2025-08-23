@@ -90,10 +90,25 @@ export default function RoulettePage() {
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
 
     // --- Prize Logic ---
-    const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
-    if (melomisuRecipe) {
-      setPrizePool([{ ...melomisuRecipe, type: 'recipe' }]);
+    const getPrizes = () => {
+        const recipes = allRecipes.filter(r => ['melomisu'].includes(r.id)).map(r => ({...r, type: 'recipe' as const}));
+        // For now, only recipes. Can add ebooks later.
+        // const ebooks = prizeEbooks.map(e => ({...e, type: 'ebook' as const}));
+        const prizes: Prize[] = [...recipes];
+        
+        // Fill up to 8 segments, leaving some empty if not enough prizes
+        const finalPrizePool = Array.from({ length: 8 }).map((_, index) => {
+            return prizes[index] || null;
+        });
+
+        // For this test, we only have one prize, let's put it in the first slot
+        const singlePrize = recipes[0];
+        const prizePoolWithOneItem = Array.from({ length: 8 }).map((_, index) => index === 0 ? singlePrize : null);
+
+
+        setPrizePool(prizePoolWithOneItem as Prize[]);
     }
+    getPrizes();
   }, []);
 
   const segments = 8;
@@ -147,7 +162,7 @@ export default function RoulettePage() {
     }
     
     setTimeout(() => {
-      const prize = prizePool.find((_, index) => index === winningSegmentIndex);
+      const prize = prizePool[winningSegmentIndex];
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
         setWinningPrize(prize);
@@ -170,7 +185,7 @@ export default function RoulettePage() {
 
     return (
       <div 
-        className="absolute w-20 h-20 top-1/2 left-1/2"
+        className="absolute w-14 h-14 top-1/2 left-1/2"
         style={{
           transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
         }}
@@ -182,8 +197,8 @@ export default function RoulettePage() {
           <Image
             src={prize.image}
             alt={prize.title}
-            width={72}
-            height={72}
+            width={52}
+            height={52}
             className="rounded-full object-cover"
           />
         </div>
@@ -217,8 +232,9 @@ export default function RoulettePage() {
               style={{ background: conicGradient }}
             >
               {prizePool.map((prize, index) => {
+                if (!prize) return null;
                 const wheelRadius = rouletteRef.current ? rouletteRef.current.offsetWidth / 2 : 144;
-                const prizeRadius = wheelRadius * 0.65; // Place prizes at 65% of the radius
+                const prizeRadius = wheelRadius * 0.65;
                 return (
                   <PrizeImage key={prize.id} prize={prize} index={index} radius={prizeRadius} />
                 )
