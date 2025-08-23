@@ -112,6 +112,8 @@ export default function RoulettePage() {
             console.error("Error checking for ebook prize", e);
         }
     }
+    // Shuffle the prizes for variety
+    finalPrizes.sort(() => Math.random() - 0.5);
     setPrizePool(finalPrizes);
 
     // --- Wheel Radius Logic ---
