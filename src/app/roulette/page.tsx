@@ -110,6 +110,7 @@ export default function RoulettePage() {
         if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
         if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
         
+        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -145,7 +146,7 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    const winningSegmentIndex = 5; // Forcing prize for testing: 5 = Huevos Rancheros
+    const winningSegmentIndex = 5; // Huevos Rancheros
     
     const baseRotation = 5 * 360; 
     const winningAngle = (winningSegmentIndex * segmentAngle);
@@ -319,7 +320,5 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
 
     
