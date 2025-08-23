@@ -171,7 +171,7 @@ export default function RoulettePage() {
       // The prize is selected from the original, non-reversed pool.
       // We must calculate the correct index from the visual winning index.
       const prizeIndex = (segments - 1) - winningSegmentIndex;
-      const prize = prizePool.length > prizeIndex ? prizePool[prizeIndex] : null;
+      const prize = prizePool[prizeIndex];
 
       updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
       if (prize) {
