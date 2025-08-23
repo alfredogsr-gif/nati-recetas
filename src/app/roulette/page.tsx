@@ -91,26 +91,25 @@ export default function RoulettePage() {
 
     // --- Prize Logic ---
     const getPrizes = () => {
-        const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
-        const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
-        const tartaHorchataRecipe = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
-        const polloCapreseRecipe = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
-        const sandwichRecipe = allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima');
-        const huevosRancherosRecipe = allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola');
-        const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
         const prizeEbook = prizeEbooks[0];
-        
+        const tostaPolloRecipe = allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon');
+        const huevosRancherosRecipe = allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola');
+        const sandwichRecipe = allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima');
+        const polloCapreseRecipe = allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado');
+        const tartaHorchataRecipe = allRecipes.find(r => r.id === 'tarta-horchata-fartons');
+        const tacosRecipe = allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros');
+        const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+
         let prizes: Prize[] = [];
-        if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
-        if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
-        if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
-        if (polloCapreseRecipe) prizes.push({...polloCapreseRecipe, type: 'recipe' as const});
-        if (sandwichRecipe) prizes.push({...sandwichRecipe, type: 'recipe' as const});
-        if (huevosRancherosRecipe) prizes.push({...huevosRancherosRecipe, type: 'recipe' as const});
-        if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
         if (prizeEbook) prizes.push({...prizeEbook, type: 'ebook' as const});
+        if (tostaPolloRecipe) prizes.push({...tostaPolloRecipe, type: 'recipe' as const});
+        if (huevosRancherosRecipe) prizes.push({...huevosRancherosRecipe, type: 'recipe' as const});
+        if (sandwichRecipe) prizes.push({...sandwichRecipe, type: 'recipe' as const});
+        if (polloCapreseRecipe) prizes.push({...polloCapreseRecipe, type: 'recipe' as const});
+        if (tartaHorchataRecipe) prizes.push({...tartaHorchataRecipe, type: 'recipe' as const});
+        if (tacosRecipe) prizes.push({...tacosRecipe, type: 'recipe' as const});
+        if (melomisuRecipe) prizes.push({...melomisuRecipe, type: 'recipe' as const});
         
-        prizes.reverse();
         setPrizePool(prizes);
     }
     getPrizes();
@@ -146,7 +145,7 @@ export default function RoulettePage() {
     setIsSpinning(true);
     setWinningPrize(null);
     
-    const winningSegmentIndex = 5; // Math.floor(Math.random() * segments); // Forcing prize for testing
+    const winningSegmentIndex = 5; // Forcing prize for testing: 5 = Huevos Rancheros
     
     const baseRotation = 5 * 360; 
     const winningAngle = (winningSegmentIndex * segmentAngle);
@@ -320,5 +319,7 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
 
     
