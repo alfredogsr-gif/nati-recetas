@@ -48,17 +48,9 @@ const rouletteDescriptions = [
     "El azar nunca fue tan sabroso. Confía en la ruleta, que de recetas sé un rato. ¡Vamos a ver qué te toca hoy!"
 ];
 
-const baseRecipePrizes: Prize[] = [
-    allRecipes.find(r => r.id === 'tacos-de-carnitas-caseros'),
-    allRecipes.find(r => r.id === 'tarta-horchata-fartons'),
-    allRecipes.find(r => r.id === 'pollo-caprese-de-supermercado'),
-    allRecipes.find(r => r.id === 'sandwich-pollo-asado-citrus-alioli-lima'),
-    allRecipes.find(r => r.id === 'huevos-rancheros-a-tu-bola'),
-    allRecipes.find(r => r.id === 'tosta-de-pollo-a-limon'),
-    allRecipes.find(r => r.id === 'melomisu')
-]
-.filter((p): p is Recipe => !!p)
-.map(p => ({ ...p, type: 'recipe' as const }));
+const baseRecipePrizes: Prize[] = allRecipes
+    .filter(r => ['tacos-de-carnitas-caseros', 'tarta-horchata-fartons', 'pollo-caprese-de-supermercado', 'sandwich-pollo-asado-citrus-alioli-lima', 'huevos-rancheros-a-tu-bola', 'tosta-de-pollo-a-limon', 'melomisu'].includes(r.id))
+    .map(p => ({ ...p, type: 'recipe' as const }));
 
 const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
     ? { ...prizeEbooks[0], type: 'ebook' as const }
@@ -124,8 +116,15 @@ export default function RoulettePage() {
     setPrizePool(finalPrizes);
 
     if (rouletteRef.current) {
-      setWheelRadius(rouletteRef.current.offsetWidth / 2);
-      setShowPrizes(true);
+      const updateRadius = () => {
+        if (rouletteRef.current) {
+          setWheelRadius(rouletteRef.current.offsetWidth / 2);
+          setShowPrizes(true);
+        }
+      };
+      updateRadius();
+      window.addEventListener('resize', updateRadius);
+      return () => window.removeEventListener('resize', updateRadius);
     }
 
   }, []);
@@ -342,9 +341,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
-
-    
-
-    
