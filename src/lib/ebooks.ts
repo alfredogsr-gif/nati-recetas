@@ -45,20 +45,20 @@ export const allEbooks: Ebook[] = [
   // --- Ebooks de regalo / exclusivos ---
   {
     id: 'ebook-premio-ruleta',
-    title: "E-book Exclusivo: Galletas Irresistibles",
-    description: "¡Premio! Has ganado este e-book exclusivo con mis mejores recetas de galletas. ¡A hornear se ha dicho!",
-    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/blue-modern-woman-fashion-magazine-covers.jpg",
-    href: "https://payhip.com/b/Pdjiy",
-    dataAiHint: "cookie recipes ebook",
+    title: "E-book Exclusivo: 8 Bizcochos con Alma",
+    description: "¡Premio! Has ganado este e-book exclusivo con 8 de mis bizcochos caseros preferidos. ¡A hornear se ha dicho!",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/8-bizcochos-caseros-con-alma-que-no-puedes-dejar-de-probar-1.jpg",
+    href: "https://payhip.com/b/QsgBe",
+    dataAiHint: "homemade sponge cake ebook",
     isStoreItem: false,
   },
   {
     id: 'bizcochos-con-alma',
-    title: "8 Bizcochos Caseros con Alma",
-    description: "¡Gracias por unirte a mi locura culinaria! Aquí tienes tu regalo de bienvenida: un e-book con 8 de mis bizcochos caseros preferidos. ¡Espero que los disfrutes!",
-    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/8-bizcochos-caseros-con-alma-que-no-puedes-dejar-de-probar-1.jpg",
-    href: "https://payhip.com/b/QsgBe",
-    dataAiHint: "homemade sponge cake ebook",
+    title: "E-book Regalo: Galletas Irresistibles",
+    description: "¡Gracias por unirte a mi locura culinaria! Aquí tienes tu regalo de bienvenida: un e-book con mis mejores recetas de galletas. ¡Espero que las disfrutes!",
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/blue-modern-woman-fashion-magazine-covers.jpg",
+    href: "https://payhip.com/b/Pdjiy",
+    dataAiHint: "cookie recipes ebook",
     isStoreItem: false,
   },
 ];
@@ -66,3 +66,4 @@ export const allEbooks: Ebook[] = [
 export const storeEbooks = allEbooks.filter(ebook => ebook.isStoreItem);
 export const giftEbook = allEbooks.find(ebook => ebook.id === 'bizcochos-con-alma')!;
 export const prizeEbooks = allEbooks.filter(ebook => ebook.id === 'ebook-premio-ruleta');
+
