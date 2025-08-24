@@ -24,6 +24,54 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'dorada-al-horno-verduras-mediterraneas',
+        title: "Dorada al Horno con Verduras Mediterráneas",
+        description: "Disfruta de la frescura del mar con esta receta de dorada al horno, acompañada de una base de patatas tiernas y una selección de verduras mediterráneas llenas de sabor. Horneado a la perfección, el pescado queda jugoso y las verduras se caramelizan ligeramente, creando una sinfonía de texturas y aromas que te transportarán a la costa. Un plato sencillo pero elegante, ideal para cualquier ocasión.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_dxm47vdxm47vdxm4.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_llwkillwkillwkil.jpeg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "2 doradas frescas enteras (de unos 300-400 g cada una), limpias y escamadas",
+            "3 patatas medianas, peladas y cortadas en rodajas de medio centímetro",
+            "1 cebolla grande, cortada en juliana gruesa",
+            "1 pimiento rojo, sin semillas y cortado en tiras gruesas",
+            "1 pimiento verde, sin semillas y cortado en tiras gruesas",
+            "2 tomates maduros, cortados en gajos",
+            "4 dientes de ajo, pelados y laminados",
+            "100 ml de vino blanco seco",
+            "50 ml de aceite de oliva virgen extra",
+            "El jugo de 1 limón",
+            "1 cucharadita de orégano seco",
+            "1/2 cucharadita de tomillo seco",
+            "Unas ramitas de perejil fresco picado",
+            "Sal marina",
+            "Pimienta negra recién molida",
+            "Opcional: unas aceitunas negras, unas alcaparras"
+        ],
+        steps: [
+            "Precalienta el horno: Precalienta el horno a 200°C (400°F).",
+            "Prepara la base de verduras: En una fuente para horno grande, coloca las rodajas de patata, la cebolla en juliana, las tiras de pimiento rojo y verde, y los gajos de tomate. Añade los ajos laminados.",
+            "Aliña las verduras: Riega las verduras con la mitad del aceite de oliva y el vino blanco. Espolvorea con la mitad del orégano, la mitad del tomillo, sal y pimienta al gusto. Mezcla bien para que todas las verduras queden impregnadas.",
+            "Hornea las verduras: Introduce la fuente en el horno precalentado y hornea durante unos 20-25 minutos, o hasta que las patatas estén casi tiernas.",
+            "Prepara el pescado: Mientras se hornean las verduras, haz unos cortes diagonales en la piel de cada dorada por ambos lados. Salpimienta el interior y el exterior de los pescados. Riega el interior de cada dorada con un poco de jugo de limón.",
+            "Coloca el pescado sobre las verduras: Retira la fuente del horno con cuidado y coloca las doradas enteras sobre la cama de patatas y verduras.",
+            "Aliña el pescado: Riega las doradas con el resto del aceite de oliva y el jugo de limón. Espolvorea con el resto del orégano y el tomillo. Si deseas, añade unas aceitunas negras y alcaparras alrededor del pescado y las verduras.",
+            "Hornea el conjunto: Vuelve a introducir la fuente en el horno y hornea durante otros 15-20 minutos, o hasta que las doradas estén hechas (la carne debe separarse fácilmente de la espina) y las verduras estén tiernas y ligeramente doradas.",
+            "Sirve: Retira la fuente del horno y espolvorea el perejil fresco picado por encima. Sirve inmediatamente."
+        ],
+        accompanimentSuggestions: [
+            { text: "Verdejo", href: "#" },
+            { text: "Albariño", href: "#" },
+            { text: "Sauvignon Blanc", href: "#" }
+        ],
+        prepTime: "50 min",
+        difficulty: "Fácil",
+        servings: "2 personas",
+        href: "/recipes/dorada-al-horno-verduras-mediterraneas",
+        dataAiHint: "baked sea bream vegetables",
+        publishedAt: "2025-05-25"
+    },
+    {
         id: 'vasitos-yogur-melocoton-asado',
         title: "Vasitos de Yogur Griego, Melocotón Asado y Crocante de Avena",
         quote: "¡Un postre fresquito, dulce y con un toque crujiente que te va a dejar flipando!",
@@ -1407,3 +1455,4 @@ export const allRecipes: Recipe[] = [
   
 
     
+
