@@ -24,6 +24,71 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'burrito-de-pescado-enchilado',
+        title: "Burrito de Pescado Enchilado: Explosión de Sabor",
+        description: "Descubre una explosión de sabor con este original burrito de pescado enchilado. La combinación exótica de mango dulce, el toque crujiente del repollo morado y el pescado sazonado en salsa enchilada te sorprenderá. ¡Una receta fresca y deliciosa para salir de lo común!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_w666k1w666k1w666.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_pl839wpl839wpl83.jpeg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "Para el Pescado Enchilado:",
+            "600 g de filetes de pescado blanco firme (bacalao, tilapia, merluza), cortados en tiras de 2-3 cm de ancho",
+            "2 cucharadas de aceite de oliva",
+            "2 cucharadas de pasta de chile ancho o salsa enchilada comercial",
+            "1 cucharadita de comino molido",
+            "1/2 cucharadita de orégano seco",
+            "Sal y pimienta negra al gusto",
+            "Para el Arroz de Cilantro y Lima:",
+            "2 tazas de arroz blanco cocido",
+            "El jugo de 1 lima grande",
+            "1/4 taza de cilantro fresco picado",
+            "Una pizca de sal",
+            "Para el Repollo Morado con Vinagreta Cítrica:",
+            "2 tazas de repollo morado rallado finamente",
+            "El jugo de 1/2 naranja",
+            "1 cucharada de vinagre de manzana",
+            "1 cucharadita de miel o sirope de agave (opcional)",
+            "Una pizca de sal",
+            "Para el Pico de Gallo de Mango:",
+            "1 mango grande maduro, pelado y cortado en cubitos pequeños",
+            "1/2 cebolla roja pequeña, finamente picada",
+            "1 jalapeño pequeño (sin semillas y picado finamente, opcional)",
+            "El jugo de 1/2 lima",
+            "1/4 taza de cilantro fresco picado",
+            "Una pizca de sal",
+            "Otros Ingredientes:",
+            "4 tortillas de harina grandes",
+            "1 aguacate maduro, en láminas o hecho guacamole",
+            "Salsa cremosa de chipotle o sriracha mayo (opcional, al gusto)"
+        ],
+        steps: [
+            "Prepara el pescado enchilado: En un bol, mezcla el aceite de oliva, la pasta de chile ancho o salsa enchilada, el comino, el orégano, la sal y la pimienta. Agrega las tiras de pescado y asegúrate de que estén bien cubiertas. Deja marinar durante al menos 15 minutos.",
+            "Cocina el pescado: Calienta una sartén grande a fuego medio-alto. Cocina el pescado marinado durante 3-5 minutos por cada lado, o hasta que esté opaco y cocido por completo. Retira del fuego y reserva.",
+            "Prepara el arroz de cilantro y lima: En un bol, mezcla el arroz blanco cocido con el jugo de lima, el cilantro picado y la sal. Reserva.",
+            "Prepara el repollo morado: En otro bol, mezcla el repollo morado rallado con el jugo de naranja, el vinagre de manzana, la miel (si la usas) y la sal. Masajea ligeramente con las manos para que el repollo se ablande un poco. Reserva.",
+            "Prepara el pico de gallo de mango: En un bol aparte, combina los cubitos de mango, la cebolla roja picada, el jalapeño (si lo usas), el jugo de lima, el cilantro picado y la sal. Mezcla suavemente y reserva.",
+            "Calienta las tortillas: Calienta las tortillas de harina en una sartén seca o en el microondas hasta que estén suaves y flexibles.",
+            "Monta los burritos: Coloca una tortilla caliente sobre una superficie plana. Distribuye una porción de arroz de cilantro y lima en el centro. Luego, añade unas tiras de pescado enchilado, repollo morado, pico de gallo de mango y aguacate (en láminas o guacamole). Si lo deseas, añade un poco de salsa cremosa de chipotle o sriracha mayo.",
+            "Enrolla los burritos: Dobla los lados de la tortilla hacia el centro y luego enrolla desde la parte inferior hacia arriba, asegurándote de que el relleno quede bien contenido.",
+            "Sirve: Sirve los burritos inmediatamente."
+        ],
+        variations: [
+            "Puedes usar otros pescados blancos firmes como el mahi-mahi o incluso camarones. Ajusta el tiempo de cocción según el tipo de marisco.",
+            "Ajusta la cantidad de pasta de chile o salsa enchilada y la adición de jalapeño según tu preferencia de picante.",
+            "Si deseas un burrito más contundente, puedes añadir frijoles negros cocidos o refritos.",
+            "Un poco de queso Monterey Jack rallado puede añadir un toque cremoso."
+        ],
+        accompanimentSuggestions: [
+            { text: "Ensalada Fresca", href: "#" },
+            { text: "Chips de Tortilla", href: "#" },
+            { text: "Elote (Maíz Callejero)", href: "#" }
+        ],
+        servings: "4 burritos",
+        href: "/recipes/burrito-de-pescado-enchilado",
+        dataAiHint: "fish burrito mango",
+        publishedAt: "2025-04-29"
+    },
+    {
         id: 'boquerones-en-escabeche',
         title: "Boquerones en Escabeche: La Rebelión del Pescado Pequeño",
         quote: "¿Cansado de los mismos boquerones en escabeche de siempre, sosos y predecibles? ¡Pues se acabó la dictadura del aburrimiento!",
@@ -1541,3 +1606,6 @@ export const allRecipes: Recipe[] = [
 
 
 
+
+
+      
