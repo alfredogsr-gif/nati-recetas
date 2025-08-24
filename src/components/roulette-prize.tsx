@@ -9,7 +9,7 @@ import type { Ebook } from '@/lib/ebooks';
 type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
 interface PrizeImageProps {
-  prize: Prize | null;
+  prize: Prize;
   index: number;
   radius: number;
   segmentAngle: number;
@@ -33,7 +33,7 @@ export const PrizeImage = ({ prize, index, radius, segmentAngle }: PrizeImagePro
       style={{
         width: `${prizeSize}px`,
         height: `${prizeSize}px`,
-        transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`,
+        transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle}deg)`,
       }}
     >
       <div
