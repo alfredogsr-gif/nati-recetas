@@ -144,7 +144,7 @@ export default function RoulettePage() {
 
   const segments = prizePool.length;
 
-  if (!isMounted || segments === 0) {
+  if (!isMounted || prizePool.length === 0) {
     return (
         <div className="flex items-center justify-center h-full">
             <Loader2 className="w-12 h-12 animate-spin text-primary" />
@@ -322,5 +322,3 @@ export default function RoulettePage() {
     </div>
   );
 }
-
-    
