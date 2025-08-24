@@ -24,6 +24,42 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'boquerones-en-escabeche',
+        title: "Boquerones en Escabeche: La Rebelión del Pescado Pequeño",
+        quote: "¿Cansado de los mismos boquerones en escabeche de siempre, sosos y predecibles? ¡Pues se acabó la dictadura del aburrimiento!",
+        description: "Esto no es solo escabeche; es una explosión de sabor con toques cítricos, aromáticos y un puntito picante que te recordará quién manda. ¡Prepárate para la locura, porque estos boquerones tienen más actitud que un punk en concierto!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_x9zsc1x9zsc1x9zs.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_mta90omta90omta9.jpeg",
+        tags: ["Pescados", "Aperitivos", "Fácil"],
+        ingredients: [
+            "500 g de boquerones frescos (limpios, sin cabeza ni espina central)",
+            "150 ml de aceite de oliva virgen extra",
+            "75 ml de vinagre de Jerez",
+            "50 ml de vino blanco seco",
+            "4 dientes de ajo laminados",
+            "2 hojas de laurel",
+            "1 cucharadita de pimienta negra en grano",
+            "1 cucharadita de pimentón de la Vera dulce",
+            "1 guindilla fresca (o media)",
+            "½ cucharadita de ralladura de naranja",
+            "Sal gorda al gusto"
+        ],
+        steps: [
+            "Coloca los boquerones limpios en un recipiente, espolvorea con sal gorda y deja reposar en la nevera 30-60 minutos. Luego, enjuágalos bien y sécalos con papel de cocina.",
+            "En un cazo, calienta el aceite y sofríe los ajos, el laurel y la pimienta en grano hasta que los ajos empiecen a dorarse.",
+            "Retira el cazo del fuego, añade el pimentón y la guindilla, y remueve rápido. Vuelve al fuego bajo, vierte el vinagre y el vino, y deja hervir suavemente 3-5 minutos.",
+            "Retira del fuego, añade la ralladura de naranja y sumerge los boquerones en el escabeche caliente, asegurándote de que queden bien cubiertos.",
+            "Deja enfriar a temperatura ambiente, tapa y guarda en la nevera. Idealmente, deja reposar al menos 24 horas para que cojan todo el sabor."
+        ],
+        natiTip: "Si bien esta receta es rebelde y sin verduras, si echas de menos el toque clásico, puedes añadir unas rodajas finas de zanahoria y cebolla al sofrito de ajos. Pero prueba primero esta versión, ¡te sorprenderá!",
+        servings: "4 personas",
+        prepTime: "20 min + reposo",
+        difficulty: "Fácil",
+        href: "/recipes/boquerones-en-escabeche",
+        dataAiHint: "pickled anchovies",
+        publishedAt: "2025-05-24"
+    },
+    {
         id: 'mero-al-horno-salsa-citrico-mediterranea',
         title: "Mero al Horno con Salsa Cítrico-Mediterránea y Patatas al Tomillo",
         quote: "El secreto no está en el pescado, sino en la salsa que lo mima hasta volverlo mantequilla en la boca 🍋✨",
@@ -1502,5 +1538,6 @@ export const allRecipes: Recipe[] = [
   
 
     
+
 
 
