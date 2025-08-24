@@ -53,7 +53,7 @@ const baseRecipePrizes: Prize[] = allRecipes
     .filter(r => ['tacos-de-carnitas-caseros', 'tarta-horchata-fartons', 'pollo-caprese-de-supermercado', 'sandwich-pollo-asado-citrus-alioli-lima', 'huevos-rancheros-a-tu-bola', 'tosta-de-pollo-a-limon', 'melomisu'].includes(r.id))
     .map(p => ({ ...p, type: 'recipe' as const }));
 
-const ebookPrize: Prize | undefined = prizeEbooks.length > 0 
+const ebookPrize: Prize | undefined = prizeEbooks.length > 0
     ? { ...prizeEbooks[0], type: 'ebook' as const }
     : undefined;
 
@@ -322,3 +322,5 @@ export default function RoulettePage() {
     </div>
   );
 }
+
+    
