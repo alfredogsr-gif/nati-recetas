@@ -3,22 +3,29 @@
 
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Sparkles, ChefHat, Plus, X, Loader2 } from "lucide-react";
+import { Sparkles, ChefHat, Plus, X, Loader2, Lightbulb, ShoppingCart } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { getMagicBoxSuggestions, MagicBoxOutput } from '@/ai/flows/magic-box-flow';
+import type { ShoppingListItem } from '@/lib/shopping';
+import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
+import { RecipeCard } from '@/components/recipe-card';
+import { allRecipes } from '@/lib/recipes';
 
 export default function MagicBoxPage() {
   const [ingredients, setIngredients] = useState<string[]>(['Pollo', 'Tomates', 'Queso']);
   const [newIngredient, setNewIngredient] = useState('');
   const [loading, setLoading] = useState(false);
-  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [suggestions, setSuggestions] = useState<MagicBoxOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const handleAddIngredient = () => {
     if (newIngredient && !ingredients.includes(newIngredient)) {
-      setIngredients([...ingredients, newIngredient]);
+      setIngredients([...ingredients, newIngredient.trim()]);
       setNewIngredient('');
     }
   };
@@ -28,24 +35,53 @@ export default function MagicBoxPage() {
   };
   
   const handleGenerate = async () => {
-    // Placeholder for AI generation logic
     setLoading(true);
     setError(null);
-    setSuggestions([]);
-    
-    // Simulate API call
-    setTimeout(() => {
+    setSuggestions(null);
+    try {
+        const result = await getMagicBoxSuggestions({ ingredients });
+        setSuggestions(result);
+    } catch (e) {
+        console.error(e);
+        setError("¡Uy! Parece que la magia se ha tomado un descanso. Inténtalo de nuevo.");
+    } finally {
         setLoading(false);
-        // On success:
-        // setSuggestions(result); 
-        // On error:
-        setError("Esto es una simulación. ¡Pronto estará lista la magia de verdad!");
-    }, 1500);
+    }
+  };
+
+  const handleAddToShoppingList = (recipeTitle: string, missingIngredients: string[]) => {
+    if (missingIngredients.length === 0) return;
+
+    let currentList: Record<string, ShoppingListItem> = {};
+    try {
+        const storedList = localStorage.getItem('shoppingList');
+        if (storedList) currentList = JSON.parse(storedList);
+    } catch (e) {
+        console.error("Could not parse shopping list from localStorage", e);
+        currentList = {};
+    }
+
+    const recipeId = `magic-box-${recipeTitle.replace(/\s+/g, '-').toLowerCase()}`;
+
+    const existingIngredients = currentList[recipeId]?.ingredients || [];
+    const newIngredients = new Set([...existingIngredients, ...missingIngredients]);
+    currentList[recipeId] = {
+        recipeId: recipeId,
+        recipeTitle: `Sugerencia: ${recipeTitle}`,
+        ingredients: Array.from(newIngredients),
+    };
+    
+    localStorage.setItem('shoppingList', JSON.stringify(currentList));
+    
+    toast({
+      title: "¡Añadido!",
+      description: `${missingIngredients.length} ingrediente(s) añadido(s) a tu lista.`,
+    });
   };
 
   return (
     <div className="animate-fade-in-up">
-      <Card className="w-full max-w-2xl mx-auto shadow-lg rounded-2xl">
+      <Card className="w-full max-w-3xl mx-auto shadow-lg rounded-2xl">
         <CardHeader className="text-center">
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
             <Sparkles className="w-12 h-12 text-primary" />
@@ -87,7 +123,7 @@ export default function MagicBoxPage() {
               {loading ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Pensando...
+                  Cocinando ideas...
                 </>
               ) : (
                 <>
@@ -98,7 +134,7 @@ export default function MagicBoxPage() {
             </Button>
           </div>
           
-          {(loading || error || suggestions.length > 0) && <Separator className="my-6" />}
+          {(loading || error || suggestions) && <Separator className="my-6" />}
 
           {error && (
              <div className="text-center p-4 bg-destructive/10 rounded-lg">
@@ -106,7 +142,58 @@ export default function MagicBoxPage() {
              </div>
           )}
 
-          {/* Results will be displayed here */}
+          {suggestions && (
+            <div className="space-y-8">
+                <div className="text-center">
+                    <h2 className="text-2xl font-bold">¡Aquí tienes tus ideas mágicas!</h2>
+                    <p className="text-muted-foreground">He preparado estas sugerencias con los ingredientes que me has dado.</p>
+                </div>
+                {suggestions.recipeIdeas.map((idea, index) => {
+                    const similarRecipe = allRecipes.find(r => r.id === idea.similarRecipeId);
+                    return (
+                        <Card key={index} className="shadow-md rounded-xl overflow-hidden">
+                            {similarRecipe ? (
+                                <Link href={similarRecipe.href}>
+                                    <div className="h-48 w-full overflow-hidden">
+                                        <img src={similarRecipe.image} alt={idea.title} className="w-full h-full object-cover" />
+                                    </div>
+                                </Link>
+                            ) : (
+                                <div className="h-48 w-full bg-muted flex items-center justify-center">
+                                    <ChefHat className="w-16 h-16 text-muted-foreground/30" />
+                                </div>
+                            )}
+                            <CardHeader>
+                                <CardTitle>{idea.title}</CardTitle>
+                                <CardDescription>{idea.description}</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                {idea.missingIngredients.length > 0 && (
+                                    <div className="p-4 rounded-lg bg-secondary/30">
+                                        <h4 className="font-semibold flex items-center mb-2"><Lightbulb className="w-4 h-4 mr-2 text-primary" />Podrías necesitar:</h4>
+                                        <ul className="list-disc list-inside text-sm text-muted-foreground">
+                                            {idea.missingIngredients.map((item, i) => (
+                                                <li key={i}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </CardContent>
+                            <CardFooter className="bg-muted/50 p-4 flex justify-end">
+                                {idea.missingIngredients.length > 0 ? (
+                                    <Button onClick={() => handleAddToShoppingList(idea.title, idea.missingIngredients)}>
+                                        <ShoppingCart className="w-4 h-4 mr-2" />
+                                        Añadir a la lista
+                                    </Button>
+                                ) : (
+                                   similarRecipe && <Button asChild><Link href={similarRecipe.href}>Ver receta parecida</Link></Button>
+                                )}
+                            </CardFooter>
+                        </Card>
+                    );
+                })}
+            </div>
+          )}
 
         </CardContent>
       </Card>
