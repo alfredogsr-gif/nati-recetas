@@ -24,6 +24,53 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'mero-al-horno-salsa-citrico-mediterranea',
+        title: "Mero al Horno con Salsa Cítrico-Mediterránea y Patatas al Tomillo",
+        quote: "El secreto no está en el pescado, sino en la salsa que lo mima hasta volverlo mantequilla en la boca 🍋✨",
+        description: "Un mero tierno, jugoso, con una salsa de limón, miel y mostaza que rompe esquemas. Nada de lo típico que ves en redes: aquí el limón no está solo, viene acompañado de hierbas, vino blanco y un puntito dulce que equilibra. Y de guarnición, patatas finas al tomillo que absorben todo el sabor del asado. Tradición y canalleo en la misma bandeja.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mero-al-horno-con-salsa-citrico-mediterranea-y-patatas-al-tomillo.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mero-al-horno-con-salsa-citrico-mediterranea-y-patatas-al-tomillo-1.jpg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "4 lomos de mero fresco (200 g aprox. cada uno, sin piel ni espinas)",
+            "2 limones (uno en rodajas, uno para zumo y ralladura)",
+            "1 cucharada de miel suave (de azahar o romero)",
+            "1 cucharadita de mostaza antigua",
+            "4 cucharadas de aceite de oliva virgen extra",
+            "1 diente de ajo majado",
+            "1 ramita de romero fresco",
+            "2 ramitas de tomillo fresco",
+            "1/2 vaso de vino blanco seco",
+            "Sal marina y pimienta negra molida",
+            "4 patatas medianas",
+            "Aceite de oliva virgen extra",
+            "Tomillo fresco o seco",
+            "Sal"
+        ],
+        steps: [
+            "Precalienta el horno a 190 °C.",
+            "Lamina las patatas (tipo panadera), colócalas en una bandeja de horno, salpimenta, añade aceite de oliva y tomillo. Hornea 20 minutos hasta que se doren un poco.",
+            "Prepara la salsa: mezcla el zumo y la ralladura de un limón, la miel, la mostaza, el vino blanco, 2 cucharadas de aceite, el ajo y unas hojas de romero picado.",
+            "Pasados los 20 min, coloca los lomos de mero sobre las patatas, añade rodajas finas de limón por encima y riega con la salsa.",
+            "Hornea 12-15 minutos (depende del grosor). El mero debe quedar blanco nacarado y jugoso.",
+            "Reposa 2 minutos fuera del horno y sirve con hierbas frescas."
+        ],
+        natiTip: "Si quieres subir el nivel, añade alcaparras o aceitunas negras picadas a la salsa. El contraste con la miel y el limón es un viaje directo al Mediterráneo más canalla.",
+        variations: [
+            "Con verduras asadas (calabacín, pimientos, cebolla roja) en lugar de patatas, queda más ligero.",
+            "Sustituye el vino blanco por un chorro de vermut blanco: da un perfume brutal.",
+            "Si vas con prisa, cocina las patatas 5 minutos en el microondas antes de meterlas al horno."
+        ],
+        accompanimentSuggestions: [
+            { text: "Un Verdejo o Godello fresquito", href: "#" },
+            { text: "Ensalada de rúcula o escarola", href: "#" }
+        ],
+        servings: "4 personas",
+        href: "/recipes/mero-al-horno-salsa-citrico-mediterranea",
+        dataAiHint: "grouper baked potatoes",
+        publishedAt: "2025-08-24"
+    },
+    {
         id: 'dorada-al-horno-verduras-mediterraneas',
         title: "Dorada al Horno con Verduras Mediterráneas",
         description: "Disfruta de la frescura del mar con esta receta de dorada al horno, acompañada de una base de patatas tiernas y una selección de verduras mediterráneas llenas de sabor. Horneado a la perfección, el pescado queda jugoso y las verduras se caramelizan ligeramente, creando una sinfonía de texturas y aromas que te transportarán a la costa. Un plato sencillo pero elegante, ideal para cualquier ocasión.",
@@ -1455,4 +1502,5 @@ export const allRecipes: Recipe[] = [
   
 
     
+
 
