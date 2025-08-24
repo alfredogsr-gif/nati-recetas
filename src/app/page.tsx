@@ -13,6 +13,7 @@ import WelcomeGift from "@/components/welcome-gift";
 import { allRecipes } from "@/lib/recipes";
 import { RecipeCard } from "@/components/recipe-card";
 import { RoulettePromo } from "@/components/roulette-promo";
+import { useRouter } from "next/navigation";
 
 
 const mainFeatures = [
@@ -54,7 +55,7 @@ const welcomeQuotes = [
 const recipeSections: {title: string, recipes: Recipe[]}[] = [
     {
         title: "Recomendadas para ti ⭐",
-        recipes: allRecipes.filter(r => ['tacos-de-carnitas-caseros', 'ensalada-cesar-con-pollo-crujiente', 'tosta-de-pollo-a-limon'].includes(r.id))
+        recipes: allRecipes.filter(r => ['pan-de-espinacas-esponjoso', 'tarta-horchata-fartons', 'vasitos-yogur-melocoton-asado'].includes(r.id))
     },
     {
         title: "Virales 🔥",
@@ -69,12 +70,21 @@ const recipeSections: {title: string, recipes: Recipe[]}[] = [
 export default function Home() {
   const [randomQuote, setRandomQuote] = useState('');
   const [randomWelcome, setRandomWelcome] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     // This runs only on the client, after hydration
     setRandomQuote(natiQuotes[Math.floor(Math.random() * natiQuotes.length)]);
     setRandomWelcome(welcomeQuotes[Math.floor(Math.random() * welcomeQuotes.length)]);
   }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
 
   return (
     <div className="animate-fade-in-up space-y-8">
@@ -97,13 +107,15 @@ export default function Home() {
         </div>
         <h1 className="text-4xl font-bold text-primary mb-2">{randomWelcome || '¡A cocinar!'}</h1>
         <p className="text-muted-foreground mb-6">Busca una receta, déjate sorprender o simplemente cotillea un poco.</p>
-        <div className="relative w-full max-w-lg mx-auto">
+        <form onSubmit={handleSearch} className="relative w-full max-w-lg mx-auto">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar por ingrediente, nombre, ¡lo que sea!" 
             className="pl-12 rounded-full text-base" 
           />
-        </div>
+        </form>
       </div>
 
       <WelcomeGift />
