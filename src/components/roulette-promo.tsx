@@ -4,21 +4,9 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Users, Gift, Eye, ZoomIn } from "lucide-react";
+import { ArrowRight, Users, Gift, Eye } from "lucide-react";
 import Link from 'next/link';
-import Image from 'next/image';
-import { prizeEbooks } from '@/lib/ebooks';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { RouletteIcon } from './roulette-icon';
-
-const prizeEbook = prizeEbooks[0];
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
     <div className="flex items-center gap-3">
@@ -34,8 +22,10 @@ const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string
 
 export function RoulettePromo() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     let storedStats;
     try {
       storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
@@ -67,88 +57,36 @@ export function RoulettePromo() {
     };
     
     setStats(newStats);
-    // We don't save back to local storage here to avoid conflicts with the main roulette page
   }, []);
 
-  if (stats.visits === 0 || !prizeEbook) {
+  if (!isMounted || stats.visits === 0) {
     return null; 
   }
 
   return (
-    <Dialog>
-      <Card className="bg-muted/50 border-primary/20 border-dashed shadow-none hover:border-primary/40 hover:bg-muted transition-all group">
-        <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div className="flex items-center gap-4">
-              <RouletteIcon size="md" />
-              <div>
-                <h3 className="text-lg font-bold text-foreground">¡La Ruleta está que arde!</h3>
-                <p className="text-muted-foreground text-sm">¿Te atreves a probar suerte? ¡Hay premios esperándote!</p>
-              </div>
+    <Card className="bg-muted/50 border-primary/20 border-dashed shadow-none hover:border-primary/40 hover:bg-muted transition-all group">
+      <CardContent className="p-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="flex items-center gap-4">
+            <RouletteIcon size="md" />
+            <div>
+              <h3 className="text-lg font-bold text-foreground">¡La Ruleta está que arde!</h3>
+              <p className="text-muted-foreground text-sm">¿Te atreves a probar suerte? ¡Hay recetas y premios esperándote!</p>
             </div>
-            <Link href="/roulette" className="w-full md:w-auto">
-              <Button className="shrink-0 w-full md:w-auto" variant="default">
-                ¡Girar la Ruleta! <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
           </div>
-          
-          <div className="mt-6 pt-6 border-t border-primary/10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex flex-wrap justify-center items-center gap-4">
-              <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
-              <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
-              <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
-            </div>
-
-            <DialogTrigger asChild>
-                <div className="text-center cursor-pointer" onClick={(e) => e.stopPropagation()}>
-                    <p className="text-sm font-semibold text-foreground mb-2">¡Gana el e-book del mes!</p>
-                    <div className="relative w-24 h-24 mx-auto">
-                        <Image 
-                            src={prizeEbook.image}
-                            alt={prizeEbook.title}
-                            width={100}
-                            height={100}
-                            className="rounded-md shadow-lg object-cover w-full h-full"
-                        />
-                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-md">
-                            <ZoomIn className="w-8 h-8 text-white" />
-                        </div>
-                    </div>
-                </div>
-            </DialogTrigger>
-          </div>
-        </CardContent>
-      </Card>
-
-      <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl shadow-2xl" onClick={(e) => e.stopPropagation()}>
-          <div className="relative h-64 w-full">
-            <Image
-              src={prizeEbook.image}
-              alt={prizeEbook.title}
-              layout="fill"
-              objectFit="cover"
-            />
-          </div>
-          <div className="p-6">
-            <DialogHeader>
-                <DialogTitle className="text-2xl font-bold">{prizeEbook.title}</DialogTitle>
-                <DialogDescription className="text-muted-foreground text-base pt-2">
-                    {prizeEbook.description}
-                </DialogDescription>
-            </DialogHeader>
-            <Link href="/roulette" className="mt-4 block">
-                <Button className="w-full" asChild>
-                    <div className="flex items-center">
-                       <RouletteIcon size="sm" />
-                        <span className='ml-2'>Probar suerte en la ruleta</span>
-                    </div>
-                </Button>
-            </Link>
-          </div>
-      </DialogContent>
-    </Dialog>
+          <Link href="/roulette" className="w-full md:w-auto">
+            <Button className="shrink-0 w-full md:w-auto" variant="default">
+              ¡Girar la Ruleta! <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
+        </div>
+        
+        <div className="mt-6 pt-6 border-t border-primary/10 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
+            <StatCard icon={<Users className="w-5 h-5 text-primary" />} value={`+${stats.spins.toLocaleString()}`} label="Giros hoy" />
+            <StatCard icon={<Gift className="w-5 h-5 text-primary" />} value={`+${stats.prizes.toLocaleString()}`} label="Premios entregados" />
+            <StatCard icon={<Eye className="w-5 h-5 text-primary" />} value={`+${stats.visits.toLocaleString()}`} label="Visitas" />
+        </div>
+      </CardContent>
+    </Card>
   );
 }
-
-    
