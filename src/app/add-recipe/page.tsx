@@ -67,12 +67,9 @@ export default function AddRecipePage() {
 
   function onSubmit(data: RecipeFormValues) {
     toast({
-      title: "¡Receta (casi) enviada!",
-      description: (
-        <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
+      title: "¡Función en camino!",
+      description: "La capacidad de guardar tus propias recetas personalizadas estará disponible muy pronto. ¡Gracias por tu paciencia!",
+      duration: 5000,
     });
   }
 
