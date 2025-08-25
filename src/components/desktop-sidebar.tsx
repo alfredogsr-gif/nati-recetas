@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight, PlusCircle } from "lucide-react";
+import { Home, Soup, Sparkles, Store, BookHeart, Heart, ShoppingCart, PanelLeft, PanelRight, PartyPopper } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { useSidebar } from "@/hooks/use-sidebar";
@@ -25,6 +25,7 @@ const myKitchenNavItems = [
 
 const storeNavItems = [
     { href: "/ebooks", label: "Tienda de E-books", icon: Store },
+    { href: "/appetizers", label: "Aperitivos", icon: PartyPopper },
 ]
 
 export function DesktopSidebar() {
@@ -61,7 +62,7 @@ export function DesktopSidebar() {
                 <nav className="flex flex-col p-4 space-y-4">
                     <SidebarNavGroup items={mainNavItems} title="Menú" isSidebarOpen={isSidebarOpen} pathname={pathname} />
                     <SidebarNavGroup items={myKitchenNavItems} title="Mi Cocina" isSidebarOpen={isSidebarOpen} pathname={pathname}/>
-                    <SidebarNavGroup items={storeNavItems} title="Tienda" isSidebarOpen={isSidebarOpen} pathname={pathname}/>
+                    <SidebarNavGroup items={storeNavItems} title="Tienda y Más" isSidebarOpen={isSidebarOpen} pathname={pathname}/>
                 </nav>
             </div>
         </aside>
