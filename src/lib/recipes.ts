@@ -24,6 +24,39 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'canape-dulce-bocados-frutos-bosque',
+        title: "Canapé Dulce: “Bocados de Frutos del Bosque”",
+        quote: "Este canapé combina mini tartaletas crujientes con crema de mascarpone infusionada con miel y una corona de frutos rojos frescos.",
+        description: "Un bocado que sabe a picnic en el jardín, tardes de verano y risas compartidas, con el toque dulce que convierte lo clásico en irresistible.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-dulce-bocados-de-frutos-del-bosque-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-dulce-bocados-de-frutos-del-bosque.jpg",
+        tags: ["Aperitivos", "Postres", "Fruta", "Fácil"],
+        ingredients: [
+            "12 bases de mini tartaletas (masa quebrada o galleta dulce)",
+            "100 g de mascarpone",
+            "50 g de nata para montar",
+            "2 cucharaditas de miel infusionada con vainilla",
+            "50 g de frutos rojos (fresas, frambuesas, arándanos)",
+            "Hojas de menta para decorar"
+        ],
+        steps: [
+            "Monta la nata y mezcla suavemente con el mascarpone y la miel hasta obtener una crema ligera.",
+            "Rellena cada tartaleta con la crema de mascarpone.",
+            "Coloca 2-3 frutos rojos sobre cada tartaleta.",
+            "Decora con una hojita de menta."
+        ],
+        natiTip: "Si quieres un efecto sorpresa, añade unas escamas de chocolate blanco sobre los frutos justo antes de servir: contraste crujiente y dulce asegurado.",
+        variations: [
+            "Sustituye los frutos rojos por mango o kiwi para un toque tropical.",
+            "Cambia la miel por sirope de arce para una versión más ligera.",
+            "Añade ralladura de limón o naranja para un aroma cítrico extra."
+        ],
+        servings: "12 unidades",
+        href: "/recipes/canape-dulce-bocados-frutos-bosque",
+        dataAiHint: "fruit tartlets mascarpone",
+        publishedAt: "2025-08-25"
+    },
+    {
         id: 'burrito-de-pescado-enchilado',
         title: "Burrito de Pescado Enchilado: Explosión de Sabor",
         description: "Descubre una explosión de sabor con este original burrito de pescado enchilado. La combinación exótica de mango dulce, el toque crujiente del repollo morado y el pescado sazonado en salsa enchilada te sorprenderá. ¡Una receta fresca y deliciosa para salir de lo común!",
