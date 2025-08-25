@@ -30,7 +30,7 @@ export const allRecipes: Recipe[] = [
         description: "Un bocado con sabor a aperitivo de pueblo, vermú de domingo y Navidad de verdad, con el punto canalla que convierte lo tradicional en irresistible.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-manchego-se-sale.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-manchego-se-sale-1.jpg",
-        tags: ["Aperitivos", "Navidad", "Queso"],
+        tags: ["Aperitivos", "Navidad", "Queso", "Canapés Salados"],
         ingredients: [
             "12 rebanadas finas de pan rústico",
             "150 g de queso manchego curado, cortado en dados pequeños",
@@ -62,7 +62,7 @@ export const allRecipes: Recipe[] = [
         description: "Un canapé crujiente con queso brie cremoso, un toque de mermelada de higos, nueces tostadas y romero, creando un contraste dulce-salado que convierte cada bocado en un abrazo de Navidad.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-brie-se-suelta-la-melena.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-brie-se-suelta-la-melena-1.jpg",
-        tags: ["Aperitivos", "Navidad", "Queso"],
+        tags: ["Aperitivos", "Navidad", "Queso", "Canapés Salados"],
         ingredients: [
             "12 rebanadas de pan rústico o baguette",
             "150 g de queso brie (o camembert), cortado en láminas",
@@ -97,7 +97,7 @@ export const allRecipes: Recipe[] = [
         description: "Mini rollitos de calabacín con pesto vegano y tiras de tomate seco, adornados con piñones tostados. Un bocado fresco, ligero y sorprendente.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-vegano-rollitos-verde-rebelde-1.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-vegano-rollitos-verde-rebelde.jpg",
-        tags: ["Aperitivos", "Vegano", "Fácil"],
+        tags: ["Aperitivos", "Vegano", "Fácil", "Canapés Veganos"],
         ingredients: [
             "1 calabacín grande cortado en láminas finas",
             "2 cucharadas de pesto vegano",
@@ -128,7 +128,7 @@ export const allRecipes: Recipe[] = [
         description: "Un bocado que sabe a picnic en el jardín, tardes de verano y risas compartidas, con el toque dulce que convierte lo clásico en irresistible.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-dulce-bocados-de-frutos-del-bosque-1.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-dulce-bocados-de-frutos-del-bosque.jpg",
-        tags: ["Aperitivos", "Postres", "Fruta", "Fácil"],
+        tags: ["Aperitivos", "Postres", "Fruta", "Fácil", "Canapés Dulces"],
         ingredients: [
             "12 bases de mini tartaletas (masa quebrada o galleta dulce)",
             "100 g de mascarpone",
