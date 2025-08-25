@@ -50,7 +50,7 @@ export function DesktopSidebar() {
                         className="rounded-full"
                     />
                     <span className={cn("font-bold transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>
-                        Nati Recetas 🍃
+                        Nati Recetas Caseras
                     </span>
                 </Link>
                 <Button variant="ghost" size="icon" onClick={toggleSidebar} className="shrink-0">
