@@ -13,6 +13,7 @@ import { RouletteIcon } from "./roulette-icon";
 const mainNavItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/categories", label: "Categorías", icon: Soup },
+  { href: "/appetizers", label: "Aperitivos", icon: PartyPopper },
   { href: "/magic-box", label: "Caja Mágica", icon: Sparkles },
   { href: "/roulette", label: "Ruleta", icon: () => <RouletteIcon size="sm" /> },
 ];
@@ -25,7 +26,6 @@ const myKitchenNavItems = [
 
 const storeNavItems = [
     { href: "/ebooks", label: "Tienda de E-books", icon: Store },
-    { href: "/appetizers", label: "Aperitivos", icon: PartyPopper },
 ]
 
 export function DesktopSidebar() {
