@@ -24,6 +24,104 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'canape-el-manchego-se-sale',
+        title: "Canapé 'El Manchego se Sale'",
+        quote: "Porque el queso manchego no está para ser discreto.",
+        description: "Un bocado con sabor a aperitivo de pueblo, vermú de domingo y Navidad de verdad, con el punto canalla que convierte lo tradicional en irresistible.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-manchego-se-sale.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-manchego-se-sale-1.jpg",
+        tags: ["Aperitivos", "Navidad", "Queso"],
+        ingredients: [
+            "12 rebanadas finas de pan rústico",
+            "150 g de queso manchego curado, cortado en dados pequeños",
+            "½ bote de pimientos del piquillo asados (o pimientos rojos asados)",
+            "6-8 aceitunas negras (sin hueso), picadas finamente",
+            "Hojas de tomillo fresco",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta negra al gusto",
+            "½ diente de ajo (opcional)"
+        ],
+        steps: [
+            "Tritura los pimientos asados con un chorrito de aceite de oliva, sal, pimienta y, si quieres, medio diente de ajo para más sabor, hasta obtener una crema espesa.",
+            "Tosta las rebanadas de pan en horno a 180°C durante 5-7 minutos con un chorrito de aceite para que queden crujientes.",
+            "Unta cada rebanada con una capa generosa de crema de pimientos asados.",
+            "Coloca encima algunos dados de queso manchego curado.",
+            "Añade aceituna negra picada por encima.",
+            "Termina con unas hojitas de tomillo fresco y un chorrito de aceite de oliva virgen extra antes de servir."
+        ],
+        natiTip: "Si quieres un toque especial, añade unas gotitas de miel sobre el manchego justo antes de servir: el contraste dulce-salado con el pimiento es un espectáculo.",
+        servings: "12 unidades",
+        href: "/recipes/canape-el-manchego-se-sale",
+        dataAiHint: "manchego cheese canape",
+        publishedAt: "2025-08-24"
+    },
+    {
+        id: 'canape-el-brie-se-suelta-la-melena',
+        title: "Canapé 'El Brie se Suelta la Melena'",
+        quote: "Porque hasta el queso brie merece su momento de fiesta.",
+        description: "Un canapé crujiente con queso brie cremoso, un toque de mermelada de higos, nueces tostadas y romero, creando un contraste dulce-salado que convierte cada bocado en un abrazo de Navidad.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-brie-se-suelta-la-melena.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-brie-se-suelta-la-melena-1.jpg",
+        tags: ["Aperitivos", "Navidad", "Queso"],
+        ingredients: [
+            "12 rebanadas de pan rústico o baguette",
+            "150 g de queso brie (o camembert), cortado en láminas",
+            "3-4 cucharadas de mermelada de higos o frutos rojos",
+            "8-10 nueces tostadas, picadas groseramente",
+            "Hojas de romero fresco (o tomillo)",
+            "Aceite de oliva virgen extra",
+            "Pimienta negra recién molida"
+        ],
+        steps: [
+            "Tostar las rebanadas de pan en el horno a 180°C durante 5-7 minutos con un chorrito de aceite de oliva para que queden crujientes.",
+            "Colocar una lámina de queso brie sobre cada tostada (si te gusta fundido, calienta 2-3 minutos antes de continuar).",
+            "Añadir una cucharadita de mermelada de higos o frutos rojos encima del brie.",
+            "Esparcir las nueces tostadas picadas.",
+            "Añadir hojas de romero fresco y un toque de pimienta negra.",
+            "Terminar con un chorrito de aceite de oliva virgen extra antes de servir."
+        ],
+        natiTip: "Si quieres que queden más golosos, calienta un poquito la mermelada antes de ponerla y añade una pizca de ralladura de naranja para un aroma navideño brutal.",
+        accompanimentSuggestions: [
+            { text: "Copa de cava brut nature", href: "#" },
+            { text: "Vino espumoso rosado frío", href: "#" }
+        ],
+        servings: "12 unidades",
+        href: "/recipes/canape-el-brie-se-suelta-la-melena",
+        dataAiHint: "brie fig canape",
+        publishedAt: "2025-08-24"
+    },
+    {
+        id: 'canape-vegano-rollitos-verde-rebelde',
+        title: "Canapé Vegano: 'Rollitos Verde Rebelde'",
+        quote: "Porque los veganos también merecen un canapé que haga girar cabezas.",
+        description: "Mini rollitos de calabacín con pesto vegano y tiras de tomate seco, adornados con piñones tostados. Un bocado fresco, ligero y sorprendente.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-vegano-rollitos-verde-rebelde-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/canape-vegano-rollitos-verde-rebelde.jpg",
+        tags: ["Aperitivos", "Vegano", "Fácil"],
+        ingredients: [
+            "1 calabacín grande cortado en láminas finas",
+            "2 cucharadas de pesto vegano",
+            "6 tomates secos en aceite, cortados en tiras",
+            "Piñones tostados para decorar"
+        ],
+        steps: [
+            "Asa ligeramente las láminas de calabacín a la plancha para que sean flexibles.",
+            "Unta cada lámina con una fina capa de pesto vegano.",
+            "Coloca una tira de tomate seco y enrolla formando mini rollitos.",
+            "Asegura con un palillo y decora con piñones tostados."
+        ],
+        natiTip: "Añade unas hojas de albahaca dentro del rollito para un aroma fresco extra.",
+        variations: [
+            "Sustituye los piñones por almendras laminadas para un toque crujiente diferente.",
+            "Cambia el pesto vegano por hummus de albahaca para un sabor más suave.",
+            "Añade tiras finas de pimiento rojo asado dentro del rollito para más color."
+        ],
+        servings: "12 unidades",
+        href: "/recipes/canape-vegano-rollitos-verde-rebelde",
+        dataAiHint: "zucchini rolls canape",
+        publishedAt: "2025-08-24"
+    },
+    {
         id: 'canape-dulce-bocados-frutos-bosque',
         title: "Canapé Dulce: “Bocados de Frutos del Bosque”",
         quote: "Este canapé combina mini tartaletas crujientes con crema de mascarpone infusionada con miel y una corona de frutos rojos frescos.",
@@ -1642,3 +1740,5 @@ export const allRecipes: Recipe[] = [
 
 
       
+
+    
