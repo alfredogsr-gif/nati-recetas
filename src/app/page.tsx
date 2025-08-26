@@ -40,7 +40,12 @@ const natiQuotes = [
     "No dejes para mañana lo que te puedes comer hoy. Y pasado. Y al otro.",
     "¿Mi estado sentimental? En una relación seria con esta receta.",
     "Que se te queme el agua es opcional. Hoy no, por favor.",
-    "La paciencia es una virtud. Sobre todo cuando esperas que se enfríe la tarta."
+    "La paciencia es una virtud. Sobre todo cuando esperas que se enfríe la tarta.",
+    "Hoy cocino yo, mañana ya veremos.",
+    "La cocina es mi terapia. El chocolate, mi terapeuta.",
+    "Si huele a ajo, es que algo bueno se está cociendo.",
+    "Mi receta secreta es el doble de queso y ninguna culpa.",
+    "Equilibrio es tener una ensalada en una mano y una croqueta en la otra."
 ];
 
 const welcomeQuotes = [
