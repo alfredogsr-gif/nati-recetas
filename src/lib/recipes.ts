@@ -24,6 +24,53 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'magdalenas-leche-condensada-chocolate-blanco',
+        title: "Magdalenas de Leche Condensada con Chips de Chocolate Blanco",
+        quote: "Pequeñas bombas de dulzura que esconden un secreto irresistible en cada mordisco. 🧁💥",
+        description: "Magdalenas esponjosas y dulces con leche condensada, perfectas para desayunos, meriendas o para cualquier momento dulce. Los chips de chocolate blanco aportan un contraste cremoso en cada bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/magdalenas-de-leche-condensada-con-chips-de-chocolate-blanco.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/gemini_generated_image_q8538sq8538sq853.png",
+        tags: ["Postres", "Desayunos", "Fácil", "Leche Condensada"],
+        ingredients: [
+            "125 g de mantequilla a temperatura ambiente",
+            "100 g de azúcar",
+            "2 huevos",
+            "200 g de harina",
+            "1 cdta de levadura química",
+            "1 pizca de sal",
+            "100 g de leche condensada",
+            "50 g de chips de chocolate blanco",
+            "1 cdta de esencia de vainilla",
+            "Moldes para magdalenas"
+        ],
+        steps: [
+            "Bate la mantequilla con el azúcar hasta obtener una mezcla cremosa.",
+            "Añade los huevos uno a uno, batiendo bien entre cada adición.",
+            "Tamiza la harina con la levadura y la sal e incorpórala suavemente a la mezcla.",
+            "Añade la leche condensada y la esencia de vainilla, mezclando hasta integrar.",
+            "Incorpora los chips de chocolate blanco de forma homogénea.",
+            "Llena los moldes hasta ¾ de su capacidad y hornea a 180 °C durante 18–20 min.",
+            "Deja enfriar 5 min en los moldes y luego sobre rejilla antes de servir."
+        ],
+        natiTip: "Para magdalenas más esponjosas, separa las claras y bátelas a punto de nieve antes de incorporarlas a la mezcla.",
+        variations: [
+            "Sustituye los chips de chocolate blanco por chocolate negro, frutos secos o caramelo.",
+            "Añade ralladura de limón o naranja para un sabor más fresco.",
+            "Haz versiones mini o grandes según la ocasión."
+        ],
+        accompanimentSuggestions: [
+            { text: "Café, chocolate caliente o leche fría.", href: "#" },
+            { text: "Perfectas para desayunos, meriendas o picnic.", href: "#" },
+            { text: "Presentación en bandeja con cápsulas coloridas.", href: "#" }
+        ],
+        servings: "12 magdalenas",
+        difficulty: "Fácil",
+        prepTime: "30 min",
+        href: "/recipes/magdalenas-leche-condensada-chocolate-blanco",
+        dataAiHint: "condensed milk muffins",
+        publishedAt: "2025-08-26"
+    },
+    {
         id: 'canape-el-manchego-se-sale',
         title: "Canapé 'El Manchego se Sale'",
         quote: "Porque el queso manchego no está para ser discreto.",
