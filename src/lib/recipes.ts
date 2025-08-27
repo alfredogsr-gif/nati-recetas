@@ -24,6 +24,41 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'nuggets-caseros-crujientes-airfryer',
+        title: "Nuggets Caseros Crujientes (en Airfryer, sin líos)",
+        quote: "Los nuggets caseros siempre ganan, y sin freír, mejor aún.",
+        description: "Estos nuggets caseros hechos en la freidora de aire son una bomba de sabor y textura, crujientes por fuera y jugosos por dentro, pero sin el empacho del aceite frito. Perfectos para grandes y pequeños, fáciles de hacer y con ingredientes que tienes en casa. Un clásico que no puede faltar en tu repertorio de recetas caseras saludables y rápidas. ¡Además, sin líos y sin ensuciar más de lo necesario!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios.jpg",
+        tags: ["Pollo", "Freidora de Aire", "Fácil"],
+        ingredients: [
+            "500 g de pechuga de pollo picada o triturada (puedes usar pollo ya picado)",
+            "1 huevo",
+            "3 cdas de pan rallado (y un extra para rebozar)",
+            "2 cdas de queso parmesano rallado (opcional)",
+            "1 diente de ajo picado",
+            "Sal y pimienta al gusto",
+            "1 cdita de pimentón dulce o picante, según prefieras",
+            "1 cdita de mostaza (opcional)",
+            "Aceite de oliva en spray o pincel para dar un toque ligero"
+        ],
+        steps: [
+            "En un bol mezcla el pollo picado con el huevo, pan rallado, queso parmesano, ajo, sal, pimienta, pimentón y mostaza hasta formar una masa homogénea.",
+            "Forma nuggets con las manos, tamaño bocado, y pásalos por pan rallado para rebozar.",
+            "Rocía ligeramente con aceite de oliva en spray o pincela con un poco de aceite cada nugget para ayudar al dorado.",
+            "Coloca los nuggets en la airfryer en una sola capa, sin amontonar.",
+            "Cocina a 200°C durante 10-12 minutos, dándoles la vuelta a mitad de tiempo para que queden dorados y crujientes por todos lados.",
+            "Sirve calientes, con salsa de tomate casera, mayonesa o tu salsa favorita."
+        ],
+        natiTip: "Si quieres que queden aún más crujientes, añade una cucharada extra de pan rallado a la mezcla o una pizca de levadura química.",
+        prepTime: "25 min",
+        difficulty: "Fácil",
+        servings: "2-3 personas",
+        href: "/recipes/nuggets-caseros-crujientes-airfryer",
+        dataAiHint: "chicken nuggets airfryer",
+        publishedAt: "2025-07-13"
+    },
+    {
         id: 'queso-provolone-airfryer',
         title: "Queso Provolone con Tomatitos (en Airfryer, sin complicaciones)",
         quote: "Si el queso se derrite, las penas también.",
@@ -1984,3 +2019,6 @@ export const allRecipes: Recipe[] = [
     
 
 
+
+
+    
