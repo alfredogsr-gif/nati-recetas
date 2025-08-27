@@ -24,6 +24,44 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'canape-el-serrano-se-va-de-farra',
+        title: "Canapé “El Serrano se Va de Farra”",
+        quote: "Porque el jamón serrano está para lucirse, no para aburrirse.",
+        description: "Un canapé con pan crujiente, crema suave de aguacate con limón, virutas de jamón serrano y ralladura de lima, coronado con almendras tostadas picadas y un chorrito de aceite de oliva virgen extra. Fresco, vibrante y con un toque español que hará bailar hasta al más soso del aperitivo navideño.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-serrano-se-va-de-farra.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-serrano-se-va-de-farra-1.jpg",
+        tags: ["Aperitivos", "Navidad", "Jamón Serrano", "Canapés Salados"],
+        ingredients: [
+            "12 rebanadas finas de pan rústico o baguette",
+            "1 aguacate maduro",
+            "Zumo de ½ limón",
+            "Ralladura de ½ lima (o limón)",
+            "Sal y pimienta negra al gusto",
+            "6 lonchas de jamón serrano en tiras finas",
+            "10-12 almendras tostadas, picadas groseramente",
+            "Aceite de oliva virgen extra",
+            "Hojas de cilantro o perejil para decorar (opcional)"
+        ],
+        steps: [
+            "Tostar las rebanadas de pan en horno a 180ºC durante 5-7 minutos con un chorrito de aceite de oliva hasta que queden doradas y crujientes.",
+            "Machacar el aguacate en un cuenco con el zumo de limón, sal y pimienta negra hasta obtener una crema untuosa.",
+            "Untar cada tostada con una capa generosa de crema de aguacate.",
+            "Colocar las virutas de jamón serrano encima de forma que queden con volumen.",
+            "Añadir ralladura de lima para frescor y aroma.",
+            "Esparcir las almendras tostadas picadas y, si deseas, decorar con una hojita de cilantro o perejil.",
+            "Servir inmediatamente para mantener el crujiente del pan."
+        ],
+        natiTip: "Si quieres un toque diferente, añade unas gotas de aceite picante casero al aguacate antes de untar, o un hilo de miel sobre el jamón serrano justo antes de servir para un contraste dulce-salado que enamora.",
+        accompanimentSuggestions: [
+            { text: "Copa de cava brut bien frío", href: "#"},
+            { text: "Vermú blanco con una rodaja de lima", href: "#"}
+        ],
+        servings: "12 unidades",
+        href: "/recipes/canape-el-serrano-se-va-de-farra",
+        dataAiHint: "serrano ham canape",
+        publishedAt: "2025-08-27"
+    },
+    {
         id: 'nuggets-caseros-crujientes-airfryer',
         title: "Nuggets Caseros Crujientes (en Airfryer, sin líos)",
         quote: "Los nuggets caseros siempre ganan, y sin freír, mejor aún.",
@@ -2020,5 +2058,7 @@ export const allRecipes: Recipe[] = [
 
 
 
+
+    
 
     
