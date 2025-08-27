@@ -24,6 +24,39 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'banquete-dr-frankenstein',
+        title: "El Banquete del Dr. Frankenstein",
+        quote: "La ciencia solo se detiene ante la falta de imaginación. O ante el terror más puro.",
+        description: "Una receta terroríficamente deliciosa para crear los ojos de las creaciones fallidas del Dr. Frankenstein. ¡Perfecta para una noche de Halloween inolvidable y para sorprender a 6 almas valientes!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/el-banquete-del-dr.-frankenstein-receta-para-6-almas-valientes-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/el-banquete-del-dr.-frankenstein-receta-para-6-almas-valientes.jpg",
+        tags: ["Aperitivos", "Halloween", "Fácil"],
+        ingredients: [
+            "6 huevos duros",
+            "1 aguacate maduro",
+            "2 cucharadas de mayonesa",
+            "Sal y pimienta al gusto",
+            "6 aceitunas negras sin hueso (12 mitades)",
+            "Salsa de tomate o ketchup",
+            "Pimentón dulce"
+        ],
+        steps: [
+            "El Experimento: Pela los huevos duros, córtalos por la mitad y extrae las yemas con cuidado de no romper las claras.",
+            "La Poción: En un cuenco, machaca las yemas con el aguacate y la mayonesa hasta crear una pasta verdosa. Salpimienta al gusto.",
+            "El Relleno del Horror: Con una manga pastelera (o una bolsa), rellena cada mitad de clara con la mezcla. ¡Ahora parecen ojos de zombie!",
+            "La Mirada del Caos: Coloca media aceituna negra en el centro de cada ojo para simular la pupila.",
+            "El Toque Sangriento: Con un palillo bañado en salsa de tomate, dibuja venas rojas saliendo de la pupila para un efecto terrorífico.",
+            "El Montaje Final: Dispón los ojos en una bandeja oscura. Espolvorea un poco de pimentón dulce alrededor para que la sangre parezca más intensa."
+        ],
+        natiTip: "Para una presentación aún más tétrica, sirve los ojos sobre una cama de rúcula oscura o lombarda, como si emergieran de un nido de monstruo. Unas velas parpadeantes en la mesa harán el resto.",
+        servings: "6 personas",
+        difficulty: "Fácil",
+        prepTime: "25 min",
+        href: "/recipes/banquete-dr-frankenstein",
+        dataAiHint: "halloween monster eyes",
+        publishedAt: "2025-08-26"
+    },
+    {
         id: 'magdalenas-leche-condensada-chocolate-blanco',
         title: "Magdalenas de Leche Condensada con Chips de Chocolate Blanco",
         quote: "Pequeñas bombas de dulzura que esconden un secreto irresistible en cada mordisco. 🧁💥",
