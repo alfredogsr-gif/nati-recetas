@@ -24,6 +24,40 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'bizcocho-de-coco-y-pina-con-crema-de-coco',
+        title: "Bizcocho de Coco y Piña con Crema de Coco",
+        quote: "¿Te apetece un bizcocho con un toque tropical y una textura que no podrás resistir?",
+        description: "Este bizcocho de coco, hecho en un molde redondo, te va a sorprender con la jugosidad de la piña y la cremosidad del coco. ¡Es un bocado exótico y riquísimo que te llevará directo al paraíso!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_qkdrhqkdrhqkdrhq.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_oc042soc042soc04.jpeg",
+        tags: ["Bizcochos", "Postres", "Fruta", "Coco", "Piña"],
+        ingredients: [
+            "3 huevos grandes",
+            "200 g de azúcar",
+            "120 ml de aceite de girasol o oliva suave",
+            "200 g de piña en almíbar escurrida y cortada en trozos pequeños",
+            "150 g de coco rallado",
+            "250 g de harina de trigo",
+            "1 sobre (16 g) de levadura química",
+            "Para la crema de coco: 200 ml de leche de coco, 2 yemas de huevo, 50 g de azúcar, 20 g de maicena"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C (calor arriba y abajo). Engrasa y enharina un molde redondo de 20 cm de diámetro.",
+            "Bate los huevos y el azúcar: En un bol grande, bate los huevos junto con el azúcar hasta obtener una mezcla pálida y espumosa.",
+            "Incorpora el aceite y el coco: Agrega el aceite y 100 g de coco rallado a la mezcla de huevos y azúcar. Bate suavemente hasta integrar.",
+            "Añade los ingredientes secos: En otro bol, tamiza la harina junto con la levadura. Incorpora gradualmente los ingredientes secos a la mezcla líquida, batiendo a velocidad baja o con movimientos envolventes hasta que no queden grumos.",
+            "Agrega la piña: Incorpora los trozos de piña a la masa y mezcla suavemente para distribuirlos de manera uniforme.",
+            "Vierte en el molde: Vierte la masa en el molde preparado y extiéndela de manera uniforme.",
+            "Hornea: Hornea en el horno precalentado durante unos 35-45 minutos, o hasta que al insertar un palillo en el centro salga limpio.",
+            "Prepara la crema de coco: Mientras el bizcocho se hornea, prepara la crema. En un cazo, mezcla la leche de coco, las yemas, el azúcar y la maicena. Cocina a fuego medio, removiendo constantemente, hasta que la crema espese. Retira del fuego y deja enfriar.",
+            "Enfría y decora: Retira el bizcocho del horno y déjalo enfriar en el molde durante unos minutos antes de desmoldarlo sobre una rejilla para que se enfríe por completo. Una vez frío, cubre el bizcocho con la crema de coco y espolvorea con el coco rallado restante."
+        ],
+        natiTip: "Este bizcocho de coco se conserva bien en la nevera, en un recipiente hermético, durante unos 3-4 días.",
+        href: "/recipes/bizcocho-de-coco-y-pina-con-crema-de-coco",
+        dataAiHint: "coconut pineapple cake",
+        publishedAt: "2025-08-27",
+    },
+    {
         id: 'alfajormisu',
         title: "Alfajormisú™: el postre que junta a Messi con el tiramisú",
         quote: "No todos los amores son eternos, pero este postre… este sí que te deja marcado.",
@@ -2580,6 +2614,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
