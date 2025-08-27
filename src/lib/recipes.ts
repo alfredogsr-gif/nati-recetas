@@ -2030,6 +2030,44 @@ export const allRecipes: Recipe[] = [
         href: '/recipes/tosta-de-pollo-a-limon',
         dataAiHint: "chicken toast",
         publishedAt: '2024-07-22'
+    },
+    {
+        id: "mexamisu-tiramisu-mexicano",
+        title: "Mexamisú™: tiramisú mexicano con café de olla, canela, chile y tequila 🌶️",
+        quote: "Es cremoso, es cañero… y sí, es by Nati™, no de Pinterest.",
+        description: "Este no es un tiramisú. Es un despertador con ritmo de mariachi y crema de mascarpone. El Mexamisú™ combina café de olla con canela, cacao amargo, un toque de chile suave y un golpecito de tequila o mezcal que te hace decir “¡ay papá!”. Es dulce, picante, suave, intenso, y tan sabrosón que te hace bailar sin playlist.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/mexamisue284a2-tiramisu-mexicano-con-cafe-de-olla-canela-chile-y-tequila.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/mexamisue284a2-tiramisu-mexicano-con-cafe-de-olla-canela-chile-y-tequila.jpg",
+        tags: ["Postres", "La familia misú", "Mexicana"],
+        ingredients: [
+            "Para el café de olla picantón: 250 ml de agua, 2 cucharadas de café molido, 1 rama de canela, 1 clavo de olor, 1 tira de piel de naranja (opcional), 1 cucharadita de azúcar moreno, 1 pizca de chile en polvo suave (ají, chipotle en polvo o guajillo), 30 ml de tequila o mezcal (opcional, pero recomendado)",
+            "Para la crema: 250 g de mascarpone (o queso crema), 200 ml de nata para montar (bien fría), 2 cucharadas de azúcar glas, 1 cucharadita de cacao puro en polvo, 1 chorrito de vainilla líquida",
+            "Para el montaje: 1 paquete de bizcochos de soletilla o savoiardi, Cacao en polvo para espolvorear, Chile en polvo suave (para decorar opcional)"
+        ],
+        steps: [
+            "Haz el café de olla: Hierve el agua con la canela, clavo, piel de naranja y azúcar. Cuando rompa hervor, apaga y añade el café molido. Reposa 5 min, cuela, añade el chile y el tequila o mezcal. Deja enfriar.",
+            "Prepara la crema: Monta la nata con el azúcar glas. Añade el mascarpone, la vainilla y el cacao en polvo. Mezcla con espátula hasta que quede suave y aireado.",
+            "Moja los bizcochos: Pásalos rápidamente por el café especiado (sin empapar demasiado). Coloca una capa de bizcochos en vasitos o fuente.",
+            "Monta las capas: Encima de los bizcochos, pon una capa de crema. Repite si haces doble capa. Termina con crema.",
+            "Enfría mínimo 4 horas. Mejor si es de un día para otro.",
+            "Decora antes de servir: Espolvorea cacao por encima y, si te atreves, una pizquita de chile en polvo para el efecto ¡fuego sabroso!."
+        ],
+        natiTip: "¿El truco del sabor? Tuesta una pizca de chile con la canela antes de añadir el agua al café. Ese aroma… uff. Cocina tu cocina. Y si vas a usar mezcal, que sea uno ahumadito, le da un sabor que ni la abuela se atrevería a imitar.",
+        variations: [
+            "Sin alcohol: simplemente omite el tequila/mezcal.",
+            "Vegano: usa nata vegetal, queso crema vegano y galletas sin huevo.",
+            "Picante nivel “Valiente”: añade unas gotitas de tabasco de chipotle en la crema (sí, de verdad)."
+        ],
+        accompanimentSuggestions: [
+            { text: "Un chupito de mezcal con naranja y sal de gusano", href: "#" },
+            { text: "Café negro o chocolate especiado", href: "#" }
+        ],
+        prepTime: "25 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/mexamisu-tiramisu-mexicano",
+        dataAiHint: "mexican tiramisu",
+        publishedAt: "2025-07-06"
     }
 ];
 
