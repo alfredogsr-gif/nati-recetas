@@ -264,6 +264,48 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-06-20"
     },
     {
+        id: 'pinamisu-tiramisu-casero-pina-colada',
+        title: "Piñamisú™ en Vasito: Tiramisú Casero con Piña Colada",
+        quote: "Tiramisú tropical en vasito, con piña natural, coco cremoso y un chorrito de ron. Un postre casero, fresco y descarado que te lleva directo al Caribe (sin pasar por aduanas).",
+        description: "Prepárate para flipar con este Tiramisú de Piña Colada en vasito, un postre que es como unas vacaciones en el Caribe, pero sin tener que moverte del sofá. Cremoso, fresquito, con un toque tropical que te va a enamorar al primer bocado y ese puntito canalla gracias al ron blanco (que si quieres, también lo puedes quitar y sigue siendo gloria bendita). Perfecto para quedar como un chef de nivel, pero sin complicarte la vida, y además, súper fotogénico para petarlo en Instagram. ¿Quién dijo que el tiramisú tenía que ser aburrido y clásico? Aquí rompemos las reglas y le damos caña al verano con sabor a piña y coco.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/tiramisu-de-pina-colada-en-vasito-el-postre-que-no-llevarias-a-la-iglesia-pero-querrias-cada-domingo.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/unos-150-ml-mililitros-de-capacidad-por-vasito.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "200 g de queso mascarpone",
+            "200 ml de nata para montar (crema de leche)",
+            "100 g de azúcar",
+            "150 g de piña fresca en trozos",
+            "50 ml de ron blanco (opcional)",
+            "1 cucharadita de esencia de vainilla",
+            "12 bizcochos de soletilla (ladyfingers)",
+            "100 ml de zumo de piña natural",
+            "Coco rallado para decorar",
+            "Rodajitas de piña o trocitos para decorar"
+        ],
+        steps: [
+            "Tritura la piña fresca hasta hacer un puré. Si quieres, mezcla con el ron blanco y reserva.",
+            "En un bol, bate la nata con el azúcar y la esencia de vainilla hasta que monte bien, que quede firme pero cremosa.",
+            "Añade el mascarpone poco a poco a la nata montada, integrando con movimientos suaves para que no se baje la mezcla.",
+            "Empapa ligeramente los bizcochos de soletilla en zumo de piña. Ojo, que no se empapen demasiado para que no se deshagan.",
+            "En cada vasito, coloca una capa de bizcochos empapados, una capa de crema de mascarpone con piña y repite hasta llenar (2-3 capas).",
+            "Termina con crema y decora con coco rallado y trocitos o rodajas de piña.",
+            "Refrigera al menos 3 horas (mejor de un día para otro)."
+        ],
+        variations: [
+            "Si prefieres sin alcohol, sustituye el ron por más zumo de piña o un poco de agua de coco.",
+            "Añade un poco de ralladura de lima para un toque ácido y fresco extra.",
+            "Cambia la piña por mango para un tiramisú aún más tropical.",
+            "Para los más golosos, espolvorea cacao puro antes de servir."
+        ],
+        prepTime: "20 min + 3h frío",
+        difficulty: "Fácil",
+        servings: "4 personas",
+        href: "/recipes/pinamisu-tiramisu-casero-pina-colada",
+        dataAiHint: "pina colada tiramisu",
+        publishedAt: "2025-06-20"
+    },
+    {
         id: 'cerezamisu-tiramisu-canalla',
         title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
         quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
@@ -2465,6 +2507,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
