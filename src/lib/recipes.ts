@@ -24,6 +24,54 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'filete-wellington-con-masa-filo',
+        title: "Filete Wellington con Masa Filo Crujiente, Tapenade y Reducción de Higos",
+        quote: "Eleva el clásico Filete Wellington a nuevas alturas con esta versión reinventada que fusiona tradición y vanguardia.",
+        description: "Un jugoso filete de ternera, cuidadosamente seleccionado por su ternura y sabor, se envuelve en una crujiente capa de masa filo que aporta un contraste perfecto de texturas. La masa está untada con un intenso tapenade de aceitunas negras, que aporta un toque salado y profundo, mientras que delicadas láminas de jamón ibérico añaden un matiz de sofisticación y riqueza. La experiencia culmina con una exquisita reducción de vino tinto, que se entrelaza con higos frescos, creando un balance dulce y ácido, todo realzado con un toque balsámico que eleva cada bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras-2.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras.jpeg",
+        tags: ["Comidas", "Cenas", "Carne", "Gourmet"],
+        ingredients: [
+          "Para el Filete Wellington:",
+          "2 filetes de ternera de unos 180-200g cada uno (solomillo, lomo alto o bajo)",
+          "6 láminas de masa filo",
+          "100g de tapenade de aceitunas negras",
+          "8 lonchas finas de jamón ibérico",
+          "2 cucharadas de aceite de oliva virgen extra",
+          "1 huevo batido",
+          "Sal y pimienta negra recién molida al gusto",
+          "Para la Reducción de Vino Tinto e Higos:",
+          "250ml de vino tinto (un Rioja o un Cabernet Sauvignon funcionan bien)",
+          "4 higos frescos, cortados en cuartos",
+          "2 cucharadas de vinagre balsámico",
+          "1 cucharada de azúcar moreno (opcional, según el dulzor de los higos)",
+          "Una pizca de mantequilla (opcional, para dar brillo)"
+        ],
+        steps: [
+          "Prepara los filetes: Sazona los filetes por ambos lados con sal y pimienta negra recién molida. Sella los filetes en una sartén caliente con aceite de oliva durante 1-2 minutos por cada lado, solo para dorarlos ligeramente. Retira los filetes de la sartén y déjalos enfriar.",
+          "Prepara la masa filo: Extiende una lámina de masa filo sobre una superficie limpia. Pincélala ligeramente con aceite de oliva. Coloca otra lámina encima y vuelve a pincelar. Repite con las 6 láminas.",
+          "Monta el Wellington: Extiende la masa filo. Unta una capa fina de tapenade sobre la masa, dejando un borde libre de unos 2 cm. Cubre el tapenade con las lonchas de jamón ibérico. Coloca el filete en el centro del jamón.",
+          "Envuelve el filete: Dobla los lados de la masa filo sobre el filete, sellando bien los bordes. Pincela la superficie con huevo batido.",
+          "Hornea: Precalienta el horno a 200°C (180°C con ventilador). Coloca los Wellingtons en una bandeja de horno y hornea durante 15-20 minutos, o hasta que la masa esté dorada y crujiente y el filete esté cocinado a tu gusto.",
+          "Prepara la reducción: Mientras se hornea el filete, prepara la reducción. En una cacerola, combina el vino tinto, los higos y el vinagre balsámico. Lleva a ebullición a fuego medio. Reduce el fuego y cocina a fuego lento durante unos 15-20 minutos, o hasta que la salsa haya espesado y los higos estén tiernos. Si deseas un acabado más brillante, retira del fuego y añade una pizca de mantequilla, removiendo hasta que se derrita. Prueba y ajusta el dulzor si es necesario.",
+          "Sirve: Sirve los Filetes Wellington calientes, cortados en rodajas, y baña con la deliciosa reducción de vino tinto e higos."
+        ],
+        variations: [
+          "Duxelles de Champiñones: Sustituye el tapenade por una duxelles de champiñones (champiñones picados y salteados con chalotas y hierbas).",
+          "Mostaza de Dijon: Unta una fina capa de mostaza de Dijon sobre el filete antes de envolverlo con el jamón.",
+          "Otras Frutas: Experimenta con otras frutas en la reducción, como cerezas o arándanos."
+        ],
+        accompanimentSuggestions: [
+            { text: "Puré de Patatas con Trufa", href: "#" },
+            { text: "Espárragos Trigueros a la Parrilla", href: "#" },
+            { text: "Ensalada de Rúcula y Parmesano", href: "#" },
+            { text: "Patatas Dauphinoise", href: "#" }
+        ],
+        href: "/recipes/filete-wellington-con-masa-filo",
+        dataAiHint: "beef wellington filo",
+        publishedAt: "2025-06-02",
+    },
+    {
         id: 'bizcocho-de-coco-y-pina-con-crema-de-coco',
         title: "Bizcocho de Coco y Piña con Crema de Coco",
         quote: "¿Te apetece un bizcocho con un toque tropical y una textura que no podrás resistir?",
@@ -2614,6 +2662,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
