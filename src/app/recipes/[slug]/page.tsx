@@ -529,9 +529,9 @@ export function RecipeContent({ recipe }: { recipe: Recipe }) {
 }
 
 // Main component that fetches data
-export default function RecipePage({ params: paramsPromise }: { params: { slug: string } }) {
-    const { slug } = paramsPromise;
-    const recipe = allRecipes.find((r) => r.id === slug);
+export default function RecipePage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+    const params = use(paramsPromise);
+    const recipe = allRecipes.find((r) => r.id === params.slug);
 
     if (!recipe) {
         notFound();
