@@ -31,7 +31,15 @@ const getCategoryData = () => {
           categoryMap[normalizedTag].hasNewRecipes = true;
       }
       
-      if (!categoryMap[normalizedTag].image) {
+      // Special case for 'la familia misu' to use a specific image
+      if (normalizedTag === 'la familia misu') {
+          const melomisuRecipe = allRecipes.find(r => r.id === 'melomisu');
+          if (melomisuRecipe) {
+            categoryMap[normalizedTag].image = melomisuRecipe.image;
+            categoryMap[normalizedTag].dataAiHint = melomisuRecipe.dataAiHint;
+            usedImages.add(melomisuRecipe.image);
+          }
+      } else if (!categoryMap[normalizedTag].image) {
         if (recipe.image && !usedImages.has(recipe.image)) {
           categoryMap[normalizedTag].image = recipe.image;
           categoryMap[normalizedTag].dataAiHint = recipe.dataAiHint || recipe.title;
