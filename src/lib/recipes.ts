@@ -306,6 +306,32 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-06-20"
     },
     {
+        id: 'tiramisu-de-granada-y-naranja',
+        title: "Tiramisú de Granada y Naranja: Un Postre Sofisticado",
+        quote: "Una versión del clásico italiano que combina la cremosidad del mascarpone con la dulzura de la granada, el toque cítrico de la naranja y un sutil aroma especiado.",
+        description: "¿Buscas sorprender a tus invitados con un postre sofisticado y lleno de sabor? Este tiramisú de granada y naranja es la respuesta. Una versión del clásico italiano que combina la cremosidad del mascarpone con la dulzura de la granada, el toque cítrico de la naranja y un sutil aroma especiado. Ideal para celebraciones especiales o para darte un capricho con un postre diferente y exquisito.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_o7oq23o7oq23o7oq.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_esh5b6esh5b6esh5.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta", "Naranja"],
+        ingredients: [
+            "Para la Crema de Mascarpone: 250g de queso mascarpone frío, 200ml de nata para montar (crema de leche, muy fría, con mínimo 35% de grasa), 3-4 cucharadas de azúcar glas (o al gusto), 1 cucharadita de extracto de vainilla, La ralladura de 1 naranja grande",
+            "Para la Base y el Sabor a Granada: 500ml de zumo de granada natural (recién exprimido o de buena calidad), 12-16 bizcochos de soletilla (ladyfingers), 2 cucharadas de licor de naranja (opcional), 1 cucharadita de canela en polvo (opcional)",
+            "Para Decorar: 1 granada grande (los granos), Cacao en polvo sin azúcar, Ralladura de naranja"
+        ],
+        steps: [
+            "Prepara el Zumo de Granada: Si usas granadas frescas, exprímelas para obtener el zumo. Mézclalo con el licor de naranja (si lo usas) y la canela (si la usas). Reserva.",
+            "Prepara la Crema de Mascarpone: En un bol grande, bate la nata para montar muy fría con el azúcar glas hasta que esté firme y forme picos suaves. En otro bol, remueve suavemente el queso mascarpone para ablandarlo. Incorpora el extracto de vainilla y la ralladura de naranja al mascarpone. Añade la nata montada al mascarpone en dos o tres adiciones, mezclando con movimientos suaves y envolventes.",
+            "Monta los Vasitos: Sumerge rápidamente los bizcochos de soletilla en el zumo de granada y coloca una capa en el fondo. Cubre los bizcochos con una capa de crema de mascarpone. Espolvorea una capa de granos de granada. Repite las capas. Termina con una capa de crema.",
+            "Enfría y Decora: Cubre los vasitos y refrigera durante al menos 4 horas (idealmente toda la noche). Justo antes de servir, espolvorea cacao en polvo y decora con más granos de granada y ralladura de naranja."
+        ],
+        prepTime: "25 min + 4h de frío",
+        difficulty: "Fácil",
+        servings: "4-6 vasitos",
+        href: "/recipes/tiramisu-de-granada-y-naranja",
+        dataAiHint: "pomegranate orange tiramisu",
+        publishedAt: '2025-06-16'
+    },
+    {
         id: 'cerezamisu-tiramisu-canalla',
         title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
         quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
@@ -2507,6 +2533,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
