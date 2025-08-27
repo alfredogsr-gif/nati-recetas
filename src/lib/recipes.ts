@@ -24,6 +24,73 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'tarta-queso-dulce-leche-freidora-aire',
+        title: "Tarta de Queso con Dulce de Leche en Freidora de Aire",
+        quote: "¿Tarta de queso en freidora de aire? ¡Y con dulce de leche, nada menos!",
+        description: "Esta maravilla cremosa es la prueba de que los postres caseros también pueden ser rápidos, potentes y sin encender el horno. Una base suave, un relleno que se deshace en la boca y ese toque goloso de dulce de leche que lo cambia todo. Ideal para esos días en los que necesitas un postre urgente, pero no quieres renunciar al sabor de verdad.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2024/09/tarta-de-queso.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2024/09/dsc05769.jpg",
+        tags: ["Postres", "Freidora de Aire", "Tartas", "Fácil"],
+        ingredients: [
+            "300 g de queso crema",
+            "2 huevos (talla L)",
+            "70 g de azúcar",
+            "10 g de maicena",
+            "100 g de dulce de leche",
+            "75 g de margarina",
+            "30 galletas de chocolate (tipo María o digestive de choco)"
+        ],
+        steps: [
+            "Tritura las galletas y mézclalas con la margarina derretida para crear la base.",
+            "En un bol, bate el queso crema, los huevos, el azúcar y la maicena hasta obtener una mezcla homogénea.",
+            "Incorpora el dulce de leche y mezcla suavemente.",
+            "Vierte la mezcla sobre la base de galleta en un molde apto para freidora de aire.",
+            "Cocina en la freidora de aire a 160°C en modo “bake” durante 25 minutos."
+        ],
+        prepTime: "35 min",
+        difficulty: "Fácil",
+        servings: "1 tarta pequeña",
+        href: "/recipes/tarta-queso-dulce-leche-freidora-aire",
+        dataAiHint: "air fryer cheesecake",
+        publishedAt: "2024-09-06",
+        videoUrl: "https://youtu.be/0TrespbExPA"
+    },
+    {
+        id: 'galletas-avena-chocolate-freidora-aire',
+        title: "Galletas de Avena y Chocolate en Freidora de Aire",
+        description: "Estas irresistibles galletas de avena y chocolate son la elección perfecta para quienes buscan una opción saludable y exquisita. Se cocinan en un instante en la freidora de aire. ¡Ideales para un desayuno, merienda o postre!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_yicmu7yicmu7yicm.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_fz7k1sfz7k1sfz7k-1.jpeg",
+        tags: ["Postres", "Freidora de Aire", "Galletas", "Saludable"],
+        ingredients: [
+            "200 g de copos de avena",
+            "75 g de azúcar moreno",
+            "60 ml de leche de almendra",
+            "50 ml de aceite vegetal suave",
+            "1 huevo mediano",
+            "1/2 cucharadita de bicarbonato de sodio",
+            "1/4 cucharadita de sal",
+            "1/2 cucharadita de canela molida (opcional)",
+            "75 g de chips de chocolate"
+        ],
+        steps: [
+            "Precalienta la freidora de aire a 160°C.",
+            "Mezcla los ingredientes secos (avena, azúcar, bicarbonato, sal, canela) en un bol.",
+            "En otro bol, bate el huevo con el aceite y la leche de almendra.",
+            "Combina ambas mezclas y deja reposar 5-10 minutos para que la avena se hidrate.",
+            "Incorpora los chips de chocolate.",
+            "Forma pequeñas bolas de masa y colócalas en la cesta de la freidora, dejando espacio entre ellas.",
+            "Cocina a 160°C durante 8-12 minutos, hasta que estén doradas.",
+            "Deja enfriar en una rejilla antes de devorarlas."
+        ],
+        prepTime: "25 min",
+        difficulty: "Fácil",
+        servings: "12-15 galletas",
+        href: "/recipes/galletas-avena-chocolate-freidora-aire",
+        dataAiHint: "air fryer oatmeal cookies",
+        publishedAt: "2025-04-16"
+    },
+    {
         id: 'banquete-dr-frankenstein',
         title: "El Banquete del Dr. Frankenstein",
         quote: "La ciencia solo se detiene ante la falta de imaginación. O ante el terror más puro.",
@@ -1822,3 +1889,4 @@ export const allRecipes: Recipe[] = [
       
 
     
+
