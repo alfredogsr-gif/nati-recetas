@@ -24,6 +24,44 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'alfajormisu',
+        title: "Alfajormisú™: el postre que junta a Messi con el tiramisú",
+        quote: "No todos los amores son eternos, pero este postre… este sí que te deja marcado.",
+        description: "Un tiramisú se fue de vacaciones a Buenos Aires, se lió con un alfajor y nació esta delicia indecente. Capas de bizcochos humedecidos en café con un toque de ron, dulce de leche que se derrite del gusto y crema de mascarpone suave.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/alfajormisue284a2-el-postre-que-junta-a-messi-con-el-tiramisu-y-les-da-dulce-de-leche-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/alfajormisue284a2-el-postre-que-junta-a-messi-con-el-tiramisu-y-les-da-dulce-de-leche.jpg",
+        tags: ["Postres", "La familia misú", "Dulce de Leche"],
+        ingredients: [
+            "Para la base: 200 g de bizcochos de soletilla, 200 ml de café fuerte frío, 2 cucharadas de ron (opcional)",
+            "Para la crema: 250 g de mascarpone, 200 ml de nata para montar (35% MG), 3 cucharadas de dulce de leche, 3 cucharadas de azúcar glas",
+            "Para montar: Más dulce de leche, virutas de chocolate negro, galletas de alfajor desmigadas (opcional)"
+        ],
+        steps: [
+            "Prepara el café, mézclalo con el ron y déjalo enfriar.",
+            "Monta la nata con el azúcar glas. Añade el mascarpone y el dulce de leche con movimientos envolventes.",
+            "Pasa los bizcochos por el café y monta una capa en tu molde o vasitos.",
+            "Pon una capa de crema, luego cucharaditas de dulce de leche. Repite con bizcochos, más crema y más dulce de leche.",
+            "Corona con virutas de chocolate, un chorrito de dulce de leche y opcionalmente, un alfajor.",
+            "Refrigera al menos 4 horas, o toda la noche si puedes aguantar."
+        ],
+        natiTip: "Para que el dulce de leche se funda mejor, caliéntalo 10 segundos en el microondas y viértelo con una cucharita. Creará capas ocultas de placer.",
+        variations: [
+            "Sin alcohol, puedes usar esencia de ron o nada.",
+            "Para una versión más cremosa, añade queso crema a la mezcla.",
+            "Sustituye las soletillas por galletas de maicena para un toque más argentino."
+        ],
+        accompanimentSuggestions: [
+            { text: "Café con hielo y toque de canela", href: "#" },
+            { text: "Un fernet con cola, si te va el rollo argento.", href: "#" }
+        ],
+        prepTime: "25 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "6-8 vasitos",
+        href: "/recipes/alfajormisu",
+        dataAiHint: "alfajor tiramisu",
+        publishedAt: "2025-06-28"
+    },
+    {
         id: 'cerezamisu-tiramisu-canalla',
         title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
         quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
@@ -2225,4 +2263,5 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
