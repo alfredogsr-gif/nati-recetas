@@ -332,6 +332,53 @@ export const allRecipes: Recipe[] = [
         publishedAt: '2025-06-16'
     },
     {
+        id: 'tiramisu-de-ciruelas',
+        title: "Tiramisú de Ciruelas: Un Postre Innovador y Delicioso",
+        quote: "Prepárate para una experiencia de sabor inesperada con esta deliciosa y sofisticada versión del tiramisú.",
+        description: "Dejamos atrás el café para abrazar la dulzura y el ligero toque ácido de las ciruelas moradas, realzadas por la calidez especiada del anís estrellado y la cremosidad inigualable del mascarpone. Este postre en vasitos es perfecto para aprovechar la temporada de ciruelas, para una ocasión especial o simplemente para deleitarte con un bocado lleno de color y sabor.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_lwi9jplwi9jplwi9.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_y9m4i6y9m4i6y9m4.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta"],
+        ingredients: [
+          "Para la Crema de Mascarpone: 250g de queso mascarpone frío, 200ml de nata para montar, 3-4 cucharadas de azúcar glas, 1 cucharadita de extracto de vainilla",
+          "Para el Compota y Jugo de Ciruelas: 500g de ciruelas moradas maduras, 2-3 cucharadas de azúcar, 50ml de agua, 1 anís estrellado, 1 cucharada de brandy o licor de ciruela (opcional)",
+          "Para la Base: 12-16 bizcochos de soletilla",
+          "Para Decorar: Granos de ciruela fresca, canela en polvo o azúcar glas, hojas de menta fresca"
+        ],
+        steps: [
+          "Prepara la Compota de Ciruelas: Lava, deshuesa y trocea las ciruelas. Cocina con azúcar, agua y anís estrellado a fuego medio-bajo durante 10-15 minutos. Retira el anís y deja enfriar. Si usas licor, añádelo al final.",
+          "Prepara la Crema de Mascarpone: Bate la nata con el azúcar glas. Aparte, ablanda el mascarpone con la vainilla. Incorpora la nata al mascarpone con movimientos envolventes.",
+          "Monta los Vasitos: Moja los bizcochos en el jugo de la compota y pon una capa. Cubre con crema de mascarpone, luego una capa de compota. Repite las capas, terminando con crema.",
+          "Enfría y Decora: Refrigera al menos 4 horas. Antes de servir, decora con ciruela fresca, canela o azúcar glas y menta."
+        ],
+        href: "/recipes/tiramisu-de-ciruelas",
+        publishedAt: "2025-06-08",
+        dataAiHint: "plum tiramisu",
+    },
+    {
+        id: 'tiramisandia',
+        title: "Tiramisandía™ – Tiramisú de sandía y lima",
+        quote: "La combinación perfecta entre la cremosidad del mascarpone, la dulzura jugosa de la sandía y un toque cítrico y vibrante de lima.",
+        description: "Olvídate del café y el cacao por un momento y déjate seducir por esta refrescante reinterpretación de un clásico: nuestro Tiramisú de Sandía y Lima en vasitos. Es la combinación perfecta entre la cremosidad del mascarpone, la dulzura jugosa de la sandía y un toque cítrico y vibrante de lima que lo eleva a otro nivel. Ideal para los días cálidos o como un postre ligero y original para cualquier ocasión especial.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_ga86eoga86eoga86.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_hpj2y0hpj2y0hpj2.jpeg",
+        tags: ["Postres", "La familia misú", "Fruta", "Verano"],
+        ingredients: [
+          "Para la Crema de Mascarpone: 250g de queso mascarpone frío, 200ml de nata para montar, 3-4 cucharadas de azúcar glas, 1 cucharadita de extracto de vainilla, La ralladura de 1/2 lima",
+          "Para la Base y el Sabor a Sandía: 500g de sandía, 12-16 bizcochos de soletilla, 2 cucharadas de ron blanco o licor de frutas (opcional), 1 cucharada de zumo de lima recién exprimido",
+          "Para Decorar: Hojas de menta fresca, bolitas o cubos de sandía"
+        ],
+        steps: [
+          "Prepara la Sandía: Corta la sandía en cubos o bolitas. Licúa parte de la sandía para obtener un jugo, cuélalo y mézclalo con zumo de lima y ron (opcional).",
+          "Prepara la Crema de Mascarpone: Monta la nata con el azúcar glas. Aparte, ablanda el mascarpone con la vainilla y la ralladura de lima. Incorpora la nata con movimientos envolventes.",
+          "Monta los Vasitos: Moja los bizcochos en el jugo de sandía y pon una capa. Cubre con crema, luego con cubos de sandía. Repite las capas terminando con crema.",
+          "Enfría y Decora: Refrigera al menos 4 horas. Antes de servir, decora con menta y más sandía."
+        ],
+        href: "/recipes/tiramisandia",
+        publishedAt: "2025-06-07",
+        dataAiHint: "watermelon tiramisu"
+    },
+    {
         id: 'cerezamisu-tiramisu-canalla',
         title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
         quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
@@ -2533,6 +2580,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
