@@ -62,6 +62,208 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-06-28"
     },
     {
+        id: 'higosmisu',
+        title: "Higosmisú™ – Capas de placer con higos al horno, miel y crujiente de avena",
+        quote: "No todos los placeres se comparten. Este es uno de ellos.",
+        description: "El Higosmisú™ es un postre sin prisas, de esos que se saborean en silencio. Aquí manda la fruta asada, la miel de tomillo y ese contraste entre lo cremoso y lo crujiente que te desmonta por dentro sin pedir permiso.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/higosmisue284a2-e28093-capas-de-placer-con-higos-al-horno-miel-y-crujiente-de-avena-3.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/higosmisue284a2-e28093-capas-de-placer-con-higos-al-horno-miel-y-crujiente-de-avena.jpg",
+        tags: ["Postres", "La familia misú", "Fruta"],
+        ingredients: [
+          "Para los higos asados: 8 higos frescos maduros, 2 cucharadas de miel (de tomillo o romero), 1 ramita de tomillo fresco, 1 cucharadita de mantequilla, 15 ml de licor de nuez o brandy (opcional)",
+          "Para la crema: 250 g de queso mascarpone, 3 yemas de huevo, 3 claras montadas a punto de nieve, 100 g de azúcar, 1 cucharadita de extracto de vainilla",
+          "Para la base crujiente: 100 g de galletas de avena crujientes",
+          "Para el topping: Higos frescos o secos, Almendras laminadas o nueces picadas"
+        ],
+        steps: [
+          "Asa los higos: Parte los higos y colócalos en una fuente. Añade miel, mantequilla y tomillo. Hornea a 180°C durante 20-25 min. Si usas licor, añádelo al sacar del horno.",
+          "Prepara la crema: Bate las yemas con el azúcar. Añade el mascarpone y la vainilla. Incorpora las claras montadas con movimientos envolventes.",
+          "Tritura las galletas de forma irregular para el crujiente.",
+          "Monta los vasitos: Alterna capas de galleta, crema e higos asados troceados. Termina con una capa de crema.",
+          "Refrigera al menos 4 horas (ideal toda la noche).",
+          "Decora con higos frescos y almendras antes de servir."
+        ],
+        natiTip: "Si los higos no están muy maduros, macéralos 1 hora con miel y una pizca de sal para intensificar su sabor.",
+        variations: [
+            "Prepara una opción vegana sin huevos usando queso crema vegano, nata vegetal y agar-agar para dar firmeza a la crema.",
+            "Funciona de maravilla sin licor, pero un toque de Pedro Ximénez le da un punto especial.",
+        ],
+        accompanimentSuggestions: [
+          { text: "Café con leche espumoso o té negro especiado", href: "#" },
+          { text: "Un vino dulce frío o copa de licor", href: "#" }
+        ],
+        prepTime: "45 min + 4h frío",
+        difficulty: "Media",
+        servings: "4-6 vasitos",
+        href: "/recipes/higosmisu",
+        dataAiHint: "fig tiramisu",
+        publishedAt: "2025-06-26"
+    },
+    {
+        id: 'chocochufamisu',
+        title: "ChocoChufamisú™ — El tiramisú que mezcla chufa y chocolate",
+        quote: "Donde hay chufa y chocolate, sobran las excusas… y falta la cuchara.",
+        description: "Un tiramisú diferente con crema de chufa natural, cacao intenso y trozos de brownie crujiente. Un postre original y delicioso para los amantes del chocolate y la chufa.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/chocochufamisue284a2-e28094-el-tiramisu-que-mezcla-chufa-y-chocolate-con-tropezones-crunchy-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/chocochufamisue284a2-e28094-el-tiramisu-que-mezcla-chufa-y-chocolate-con-tropezones-crunchy.jpg",
+        tags: ["Postres", "La familia misú", "Chocolate"],
+        ingredients: [
+          "250 ml de leche de chufa natural",
+          "200 g de queso mascarpone",
+          "3 huevos grandes (separar yemas y claras)",
+          "100 g de azúcar blanco",
+          "2 cucharadas de cacao en polvo sin azúcar",
+          "100 g de brownie troceado",
+          "200 g de bizcochos de soletilla",
+          "100 ml de café espresso frío",
+          "Cacao en polvo y chocolate rallado para decorar"
+        ],
+        steps: [
+          "Prepara la crema de chufa: Mezcla la leche de chufa, el mascarpone y el cacao. Deja reposar en la nevera 30 minutos.",
+          "Monta las claras a punto de nieve y resérvalas.",
+          "Bate las yemas con el azúcar hasta que blanqueen.",
+          "Incorpora las yemas a la crema de chufa y luego añade las claras montadas con movimientos envolventes.",
+          "Moja los bizcochos en el café (puedes añadir un chorrito de Amaretto o ron).",
+          "Monta en capas: bizcochos, crema y trocitos de brownie. Repite y termina con crema.",
+          "Refrigera al menos 4 horas.",
+          "Decora con cacao y virutas de chocolate antes de servir."
+        ],
+        natiTip: "Deja reposar la mezcla de leche de chufa y mascarpone en la nevera al menos 30 minutos antes de usarla. Los sabores se fusionan mejor y la crema queda más firme y sedosa.",
+        variations: [
+            "Añade un chorrito de licor (Amaretto o ron) al café para un toque adulto.",
+        ],
+        accompanimentSuggestions: [
+          { text: "Un café espresso o con leche", href: "#" },
+          { text: "Un licor suave como Amaretto o Baileys", href: "#" }
+        ],
+        prepTime: "40 min + 4h frío",
+        difficulty: "Media",
+        servings: "4-6 vasitos",
+        href: "/recipes/chocochufamisu",
+        dataAiHint: "tigernut chocolate tiramisu",
+        publishedAt: "2025-06-26"
+    },
+     {
+        id: 'misuloco',
+        title: "Misúloco™ – El caos perfecto: café, cacao, dulce de leche y tropezones de galleta",
+        quote: "No es tiramisú, es Misúloco. Para los puristas que se ofenden: relax, aquí solo se rompe la norma y se come con placer.",
+        description: "Cuando no sabes si quieres postre o merendar galletas, llega el Misúloco™. Este tiramisú gamberro lleva café cargado, cacao oscuro, dulce de leche y galletas trituradas. No es elegante, no es fino, es un desmadre dulce, y por eso lo vas a amar.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/misulocoe284a2-e28093-el-caos-perfecto-cafe-cacao-dulce-de-leche-y-tropezones-de-galleta.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/misulocoe284a2-e28093-el-caos-perfecto-cafe-cacao-dulce-de-leche-y-tropezones-de-galleta-1.jpg",
+        tags: ["Postres", "La familia misú", "Dulce de Leche"],
+        ingredients: [
+          "200 g de bizcochos de soletilla",
+          "250 ml de café fuerte frío (con un chorrito de ron o amaretto opcional)",
+          "2 cucharadas de cacao puro sin azúcar",
+          "300 ml de nata para montar",
+          "250 g de queso mascarpone",
+          "120 g de dulce de leche",
+          "3 cucharadas de azúcar (opcional)",
+          "100 g de galletas tipo María o Digestive para los tropezones",
+          "Pizca de sal y canela para los tropezones (opcional)"
+        ],
+        steps: [
+          "Deja el café enfriar, con licor si lo usas.",
+          "Monta la nata con el azúcar, luego mezcla suavemente con el mascarpone y el dulce de leche.",
+          "Machaca las galletas para los tropezones, añadiendo sal y canela si quieres.",
+          "Moja los bizcochos en el café y haz una capa base.",
+          "Cubre con crema, tropezones de galleta y cacao espolvoreado. Repite las capas.",
+          "Termina con cacao y más tropezones. Refrigera al menos 4 horas."
+        ],
+        natiTip: "Monta las capas como te dé la gana. El orden es opcional cuando el sabor es el rey. ¡Hazlo como te lo pida el cuerpo!",
+        variations: [
+            "Hazlo con galletas Oreo y chispas de chocolate.",
+            "Sustituye el dulce de leche por crema de cacahuete o Nutella.",
+            "Usa bizcocho de chocolate en lugar de soletillas y ya explota todo."
+        ],
+        accompanimentSuggestions: [
+          { text: "Un café frío con leche condensada", href: "#" },
+          { text: "Una copa de licor de café", href: "#" }
+        ],
+        prepTime: "20 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "4-5 vasitos",
+        href: "/recipes/misuloco",
+        dataAiHint: "chaotic tiramisu",
+        publishedAt: "2025-06-25"
+    },
+    {
+        id: 'popcornmisu',
+        title: "Popcornmisú™: el tiramisú de palomitas",
+        quote: "Es crujiente, es de cine… y sí, es by Nati™, no de Pinterest.",
+        description: "Bizcochos blanditos bañados en leche con caramelo, una crema suave de nata con vainilla, y encima, un topping de palomitas dulces y saladas que suena al morder. Es una experiencia multisensorial: textura, sabor, sonido y risas.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/f09f8dbf-popcornmisue284a2-el-tiramisu-de-palomitas-que-se-come-con-cuchara-y-con-banda-sonora-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/f09f8dbf-popcornmisue284a2-el-tiramisu-de-palomitas-que-se-come-con-cuchara-y-con-banda-sonora.jpg",
+        tags: ["Postres", "La familia misú"],
+        ingredients: [
+          "Para mojar los bizcochos: 150 ml de leche, 2 cucharadas de sirope de caramelo líquido, 1 pizca de sal",
+          "Para la crema: 250 ml de nata para montar, 2 cucharadas de azúcar glas, 1 cucharadita de extracto de vainilla, 100 g de queso crema",
+          "Para montar: 1 paquete de bizcochos de soletilla, Palomitas dulces y saladas, Caramelo líquido para decorar"
+        ],
+        steps: [
+          "Prepara la leche con caramelo mezclando la leche, el sirope y la sal. Reserva fría.",
+          "Monta la crema: bate la nata con el azúcar y la vainilla. Añade el queso crema y bate hasta que esté cremosa.",
+          "Moja los bizcochos en la leche con caramelo y colócalos en vasitos o una fuente.",
+          "Cubre con la crema. Repite si haces dos capas.",
+          "Enfría mínimo 3 horas.",
+          "Decora justo antes de servir con palomitas y un chorrito de caramelo líquido."
+        ],
+        natiTip: "Para que las palomitas no se humedezcan, ponlas justo antes de servir. Y si quieres que crujan aún más, tuéstalas 3 minutos en sartén seca con una pizca de sal y azúcar moreno.",
+        variations: [
+            "Añade trozos de chocolate blanco entre capas.",
+            "Usa palomitas de sabores (chocolate, cheddar, especiadas…).",
+            "Sustituye el queso crema por mascarpone si te va lo denso."
+        ],
+        accompanimentSuggestions: [
+          { text: "Refresco clásico (cola, limón, naranja)", href: "#" },
+          { text: "Malteada de vainilla o batido frío", href: "#" }
+        ],
+        prepTime: "15 min + 3h frío",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/popcornmisu",
+        dataAiHint: "popcorn tiramisu",
+        publishedAt: "2025-06-24"
+    },
+    {
+        id: 'limomisu',
+        title: "Limomisú™: el tiramisú de limón y yogur",
+        quote: "No lo busques en Pinterest, que ahí no nació.",
+        description: "El Limomisú™ es una creación original con crema suave de yogur con ralladura cítrica, bizcochos mojados en limonada casera y ese frescor que te pega en la cara como una manguera en agosto. Ligero, rápido y sin horno.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/limomisue284a2-el-tiramisu-de-limon-y-yogur-que-refresca-mas-que-una-ducha-en-el-campof09f8d8b-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/limomisue284a2-el-tiramisu-de-limon-y-yogur-que-refresca-mas-que-una-ducha-en-el-campof09f8d8b.jpg",
+        tags: ["Postres", "La familia misú", "Limón", "Yogur", "Verano"],
+        ingredients: [
+          "Para la limonada: 150 ml de zumo de limón natural, 100 ml de agua fría, 2 cucharadas de azúcar",
+          "Para la crema: 300 g de yogur griego, 200 ml de nata para montar, 3 cucharadas de azúcar glas o miel, Ralladura de 1 limón",
+          "Para montar: 1 paquete de bizcochos de soletilla, Ralladura de limón o rodajas para decorar"
+        ],
+        steps: [
+          "Haz la limonada mezclando el zumo, agua y azúcar.",
+          "Monta la nata bien fría hasta picos suaves.",
+          "Prepara la crema: mezcla el yogur, azúcar/miel y la ralladura. Añade la nata montada con movimientos envolventes.",
+          "Moja los bizcochos en la limonada y monta capas de bizcocho y crema.",
+          "Refrigera al menos 4 horas.",
+          "Decora con ralladura o una rodajita de limón antes de servir."
+        ],
+        natiTip: "¿Modo verano extremo? Congélalo 1 horita antes de servir. Queda como un semifrío cítrico que te cambia el humor.",
+        variations: [
+            "Haz una versión con alcohol cambiando 50ml de agua por Limoncello, Vodka o Ginebra cítrica.",
+            "Usa mascarpone en lugar de yogur para una versión más densa.",
+            "Añade semillas de amapola para una textura divertida."
+        ],
+        accompanimentSuggestions: [
+          { text: "Un chupito de limoncello", href: "#" },
+          { text: "Té helado de limón y menta", href: "#" }
+        ],
+        prepTime: "20 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/limomisu",
+        dataAiHint: "lemon tiramisu",
+        publishedAt: "2025-06-20"
+    },
+    {
         id: 'cerezamisu-tiramisu-canalla',
         title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
         quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
@@ -2263,5 +2465,6 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
