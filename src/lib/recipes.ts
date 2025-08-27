@@ -24,6 +24,99 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'queso-provolone-airfryer',
+        title: "Queso Provolone con Tomatitos (en Airfryer, sin complicaciones)",
+        quote: "Si el queso se derrite, las penas también.",
+        description: "Este provolone en airfryer es el típico antojito de terraza que se hace en 10 minutos sin encender el horno, con ese queso fundido, burbujeante y doradito por arriba, acompañado de tomatitos cherry que revientan de jugosos. Ideal para untar con pan crujiente mientras compartes un vermú o un vino fresco en verano, sin llenar la cocina de calor. Y sí, el truquito para que no se pegue y puedas sacarlo enterito te lo dejo abajo.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa780-queso-provolone-con-tomatitos-en-airfryer-sin-complicaciones-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa780-queso-provolone-con-tomatitos-en-airfryer-sin-complicaciones.jpg",
+        tags: ["Aperitivos", "Freidora de Aire", "Fácil", "Queso"],
+        ingredients: [
+            "1 rodaja de queso provolone (aprox. 150-200 g)",
+            "6-8 tomatitos cherry",
+            "½ cdita de orégano o tomillo",
+            "Pimienta negra al gusto",
+            "Un chorrito de aceite de oliva",
+            "Pan para acompañar"
+        ],
+        steps: [
+            "Coloca el provolone en un pequeño recipiente apto para airfryer (de cerámica o silicona, o papel de horno en la base).",
+            "Parte los tomatitos por la mitad y colócalos alrededor del queso.",
+            "Espolvorea orégano o tomillo, pimienta negra y un chorrito de aceite por encima.",
+            "Cocina en la airfryer a 180°C durante 8-10 minutos hasta que el queso esté fundido y con burbujas doradas.",
+            "Sirve inmediatamente con pan crujiente."
+        ],
+        natiTip: "Pon un disco de papel de horno en la base del recipiente para evitar que el provolone se pegue y puedas servirlo entero con facilidad.",
+        prepTime: "12 min",
+        difficulty: "Fácil",
+        servings: "2 personas",
+        href: "/recipes/queso-provolone-airfryer",
+        dataAiHint: "provolone airfryer",
+        publishedAt: "2025-07-18"
+    },
+    {
+        id: 'chips-calabacin-airfryer',
+        title: "Chips de Calabacín Crujientes (en Airfryer, sin aceite y sin líos)",
+        quote: "Cuando el calabacín se pone crujiente, el snack se convierte en fiesta.",
+        description: "Estos chips de calabacín en airfryer son el snack ideal para cuando te apetece algo crujiente, salado y que no te pese después. Quedan finos, dorados y crujientes por fuera, suaves por dentro, con un toque de sal y especias que los hace irresistibles. Perfectos para acompañar salsas caseras o para picar entre horas, sin necesidad de encender el horno ni freír en aceite.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios.jpg",
+        tags: ["Aperitivos", "Freidora de Aire", "Vegano", "Fácil"],
+        ingredients: [
+            "1 calabacín grande",
+            "1 cda de aceite de oliva",
+            "Sal al gusto",
+            "Pimienta negra o pimentón al gusto",
+            "1 cda de pan rallado o parmesano rallado (opcional, para extra crujiente)"
+        ],
+        steps: [
+            "Lava y corta el calabacín en rodajas finas (ideal con mandolina o cuchillo afilado).",
+            "Seca las rodajas con papel de cocina para eliminar humedad.",
+            "Coloca en un bol, añade el aceite de oliva, sal y especias.",
+            "Si quieres extra crujiente, añade pan rallado o parmesano y mezcla bien.",
+            "Coloca las rodajas en la airfryer a 180°C durante 10-12 minutos, en una sola capa, removiendo o moviendo ligeramente a mitad de cocción.",
+            "Retira cuando estén doradas y crujientes (vigila los últimos minutos para que no se quemen)."
+        ],
+        natiTip: "Si te sobra calabacín cortado, congélalo en bolsas planas para futuras tandas de chips o para saltear en cenas rápidas.",
+        prepTime: "15 min",
+        difficulty: "Fácil",
+        servings: "2 personas",
+        href: "/recipes/chips-calabacin-airfryer",
+        dataAiHint: "zucchini chips airfryer",
+        publishedAt: "2025-07-15"
+    },
+    {
+        id: 'pollo-limon-airfryer',
+        title: "Pollo al Limón Express (en Airfryer, jugoso y con chispa)",
+        quote: "El limón le quita las penas al pollo.",
+        description: "Este pollo al limón en airfryer es rápido, jugoso y con ese toque fresco y chispeante que se agradece en verano. Listo en 20 minutos, sin ensuciar la cocina y sin complicarte con marinados largos. La piel queda doradita, el interior jugoso y con un sabor cítrico que combina con ensaladas, arroz blanco o unas papas de las de siempre. Ideal para cuando no quieres renunciar a un plato sabroso y casero sin morir de calor en la cocina.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa.jpg",
+        tags: ["Pollo", "Freidora de Aire", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "2 muslos de pollo o contramuslos con piel",
+            "1 limón",
+            "1 cda de aceite de oliva",
+            "1 diente de ajo picado",
+            "Sal y pimienta al gusto",
+            "Romero o tomillo (opcional)"
+        ],
+        steps: [
+            "Salpimenta los muslos de pollo y colócalos en un bol.",
+            "Añade el ajo picado, la ralladura de medio limón y un chorrito del zumo, el aceite y, si usas, el romero o tomillo.",
+            "Mezcla bien para que se impregne por todos lados (si tienes 15 min, deja reposar, pero si no, directo).",
+            "Coloca en la airfryer a 180°C durante 18-20 minutos, dándoles la vuelta a mitad de cocción.",
+            "Al sacar, añade el resto del zumo de limón por encima y sirve caliente."
+        ],
+        natiTip: "Si quieres la piel más crujiente, sube los últimos 2 minutos a 200°C y vigila para que se dore sin quemarse.",
+        prepTime: "20 min",
+        difficulty: "Fácil",
+        servings: "2 personas",
+        href: "/recipes/pollo-limon-airfryer",
+        dataAiHint: "lemon chicken airfryer",
+        publishedAt: "2025-07-14"
+    },
+    {
         id: 'tarta-queso-dulce-leche-freidora-aire',
         title: "Tarta de Queso con Dulce de Leche en Freidora de Aire",
         quote: "¿Tarta de queso en freidora de aire? ¡Y con dulce de leche, nada menos!",
@@ -108,12 +201,12 @@ export const allRecipes: Recipe[] = [
             "Pimentón dulce"
         ],
         steps: [
-            "El Experimento: Pela los huevos duros, córtalos por la mitad y extrae las yemas con cuidado de no romper las claras.",
-            "La Poción: En un cuenco, machaca las yemas con el aguacate y la mayonesa hasta crear una pasta verdosa. Salpimienta al gusto.",
-            "El Relleno del Horror: Con una manga pastelera (o una bolsa), rellena cada mitad de clara con la mezcla. ¡Ahora parecen ojos de zombie!",
-            "La Mirada del Caos: Coloca media aceituna negra en el centro de cada ojo para simular la pupila.",
-            "El Toque Sangriento: Con un palillo bañado en salsa de tomate, dibuja venas rojas saliendo de la pupila para un efecto terrorífico.",
-            "El Montaje Final: Dispón los ojos en una bandeja oscura. Espolvorea un poco de pimentón dulce alrededor para que la sangre parezca más intensa."
+            "Pela los huevos duros, córtalos por la mitad y extrae las yemas con cuidado de no romper las claras.",
+            "En un cuenco, machaca las yemas con el aguacate y la mayonesa hasta crear una pasta verdosa. Salpimienta al gusto.",
+            "Con una manga pastelera (o una bolsa), rellena cada mitad de clara con la mezcla. ¡Ahora parecen ojos de zombie!",
+            "Coloca media aceituna negra en el centro de cada ojo para simular la pupila.",
+            "Con un palillo bañado en salsa de tomate, dibuja venas rojas saliendo de la pupila para un efecto terrorífico.",
+            "Dispón los ojos en una bandeja oscura. Espolvorea un poco de pimentón dulce alrededor para que la sangre parezca más intensa."
         ],
         natiTip: "Para una presentación aún más tétrica, sirve los ojos sobre una cama de rúcula oscura o lombarda, como si emergieran de un nido de monstruo. Unas velas parpadeantes en la mesa harán el resto.",
         servings: "6 personas",
@@ -130,7 +223,7 @@ export const allRecipes: Recipe[] = [
         description: "Magdalenas esponjosas y dulces con leche condensada, perfectas para desayunos, meriendas o para cualquier momento dulce. Los chips de chocolate blanco aportan un contraste cremoso en cada bocado.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/magdalenas-de-leche-condensada-con-chips-de-chocolate-blanco.jpg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/gemini_generated_image_q8538sq8538sq853.png",
-        tags: ["Postres", "Desayunos", "Fácil", "Leche Condensada"],
+        tags: ["Postres", "Desayunos", "Fácil"],
         ingredients: [
             "125 g de mantequilla a temperatura ambiente",
             "100 g de azúcar",
@@ -1889,4 +1982,5 @@ export const allRecipes: Recipe[] = [
       
 
     
+
 
