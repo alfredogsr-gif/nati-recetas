@@ -24,6 +24,129 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'cerezamisu-tiramisu-canalla',
+        title: "Cerezamisú™ – Tiramisú Canalla con Cerezas Asadas al Brandy y Bizcocho de Cacao",
+        quote: "Lleva brandy, cerezas calientes y un plan muy claro: que mojes el bizcocho y no preguntes nada.",
+        description: "Este no es el típico tiramisú que te sonríe desde la vitrina. El Cerezamisú™ viene con historia: cerezas jugosas asadas al brandy, mascarpone suave como una caricia y bizcocho de cacao que se deshace en la boca… y en los recuerdos. Un postre con carácter, pasión y un final feliz (garantizado o cucharazo limpio).",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/cerezamisue284a2-e28093-tiramisu-canalla-con-cerezas-asadas-al-brandy-y-bizcocho-de-cacao-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/cerezamisue284a2-e28093-tiramisu-canalla-con-cerezas-asadas-al-brandy-y-bizcocho-de-cacao.jpg",
+        tags: ["Postres", "La familia misú", "Fruta"],
+        ingredients: [
+            "Para las cerezas asadas: 300 g de cerezas deshuesadas, 2 cucharadas de azúcar moreno, 2 cucharadas de brandy (o ron oscuro), ½ cucharadita de canela, Ralladura de ½ limón",
+            "Para la crema: 250 g de mascarpone, 200 ml de nata para montar (mínimo 35% MG), 2 yemas de huevo, 60 g de azúcar, 1 cucharadita de extracto de vainilla",
+            "Para montar: Bizcochos de cacao blanditos (tipo soletilla o brownie en tiras), Cacao en polvo para espolvorear, Cerezas frescas para decorar (opcional)"
+        ],
+        steps: [
+            "Asa las cerezas: En una sartén, pon las cerezas con el azúcar, la canela y el brandy. Cocina a fuego medio 10 minutos hasta que suelten jugo y se forme un almíbar espeso. Añade la ralladura de limón. Deja enfriar.",
+            "Prepara la crema: Bate las yemas con el azúcar hasta que blanqueen. Añade el mascarpone y la vainilla y mezcla suave. Aparte, monta la nata bien fría y añade a la mezcla con movimientos envolventes.",
+            "Monta los vasitos: En el fondo, pon trozos de bizcocho y báñalos con un poco del jugo de las cerezas. Añade una capa de crema, otra de cerezas asadas, otra de crema. Termina con cacao en polvo tamizado.",
+            "Refrigera mínimo 4 horas. Lo ideal es dejarlo reposar toda la noche para que se ponga meloso y cañero.",
+            "Decora antes de servir: Con más cacao y una cereza con rabito, que aquí venimos a lucir."
+        ],
+        natiTip: "¿Quieres subirlo de nivel? Añade una cucharada de chocolate negro rallado entre capas. El contraste con la cereza asada te va a sacar una lágrima… de placer.",
+        accompanimentSuggestions: [
+            { text: "Un vasito de vermut rojo bien frío", href: "#" },
+            { text: "Un café solo con hielo", href: "#" }
+        ],
+        prepTime: "25 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "6 vasitos",
+        href: "/recipes/cerezamisu-tiramisu-canalla",
+        dataAiHint: "cherry brandy tiramisu",
+        publishedAt: "2025-07-02"
+    },
+    {
+        id: 'bananamisu-tiramisu-platano',
+        title: "Bananamisú™: el tiramisú que te pone plátano y sabor en cada capa",
+        quote: "Cremoso, dulce y con alma tropical… y sí, es by Nati™, no de Pinterest.",
+        description: "El Bananamisú™ es el hermanito tropical y dulce que no sabías que necesitabas. Plátanos maduros, crema de yogur o mascarpone con un toque de vainilla y esas chips crujientes que hacen que cada cucharada sea una fiesta para el paladar. ¿Quieres un postre fácil, sin complicaciones y con un toque que recuerda a la playa? Aquí lo tienes.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/bananamisue284a2-el-tiramisu-que-te-pone-platano-y-sabor-en-cada-capaf09f8d8c-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/bananamisue284a2-el-tiramisu-que-te-pone-platano-y-sabor-en-cada-capaf09f8d8c.jpg",
+        tags: ["Postres", "La familia misú", "Fruta", "Fácil"],
+        ingredients: [
+            "3 plátanos maduros (pero firmes)",
+            "250 g de queso mascarpone o yogur griego natural",
+            "2 cucharadas de azúcar glas",
+            "1 cucharadita de esencia de vainilla",
+            "100 ml de leche (puede ser de vaca o vegetal)",
+            "1 paquete de bizcochos de soletilla",
+            "Chips de plátano crujientes (puedes comprarlas o hacerlas tú)",
+            "Cacao en polvo para espolvorear (opcional)"
+        ],
+        steps: [
+            "Corta los plátanos en rodajas finas y resérvalos.",
+            "Prepara la crema: bate el queso mascarpone o yogur con el azúcar glas y la esencia de vainilla hasta que quede suave.",
+            "Monta el bananamisú: Baña los bizcochos con la leche (que no estén demasiado mojados).",
+            "En la base del vasito pon una capa de bizcochos bañados.",
+            "Añade una capa de crema.",
+            "Pon unas rodajas de plátano encima.",
+            "Repite el proceso hasta llenar el vasito (2 capas suelen quedar perfectas).",
+            "Termina con chips de plátano crujientes y, si quieres, espolvorea un poco de cacao para contraste.",
+            "Enfría mínimo 3 horas en la nevera para que tome cuerpo."
+        ],
+        natiTip: "Para que los plátanos no se oxiden ni se pongan feos: pásalos por un poco de zumo de limón antes de montarlos. Así mantienen su color y sabor intactos.",
+        variations: [
+            "Usa yogur griego natural para una versión más ligera.",
+            "Cambia la leche por leche de coco para más tropicalidad.",
+            "Añade un toque de ron o licor de plátano para la versión adulto."
+        ],
+        accompanimentSuggestions: [
+            { text: "Un cóctel Piña Colada", href: "#" },
+            { text: "Galletas de coco", href: "#" },
+            { text: "Café frío con hielo", href: "#" }
+        ],
+        prepTime: "20 min + 3h frío",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/bananamisu-tiramisu-platano",
+        dataAiHint: "banana tiramisu",
+        publishedAt: "2025-07-03"
+    },
+    {
+        id: 'misu-dragon-postre-con-fuego',
+        title: "Misú Dragón™ — Postre con fuego: cacao, chile y dulce de leche para valientes",
+        quote: "No es tiramisú, es fuego dulce con actitud. ¿Te atreves a probarlo?",
+        description: "¿Quieres un postre que te saque de la rutina y te ponga una sonrisa pícara? Aquí tienes el Misú Dragón™, mi creación rebelde que combina el poder del cacao con un toque de chile picante que te despierta hasta el alma. No esperes el típico tiramisú sin alma: este es un golpe directo al paladar.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/misu-dragone284a2-e28094-postre-con-fuego-cacao-chile-y-dulce-de-leche-para-valientes-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/misu-dragone284a2-e28094-postre-con-fuego-cacao-chile-y-dulce-de-leche-para-valientes.jpg",
+        tags: ["Postres", "La familia misú", "Dulce de Leche", "Picante"],
+        ingredients: [
+            "200 g de bizcochos de soletilla",
+            "250 ml de café fuerte frío",
+            "50 ml de mezcal",
+            "2 cucharadas de cacao puro sin azúcar",
+            "1/2 cucharadita de chile chipotle en polvo",
+            "300 ml de nata para montar (mínimo 35% MG)",
+            "250 g de queso mascarpone",
+            "120 g de dulce de leche",
+            "3 cucharadas de azúcar (opcional)",
+            "100 g de almendras",
+            "2 cucharadas de azúcar para caramelizar",
+            "1 cucharadita de chile en polvo para las almendras (opcional)",
+            "Mermelada casera de mango y chile (opcional, 3-4 cucharadas)",
+            "Nibs de cacao para decorar",
+            "Una pizca de sal"
+        ],
+        steps: [
+            "Prepara el café con mezcal: Haz un café bien fuerte y déjalo enfriar. Mézclalo con el mezcal y reserva.",
+            "Almendras caramelizadas con chile: Pon las almendras en una sartén con el azúcar y el chile en polvo. Tuesta y carameliza hasta que estén crujientes. Reserva y deja enfriar.",
+            "Montar la nata y mezclar la crema: Monta la nata bien fría con el azúcar (si usas). Con cuidado, mezcla suavemente el mascarpone y el dulce de leche.",
+            "Prepara el cacao picante: Mezcla el cacao con el chile chipotle en polvo y reserva.",
+            "Mojar los bizcochos: Mete los bizcochos un segundo en la mezcla de café y mezcal.",
+            "Montaje en capas: Pon una capa de bizcochos en el fondo. Si usas, añade una fina capa de mermelada de mango con chile. Cubre con crema. Espolvorea cacao con chile y añade almendras caramelizadas.",
+            "Repetir las capas, terminando con crema y almendras.",
+            "Añade nibs de cacao y una pizca de chile en polvo en la última capa.",
+            "Enfriar mínimo 4 horas, mejor de un día para otro."
+        ],
+        natiTip: "Si quieres darle un giro más loco, prueba a añadir unas gotas de humo líquido a la nata antes de montarla. Te juro que es un viaje directo al infierno gourmet.",
+        prepTime: "30 min + 4h frío",
+        difficulty: "Media",
+        servings: "6-8 vasitos",
+        href: "/recipes/misu-dragon-postre-con-fuego",
+        dataAiHint: "spicy chocolate tiramisu",
+        publishedAt: "2025-07-04"
+    },
+    {
         id: 'canape-el-serrano-se-va-de-farra',
         title: "Canapé “El Serrano se Va de Farra”",
         quote: "Porque el jamón serrano está para lucirse, no para aburrirse.",
@@ -2102,3 +2225,4 @@ export const allRecipes: Recipe[] = [
     
 
     
+
