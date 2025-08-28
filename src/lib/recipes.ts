@@ -24,6 +24,36 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'lomo-a-la-sarten-patatas-crujientonas-limon',
+        title: "Lomo a la Sartén con Patatas “Crujientonas” al Limón",
+        quote: "Lo sencillo también puede ser memorable… si le pones cariño, ajo y un chorrito de limón.",
+        description: "Hoy te traigo un plato que huele a casa y sabe a bar de barrio, pero con un toque de alegría: lomo jugoso a la sartén con unas patatas crujientonas al limón que no querrás dejar de picar. Una receta sencilla para cualquier día, de esas que haces mientras charlas, te tomas un café o tienes a los peques dando vueltas. Perfecta para una comida rápida pero casera, sin complicaciones y con sabor de verdad.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/lomo-a-la-sarten-con-patatas-crujientonas-al-limon.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/lomo-a-la-sarten-con-patatas-crujientonas-al-limon-2.jpg",
+        tags: ["Carnes", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "4 filetes de lomo de cerdo",
+            "3-4 patatas medianas",
+            "2 dientes de ajo",
+            "Zumo de ½ limón",
+            "Ralladura de ½ limón",
+            "Perejil fresco",
+            "Sal y pimienta",
+            "Aceite de oliva virgen extra"
+        ],
+        steps: [
+            "Prepara las patatas: Pélalas y córtalas en bastones finos o en cubitos pequeños. Enjuágalas bajo el grifo para quitar el almidón y sécalas bien con un paño limpio.",
+            "Fríe las patatas: En una sartén con aceite caliente, fríe las patatas hasta que estén doradas y crujientes. Retira y ponlas sobre papel de cocina.",
+            "Aliña las patatas: Mientras están calientes, mézclalas con ralladura de limón, un chorrito de zumo de limón, perejil picado y sal.",
+            "Prepara el lomo: Salpimienta los filetes. En otra sartén con un chorrito de aceite de oliva, dora los ajos laminados, añade el lomo y cocina por ambos lados hasta que estén jugosos y dorados.",
+            "Sirve: Coloca las patatas crujientonas en un lado del plato y el lomo al otro, con los ajitos dorados por encima y un poco más de perejil fresco."
+        ],
+        natiTip: "Si quieres un toque extra, añade un poquito de pimentón dulce o picante a las patatas al final. Para el lomo, puedes añadir un chorrito de vino blanco o un poquito de brandy antes de finalizar para un sabor más profundo. Acompáñalo con una ensalada rápida de hojas verdes con tomate para tener un plato completo.",
+        href: "/recipes/lomo-a-la-sarten-patatas-crujientonas-limon",
+        dataAiHint: "pork loin potatoes",
+        publishedAt: "2025-07-02"
+    },
+    {
         id: 'filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno',
         title: "Filete a la Parrilla con Chimichurri de Mango y Jalapeño",
         description: "Prepara tus sentidos para una experiencia culinaria vibrante y llena de sabor. Este jugoso filete a la parrilla se realza con un chimichurri fresco y exótico de mango y jalapeño, que aporta un toque dulce, picante y aromático. Una combinación perfecta para disfrutar al aire libre.",
@@ -2793,6 +2823,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
