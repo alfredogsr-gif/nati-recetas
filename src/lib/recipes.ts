@@ -24,6 +24,53 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno',
+        title: "Filete a la Parrilla con Chimichurri de Mango y Jalapeño",
+        description: "Prepara tus sentidos para una experiencia culinaria vibrante y llena de sabor. Este jugoso filete a la parrilla se realza con un chimichurri fresco y exótico de mango y jalapeño, que aporta un toque dulce, picante y aromático. Una combinación perfecta para disfrutar al aire libre.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno-by-nati-recetas-caseras.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_uy8d3quy8d3quy8d.jpeg",
+        tags: ["Carnes", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+          "2 filetes de ternera de unos 180-200g cada uno (solomillo, lomo alto o bajo)",
+          "2 cucharadas de aceite de oliva virgen extra",
+          "Sal y pimienta negra recién molida al gusto",
+          "Para el Chimichurri de Mango y Jalapeño:",
+          "1 mango maduro, pelado y picado finamente",
+          "1 jalapeño pequeño, sin semillas y picado finamente (ajusta la cantidad al gusto)",
+          "½ taza de cilantro fresco picado",
+          "¼ taza de perejil fresco picado",
+          "2 dientes de ajo picados finamente",
+          "¼ cebolla roja pequeña, picada finamente",
+          "2 cucharadas de vinagre de vino tinto",
+          "¼ taza de aceite de oliva virgen extra",
+          "El zumo de ½ lima",
+          "Sal y pimienta negra recién molida al gusto"
+        ],
+        steps: [
+          "Prepara el chimichurri: En un bol, mezcla el mango picado, el jalapeño, el cilantro, el perejil, el ajo, la cebolla roja, el vinagre de vino tinto, el aceite de oliva y el zumo de lima. Sazona con sal y pimienta al gusto. Mezcla bien y reserva.",
+          "Prepara los filetes: Sazona los filetes por ambos lados con sal y pimienta negra recién molida.",
+          "Cocina los filetes a la parrilla: Precalienta la parrilla a fuego medio-alto. Unta los filetes con aceite de oliva. Cocina los filetes durante 3-5 minutos por cada lado para un término medio (o más tiempo, según tu preferencia).",
+          "Sirve: Sirve los filetes calientes, cubiertos con el chimichurri de mango y jalapeño."
+        ],
+        variations: [
+          "Experimenta con otros frutos como piña o melocotón en el chimichurri.",
+          "Añade otras hierbas frescas como menta o albahaca al chimichurri.",
+          "Añade una pizca de pimentón ahumado al chimichurri.",
+          "Sustituye el vinagre de vino tinto por vinagre balsámico para un sabor más dulce."
+        ],
+        accompanimentSuggestions: [
+          { text: "Arroz Basmati", href: "#" },
+          { text: "Ensalada de Maíz y Aguacate", href: "#" },
+          { text: "Patatas Asadas con Hierbas", href: "#" },
+          { text: "Vegetales a la Parrilla", href: "#" }
+        ],
+        servings: "2 personas",
+        href: "/recipes/filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno",
+        dataAiHint: "grilled steak mango chimichurri",
+        publishedAt: "2025-05-06",
+        videoUrl: "https://youtube.com/shorts/DOAJS5hO3o8"
+      },
+    {
         id: 'filetes-rusos-caseros',
         title: "Filetes rusos caseros: una receta tradicional y deliciosa",
         description: "Jugosos, sabrosos y de una simplicidad maravillosa en su preparación, se presentan como la elección ideal para cualquier reunión familiar o una cena con amigos donde la buena comida es la estrella.",
@@ -2747,6 +2794,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
