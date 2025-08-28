@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, CakeSlice } from 'lucide-react';
+import { Coffee, Soup, Moon, Martini, Wind, Sandwich, LeafyGreen, CookingPot, Fish, Heart, CakeSlice, Beef } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -105,6 +105,14 @@ const categoryList = [
     image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/ensalada-cesar-con-pollo-la-reina-de-las-ensaladas-con-su-corona-de-crujientes-1.jpg",
     dataAiHint: "caesar salad",
     href: "/categories/ensaladas"
+  },
+  {
+    name: "Carnes",
+    description: "Recetas con chicha para chuparse los dedos.",
+    icon: <Beef className="w-6 h-6 text-primary" />,
+    image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras-2.jpeg",
+    dataAiHint: "gourmet meat dish",
+    href: "/categories/carnes"
   },
   {
     name: "Pescados",

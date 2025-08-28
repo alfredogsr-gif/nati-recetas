@@ -24,6 +24,43 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'filetes-rusos-caseros',
+        title: "Filetes rusos caseros: una receta tradicional y deliciosa",
+        description: "Jugosos, sabrosos y de una simplicidad maravillosa en su preparación, se presentan como la elección ideal para cualquier reunión familiar o una cena con amigos donde la buena comida es la estrella.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_u8ykwmu8ykwmu8yk.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_v2gr5v2gr5v2gr5v.jpg",
+        tags: ["Carnes", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "500 g de carne picada mixta (ternera y cerdo)",
+            "1 huevo",
+            "2 dientes de ajo picados",
+            "Perejil fresco picado",
+            "Pan rallado",
+            "Leche",
+            "Harina",
+            "Sal y pimienta al gusto",
+            "Aceite de oliva virgen extra"
+        ],
+        steps: [
+            "En un bol grande, mezcla la carne picada, el huevo, el ajo picado y el perejil.",
+            "Remoja un poco de pan rallado en leche y añádelo a la mezcla. Salpimienta al gusto y mezcla bien hasta obtener una masa homogénea.",
+            "Forma pequeñas porciones de la masa y dales forma redonda y aplastada. Pásalos por harina para que no se peguen.",
+            "Calienta aceite de oliva virgen extra en una sartén y fríe los filetes rusos hasta que estén dorados por ambos lados.",
+            "Una vez dorados, reduce el fuego y cocina los filetes durante unos minutos más para que se cocinen por dentro.",
+            "Sirve los filetes rusos calientes, acompañados de tu guarnición favorita."
+        ],
+        variations: [
+            "Puedes añadir cebolla picada a la mezcla para darle un toque extra de sabor.",
+            "Si te gusta el queso, puedes añadir queso rallado a la mezcla o colocar una loncha de queso sobre cada filete antes de servir.",
+            "Para una versión más ligera, puedes hornear los filetes rusos en lugar de freírlos.",
+            "Puedes añadirle a la carne picada, un poco de pimentón dulce, o picante, según gustos."
+        ],
+        href: "/recipes/filetes-rusos-caseros",
+        dataAiHint: "russian steaks",
+        publishedAt: "2025-03-14",
+        videoUrl: "https://youtu.be/5YT2T8qkSYc"
+    },
+    {
         id: 'bizcocho-miso-caramelo-salado',
         title: "Bizcocho de Miso y Caramelo Salado Canalla (Bizco-miso™)",
         quote: "Este bizcocho une lo mejor de dos mundos: la suavidad de un bizcocho casero de toda la vida y el golpe inesperado de sabor del miso blanco, que potencia el caramelo salado como si fueran amantes prohibidos.",
@@ -78,7 +115,7 @@ export const allRecipes: Recipe[] = [
         description: "Un jugoso filete de ternera, cuidadosamente seleccionado por su ternura y sabor, se envuelve en una crujiente capa de masa filo que aporta un contraste perfecto de texturas. La masa está untada con un intenso tapenade de aceitunas negras, que aporta un toque salado y profundo, mientras que delicadas láminas de jamón ibérico añaden un matiz de sofisticación y riqueza. La experiencia culmina con una exquisita reducción de vino tinto, que se entrelaza con higos frescos, creando un balance dulce y ácido, todo realzado con un toque balsámico que eleva cada bocado.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras-2.jpeg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras.jpeg",
-        tags: ["Comidas", "Cenas", "Carne", "Gourmet"],
+        tags: ["Comidas", "Cenas", "Carnes", "Gourmet"],
         ingredients: [
           "Para el Filete Wellington:",
           "2 filetes de ternera de unos 180-200g cada uno (solomillo, lomo alto o bajo)",
@@ -2710,6 +2747,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
