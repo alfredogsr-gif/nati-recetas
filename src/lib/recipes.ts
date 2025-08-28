@@ -24,6 +24,54 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'bizcocho-miso-caramelo-salado',
+        title: "Bizcocho de Miso y Caramelo Salado Canalla (Bizco-miso™)",
+        quote: "Este bizcocho une lo mejor de dos mundos: la suavidad de un bizcocho casero de toda la vida y el golpe inesperado de sabor del miso blanco, que potencia el caramelo salado como si fueran amantes prohibidos.",
+        description: "El resultado: un dulce jugoso, con fondo umami y un puntito rebelde que engancha.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/bizcocho-de-miso-y-caramelo-salado-canalla-f09f8db0f09f94a5-2.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/bizcocho-de-miso-y-caramelo-salado-canalla-f09f8db0f09f94a5.png",
+        tags: ["Bizcochos", "Postres", "Fácil"],
+        ingredients: [
+            "Para el bizcocho:",
+            "200 g de harina de trigo",
+            "150 g de azúcar moreno",
+            "100 g de mantequilla (a temperatura ambiente)",
+            "3 huevos L",
+            "125 g de yogur natural cremoso",
+            "2 cucharadas de miso blanco (shiro miso)",
+            "1 sobre de levadura química (16 g)",
+            "1 pizca de sal",
+            "Para el caramelo salado al miso:",
+            "150 g de azúcar",
+            "80 ml de nata líquida (mín. 35% MG)",
+            "40 g de mantequilla",
+            "1 cucharadita de miso blanco"
+        ],
+        steps: [
+            "Precalienta el horno a 180 °C, calor arriba y abajo.",
+            "Bate la mantequilla con el azúcar hasta que quede cremosa. Añade los huevos uno a uno y sigue batiendo.",
+            "Incorpora el yogur y el miso blanco. Se integrará en la masa y dará ese toque umami que equilibra el dulzor.",
+            "Tamiza harina, levadura y sal. Añádelo poco a poco a la mezcla hasta conseguir una masa homogénea.",
+            "Vierte en un molde engrasado y hornea 35-40 minutos, hasta que al pinchar salga limpio. Deja enfriar.",
+            "Haz el caramelo salado al miso: pon el azúcar en un cazo a fuego medio sin remover hasta que caramelice. Añade la nata caliente poco a poco (cuidado, burbujea). Incorpora la mantequilla y finalmente el miso blanco. Mezcla hasta que quede cremoso.",
+            "Coronación canalla: vierte el caramelo salado sobre el bizcocho ya frío, dejando que caiga de forma irregular y tentadora."
+        ],
+        natiTip: "Si quieres que el caramelo quede con ese toque brillante de pastelería, añade una pizquita de sal en escamas al final. El contraste es brutal.",
+        variations: [
+            "Sustituye el yogur por queso crema para un bizcocho más denso y goloso.",
+            "Añade nueces tostadas a la masa para un plus crujiente.",
+            "Cámbialo por miso rojo para un sabor más potente (ojo, más intenso)."
+        ],
+        accompanimentSuggestions: [
+            { text: "Café solo bien cargado", href: "#" },
+            { text: "Té verde matcha", href: "#" },
+            { text: "Licorcito de avellanas", href: "#" }
+        ],
+        href: "/recipes/bizcocho-miso-caramelo-salado",
+        dataAiHint: "miso caramel cake",
+        publishedAt: "2025-08-28"
+    },
+    {
         id: 'filete-wellington-con-masa-filo',
         title: "Filete Wellington con Masa Filo Crujiente, Tapenade y Reducción de Higos",
         quote: "Eleva el clásico Filete Wellington a nuevas alturas con esta versión reinventada que fusiona tradición y vanguardia.",
@@ -2151,7 +2199,7 @@ export const allRecipes: Recipe[] = [
             "1 cebolla morada mediana",
             "6 ciruelas pasas sin hueso, picadas",
             "1 puñado de perejil fresco picado",
-            "1 puñado de menta fresca picada",
+            "1 puñado de menta fresca picado",
             "Hojas verdes (rúcula o canónigos) al gusto",
             "Para la vinagreta:",
             "1 cucharada de mostaza de Dijon o antigua",
@@ -2662,6 +2710,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
