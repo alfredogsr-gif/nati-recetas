@@ -67,8 +67,7 @@ export const allRecipes: Recipe[] = [
         servings: "2 personas",
         href: "/recipes/filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno",
         dataAiHint: "grilled steak mango chimichurri",
-        publishedAt: "2025-05-06",
-        videoUrl: "https://youtube.com/shorts/DOAJS5hO3o8"
+        publishedAt: "2025-05-06"
       },
     {
         id: 'filetes-rusos-caseros',
@@ -2794,6 +2793,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
