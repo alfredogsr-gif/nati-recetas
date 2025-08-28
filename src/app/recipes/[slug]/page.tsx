@@ -280,6 +280,36 @@ export function RecipeContent({ recipe }: { recipe: Recipe }) {
     }
     setLoadingSuggestions(false);
   };
+  
+  const VideoSection = () => {
+    if (!recipe.videoUrl) return null;
+    
+    let videoTitle = "¿Te has perdido? ¡No pasa nada!";
+    let videoDescription = "A veces, una imagen vale más que mil palabras. Si prefieres verlo a leerlo, ¡dale al play y cocina conmigo!";
+
+    if (recipe.id === 'filetes-rusos-caseros') {
+        videoTitle = "¡Una ayudita extra!";
+        videoDescription = "Esta receta no tiene vídeo propio, pero aquí te dejo uno de Frikadellen, una versión parecida que te puede servir de inspiración. ¡Anímate a probar!";
+    } else if (recipe.id === 'filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno') {
+        videoTitle = "¡El truco está en el Pico de Gallo!";
+        videoDescription = "El chimichurri de esta receta es una variación del clásico pico de gallo. Aquí te dejo un vídeo para que veas cómo preparo yo el de mango. ¡Le dará un toque increíble a tu plato!";
+    }
+    
+    return (
+        <div className="no-print">
+            <Separator className="my-8" />
+            <div className="p-6 rounded-2xl bg-muted/50 text-center">
+                <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-4">
+                   <Video className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-2">{videoTitle}</h3>
+                <p className="text-muted-foreground mb-4">{videoDescription}</p>
+                <YoutubeEmbed videoUrl={recipe.videoUrl} />
+            </div>
+        </div>
+    )
+  }
+
 
   return (
     <div className="animate-fade-in-up">
@@ -400,19 +430,7 @@ export function RecipeContent({ recipe }: { recipe: Recipe }) {
                     </div>
                 </div>
                 
-                {recipe.videoUrl && (
-                  <div className="no-print">
-                    <Separator className="my-8" />
-                    <div className="p-6 rounded-2xl bg-muted/50 text-center">
-                        <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-4">
-                           <Video className="w-8 h-8 text-primary" />
-                        </div>
-                        <h3 className="text-2xl font-bold mb-2">¿Te has perdido? ¡No pasa nada!</h3>
-                        <p className="text-muted-foreground mb-4">A veces, una imagen vale más que mil palabras. Si prefieres verlo a leerlo, ¡dale al play y cocina conmigo!</p>
-                        <YoutubeEmbed videoUrl={recipe.videoUrl} />
-                    </div>
-                  </div>
-                )}
+                <VideoSection />
 
                 <Separator className="my-8" />
                 

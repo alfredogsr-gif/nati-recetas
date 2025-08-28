@@ -162,7 +162,7 @@ export const allRecipes: Recipe[] = [
         description: "Un jugoso filete de ternera, cuidadosamente seleccionado por su ternura y sabor, se envuelve en una crujiente capa de masa filo que aporta un contraste perfecto de texturas. La masa está untada con un intenso tapenade de aceitunas negras, que aporta un toque salado y profundo, mientras que delicadas láminas de jamón ibérico añaden un matiz de sofisticación y riqueza. La experiencia culmina con una exquisita reducción de vino tinto, que se entrelaza con higos frescos, creando un balance dulce y ácido, todo realzado con un toque balsámico que eleva cada bocado.",
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras-2.jpeg",
         image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/filete-wellington-con-masa-filo-crujiente-tapenade-y-reduccion-de-higos-by-nati-recetas-caseras.jpeg",
-        tags: ["Comidas", "Cenas", "Carnes", "Gourmet"],
+        tags: ["Carnes", "Comidas", "Cenas", "Gourmet"],
         ingredients: [
           "Para el Filete Wellington:",
           "2 filetes de ternera de unos 180-200g cada uno (solomillo, lomo alto o bajo)",
@@ -1529,7 +1529,7 @@ export const allRecipes: Recipe[] = [
             { text: "Café negro fuerte", href: "#" },
             { text: "Vermut rojo con piel de naranja", href: "#" }
         ],
-        prepTime: "50 min + 4h de frío",
+        prepTime: "50 min + 4h frío",
         difficulty: "Media",
         servings: "6-8 vasitos",
         href: "/recipes/peramisu-tiramisu-peras-vino",
@@ -2794,6 +2794,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
