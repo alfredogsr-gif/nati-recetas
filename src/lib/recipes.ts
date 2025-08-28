@@ -24,6 +24,45 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'mini-cheesecake-yogur-frambuesa',
+        title: "Mini Cheesecake de Yogur y Frambuesa con Crumble de Pistacho y Limón (MiniRebelde™)",
+        quote: "Un bocado que mezcla frescura, crujiente y un toque canalla: frambuesa, pistacho y limón para despertar tus sentidos.",
+        description: "Mini cheesecake individual de yogur con coulis de frambuesa, crumble de pistacho y un toque de limón rallado. Ideal como postre fresco, elegante y con personalidad, parte de la colección de Nati Recetas Caseras.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecake-de-yogur-y-frambuesa-con-crumble-de-pistacho-y-limon.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/mini-cheesecake-de-yogur-y-frambuesa-con-crumble-de-pistacho-y-limon-2.png",
+        tags: ["Postres", "Tartas", "Fácil", "Yogur"],
+        ingredients: [
+            "Para la base: 100 g de galletas digestive o tipo María, 40 g de mantequilla derretida, 20 g de pistachos picados (opcional)",
+            "Para la crema: 250 g de queso crema, 150 g de yogur natural, 50 g de azúcar, Ralladura de 1 limón, 1 cucharadita de esencia de vainilla",
+            "Para el coulis: 150 g de frambuesas frescas o congeladas, 20 g de azúcar, 1 cucharadita de jugo de limón",
+            "Para el crumble (opcional): 30 g de pistachos picados, 1 cucharada de azúcar moreno"
+        ],
+        steps: [
+            "Precalienta el horno a 160°C. Prepara un molde para muffins con cápsulas de papel o silicona.",
+            "Tritura las galletas y mézclalas con mantequilla derretida y pistachos picados. Reparte la mezcla en las cápsulas formando la base y presiona ligeramente. Reserva.",
+            "Bate el queso crema con el yogur, azúcar, ralladura de limón y esencia de vainilla hasta obtener una mezcla suave.",
+            "Rellena las cápsulas sobre la base de galleta, llenando casi hasta arriba.",
+            "Hornea 20-25 minutos, hasta que los bordes estén firmes y el centro ligeramente tembloroso. Deja enfriar completamente.",
+            "Para el coulis, calienta frambuesas, azúcar y jugo de limón 5 minutos hasta que se forme un puré suave. Deja enfriar.",
+            "Vierte un poco de coulis sobre cada mini cheesecake y decora con el crumble de pistacho.",
+            "Refrigera mínimo 2 horas antes de servir para que tomen consistencia."
+        ],
+        natiTip: "Si quieres un efecto visual top, añade unas frambuesas enteras y hojas de menta fresca sobre cada mini cheesecake. ¡El toque canalla final!",
+        variations: [
+            "ChocoRebelde™: sustituye la ralladura de limón por cacao en polvo y añade chips de chocolate blanco.",
+            "TropicalRebelde™: cambia el coulis por mango triturado con un puntito de chile dulce.",
+            "Vegano: reemplaza queso crema por crema vegetal y yogur por yogur de soja, azúcar a gusto."
+        ],
+        accompanimentSuggestions: [
+            { text: "Té verde o infusión de frutas rojas", href: "#" },
+            { text: "Helado de vainilla o crema de mascarpone", href: "#" },
+            { text: "Café espresso intenso", href: "#" }
+        ],
+        href: "/recipes/mini-cheesecake-yogur-frambuesa",
+        dataAiHint: "raspberry pistachio cheesecake",
+        publishedAt: "2025-08-28"
+    },
+    {
         id: 'lomo-a-la-sarten-patatas-crujientonas-limon',
         title: "Lomo a la Sartén con Patatas “Crujientonas” al Limón",
         quote: "Lo sencillo también puede ser memorable… si le pones cariño, ajo y un chorrito de limón.",
@@ -2823,6 +2862,7 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
 
 
