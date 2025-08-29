@@ -24,6 +24,43 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'mini-pizzas-berenjena-pesto-pistachos',
+        title: "Mini Pizzas de Berenjena con Pesto de Pistachos",
+        quote: "¿Te apetece una pizza pero quieres algo ligero, original y vegano?",
+        description: "Estas mini pizzas de berenjena son la solución perfecta. En lugar de una base de masa tradicional, usamos rodajas de berenjena asadas, lo que las convierte en una opción saludable y sin gluten. Pero la verdadera estrella es el pesto de pistachos, que le da un toque sofisticado y un sabor increíblemente fresco. Son fáciles de preparar y perfectas como aperitivo, entrante o una cena ligera. ¡Sorprende a todos con estas mini pizzas llenas de sabor y color!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/gemini_generated_image_2iomgx2iomgx2iom.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/gemini_generated_image_1579df1579df1579.jpeg",
+        tags: ["Aperitivos", "Vegano", "Fácil", "Cenas"],
+        ingredients: [
+            "2 berenjenas medianas, cortadas en rodajas de 1 cm de grosor",
+            "200 g de tomates cherry, partidos por la mitad",
+            "50 g de aceitunas negras sin hueso, en rodajas",
+            "Orégano seco al gusto",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta negra al gusto",
+            "Para el Pesto de Pistachos:",
+            "70 g de pistachos pelados (sin salar, si es posible)",
+            "1 manojo grande de albahaca fresca",
+            "1 diente de ajo pequeño",
+            "2 cucharadas de levadura nutricional (opcional, para un sabor a queso)",
+            "4 cucharadas de aceite de oliva virgen extra",
+            "2-3 cucharadas de agua (o más, para ajustar la consistencia)",
+            "Zumo de 1/2 limón",
+            "Sal y pimienta negra al gusto"
+        ],
+        steps: [
+            "Prepara las Berenjenas: Precalienta el horno a 200 °C. Coloca las rodajas de berenjena en una bandeja para horno, pincélalas ligeramente con aceite de oliva, y espolvorea con sal y pimienta. Ásalas durante 15-20 minutos, o hasta que estén tiernas y ligeramente doradas. Retira del horno y reserva.",
+            "Prepara el Pesto de Pistachos: Mientras las berenjenas se asan, coloca todos los ingredientes del pesto (pistachos, albahaca, ajo, levadura nutricional, aceite de oliva, agua, zumo de limón, sal y pimienta) en un procesador de alimentos o batidora. Procesa hasta obtener una salsa homogénea y cremosa. Añade más agua si es necesario para ajustar la consistencia deseada.",
+            "Monta las Mini Pizzas: Una vez que las rodajas de berenjena estén ligeramente templadas, úntalas generosamente con el pesto de pistachos.",
+            "Coloca los tomates cherry partidos por la mitad y las aceitunas negras en rodajas sobre el pesto. Espolvorea con un poco de orégano seco.",
+            "Hornea (opcional): Si quieres que estén calientes, hornea las mini pizzas durante 5-7 minutos más, o hasta que los ingredientes estén ligeramente calentados.",
+            "Sirve: Sirve las mini pizzas inmediatamente. ¡Son deliciosas tanto calientes como a temperatura ambiente!"
+        ],
+        href: "/recipes/mini-pizzas-berenjena-pesto-pistachos",
+        dataAiHint: "eggplant pizza pesto",
+        publishedAt: "2025-06-09"
+    },
+    {
         id: 'mini-cheesecake-yogur-frambuesa',
         title: "Mini Cheesecake de Yogur y Frambuesa con Crumble de Pistacho y Limón (MiniRebelde™)",
         quote: "Un bocado que mezcla frescura, crujiente y un toque canalla: frambuesa, pistacho y limón para despertar tus sentidos.",
@@ -602,7 +639,7 @@ export const allRecipes: Recipe[] = [
         ],
         steps: [
             "Prepara el Zumo de Granada: Si usas granadas frescas, exprímelas para obtener el zumo. Mézclalo con el licor de naranja (si lo usas) y la canela (si la usas). Reserva.",
-            "Prepara la Crema de Mascarpone: En un bol grande, bate la nata para montar muy fría con el azúcar glas hasta que esté firme y forme picos suaves. En otro bol, remueve suavemente el queso mascarpone para ablandarlo. Incorpora el extracto de vainilla y la ralladura de naranja al mascarpone. Añade la nata montada al mascarpone en dos o tres adiciones, mezclando con movimientos suaves y envolventes.",
+            "Prepara la Crema de Mascarpone: En un bol grande, bate la nata para montar muy fría con el azúcar glas hasta que esté firme y forme picos suaves. En otro bol, remueve suavemente el queso mascarpone para ablandarlo. Incorpora el extracto de vainilla y la ralladura de naranja al mascarpone. Mezcla bien. Añade la nata montada al mascarpone en dos o tres adiciones, mezclando con movimientos suaves y envolventes.",
             "Monta los Vasitos: Sumerge rápidamente los bizcochos de soletilla en el zumo de granada y coloca una capa en el fondo. Cubre los bizcochos con una capa de crema de mascarpone. Espolvorea una capa de granos de granada. Repite las capas. Termina con una capa de crema.",
             "Enfría y Decora: Cubre los vasitos y refrigera durante al menos 4 horas (idealmente toda la noche). Justo antes de servir, espolvorea cacao en polvo y decora con más granos de granada y ralladura de naranja."
         ],
@@ -2832,49 +2869,3 @@ export const allRecipes: Recipe[] = [
 ];
 
     
-
-
-
-
-
-
-
-
-
-
-  
-
-    
-
-
-
-
-
-      
-
-    
-
-
-
-
-    
-
-    
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
