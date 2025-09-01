@@ -24,6 +24,144 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'rodaballo-al-horno-con-tomates-cherry-explosivos-y-cebolla-caramelizada-de-pelicula',
+        title: "¡Rodaballo al Horno con Tomates Cherry Explosivos y Cebolla Caramelizada de Película!",
+        quote: "¿Harto del pescado soso que te hace bostezar? ¡Agárrate los machos (o las bragas)! Este rodaballo al horno viene con una escolta de tomates cherry que estallan en tu boca como fuegos artificiales y una cebolla caramelizada tan dulce que te hará olvidar tus penas. ¡Prepárate para un festín marino con un toque de mala leche que te dejará flipando!",
+        description: "Un plato de pescado con un toque especial, combinando la suavidad del rodaballo con la dulzura de la cebolla caramelizada y la explosión de sabor de los tomates cherry.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_ojuipojuipojuipo.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_i4knigi4knigi4kn.jpeg",
+        tags: ["Pescados", "Comidas", "Cenas", "Gourmet"],
+        ingredients: [
+            "2 rodajas de rodaballo fresco (de unos 200-250 g cada una)",
+            "250 g de tomates cherry, partidos por la mitad",
+            "2 cebollas grandes, cortadas en juliana fina",
+            "2 cucharadas de aceite de oliva virgen extra (y un poco más para el pescado)",
+            "1 cucharada de mantequilla (opcional, para la cebolla)",
+            "1 cucharada de azúcar moreno",
+            "1 cucharada de vinagre balsámico",
+            "2 dientes de ajo, picados finamente",
+            "Unas ramitas de tomillo fresco",
+            "Unas hojas de albahaca fresca picada",
+            "Sal marina",
+            "Pimienta negra recién molida",
+            "Opcional: unas aceitunas negras, unas alcaparras"
+        ],
+        steps: [
+            "Precalienta el horno a 200°C (400°F).",
+            "En una sartén grande a fuego medio, calienta el aceite de oliva. Añade la cebolla y cocina a fuego bajo durante unos 20-25 minutos. Añade el azúcar y el vinagre balsámico, y cocina 5 minutos más.",
+            "En la misma sartén, añade un poco de aceite de oliva y los ajos picados. Sofríe un minuto. Añade los tomates cherry, sal, pimienta y tomillo. Cocina 5-7 minutos.",
+            "Salpimienta las rodajas de rodaballo y riega con aceite de oliva.",
+            "Coloca el rodaballo en una fuente para horno. Distribuye la cebolla y los tomates alrededor.",
+            "Hornea durante unos 12-15 minutos.",
+            "Espolvorea con albahaca fresca picada y sirve."
+        ],
+        href: "/recipes/rodaballo-al-horno-con-tomates-cherry-explosivos-y-cebolla-caramelizada-de-pelicula",
+        dataAiHint: "turbot recipe oven",
+        publishedAt: "2025-05-30"
+    },
+    {
+        id: 'receta-dorada-al-horno-con-verduras-mediterraneas',
+        title: "Receta Dorada al Horno con Verduras Mediterráneas",
+        description: "Disfruta de la frescura del mar con esta receta de dorada al horno, acompañada de una base de patatas tiernas y una selección de verduras mediterráneas llenas de sabor. Un plato sencillo pero elegante, ideal para cualquier ocasión.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_dxm47vdxm47vdxm4.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_llwkillwkillwkil.jpeg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "2 doradas frescas enteras (de unos 300-400 g cada una), limpias y escamadas",
+            "3 patatas medianas, peladas y cortadas en rodajas",
+            "1 cebolla grande, cortada en juliana",
+            "1 pimiento rojo, en tiras",
+            "1 pimiento verde, en tiras",
+            "2 tomates maduros, en gajos",
+            "4 dientes de ajo, laminados",
+            "100 ml de vino blanco seco",
+            "50 ml de aceite de oliva virgen extra",
+            "El jugo de 1 limón",
+            "1 cucharadita de orégano seco",
+            "1/2 cucharadita de tomillo seco",
+            "Perejil fresco picado",
+            "Sal marina y pimienta negra"
+        ],
+        steps: [
+            "Precalienta el horno a 200°C.",
+            "En una fuente para horno, mezcla las patatas, cebolla, pimientos y tomates. Añade el ajo. Aliña con la mitad del aceite, vino, orégano, tomillo, sal y pimienta.",
+            "Hornea las verduras 20-25 minutos.",
+            "Haz cortes en la piel de las doradas y salpimienta. Riega el interior con jugo de limón.",
+            "Coloca las doradas sobre las verduras. Aliña con el resto del aceite y limón y el resto de las hierbas.",
+            "Hornea todo junto 15-20 minutos más.",
+            "Sirve con perejil fresco por encima."
+        ],
+        href: "/recipes/receta-dorada-al-horno-con-verduras-mediterraneas",
+        dataAiHint: "sea bream baked",
+        publishedAt: "2025-05-25"
+    },
+    {
+        id: 'salmon-marinado-casero-sabor-delicado-y-facil-de-preparar',
+        title: "Salmón Marinado Casero: Sabor Delicado y Fácil de Preparar",
+        description: "¿Buscas una manera deliciosa y sencilla de disfrutar del sabor fresco del salmón? El marinado es una técnica fantástica que realza su textura y le aporta un toque de sabor único. ¡Prepárate para sorprender a tu paladar!",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_pnh0v4pnh0v4pnh0.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_2ys81h2ys81h2ys8.jpeg",
+        tags: ["Salmón", "Pescados", "Aperitivos", "Fácil"],
+        ingredients: [
+            "1 filete de salmón fresco de unos 500-700 gramos, con piel y sin espinas",
+            "100 gramos de sal gruesa",
+            "100 gramos de azúcar (blanca o moreno)",
+            "1 cucharada de pimienta negra recién molida",
+            "Ralladura de 1 limón (opcional)",
+            "Unas ramitas de eneldo fresco picado (opcional)"
+        ],
+        steps: [
+            "En un bol, mezcla la sal, el azúcar y la pimienta. Si deseas, añade la ralladura de limón y el eneldo picado.",
+            "Coloca el filete de salmón en una fuente y cúbrelo generosamente por ambos lados con la mezcla de marinado.",
+            "Envuelve el salmón en papel film y refrigera durante al menos 12 horas y hasta 24 horas.",
+            "Pasado el tiempo de marinado, enjuaga bien el salmón bajo agua fría.",
+            "Seca el salmón cuidadosamente con papel de cocina."
+        ],
+        natiTip: "El salmón marinado es delicioso en tostadas, ensaladas, wraps, o como parte de una tabla de quesos.",
+        href: "/recipes/salmon-marinado-casero-sabor-delicado-y-facil-de-preparar",
+        dataAiHint: "marinated salmon gravlax",
+        publishedAt: "2025-04-25"
+    },
+    {
+        id: 'como-hacer-cazon-adobado-con-champinones-casero',
+        title: "Cómo Hacer Cazón Adobado con Champiñones Casero",
+        description: "El cazón adobado es un clásico de la cocina andaluza. Te propongo una versión con champiñones que realza aún más su delicioso sabor, añadiendo una textura terrosa y un matiz umami que complementa perfectamente el pescado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_i7cwwyi7cwwyi7cw.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_1hc65r1hc65r1hc6.jpg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "1 kg de cazón fresco, cortado en filetes",
+            "250 g de champiñones, laminados",
+            "4 dientes de ajo, picados",
+            "1 cebolla mediana, picada",
+            "1 pimiento verde, picado",
+            "1 pimiento rojo, picado",
+            "1 hoja de laurel",
+            "1 cucharadita de pimentón dulce",
+            "1/2 cucharadita de comino molido",
+            "1/4 cucharadita de orégano seco",
+            "1 vaso de vino blanco",
+            "Aceite de oliva virgen extra",
+            "Vinagre de Jerez",
+            "Sal y pimienta al gusto",
+            "Perejil fresco picado (para decorar)"
+        ],
+        steps: [
+            "En un bol, mezcla pimentón, comino, orégano, ajo, sal, pimienta y vinagre. Marina el cazón durante al menos 30 minutos.",
+            "En una sartén grande, calienta aceite y sofríe la cebolla, los pimientos y el laurel.",
+            "Incorpora los champiñones y cocina hasta que estén dorados.",
+            "Añade el cazón adobado, vierte el vino blanco y cocina a fuego medio hasta que el pescado esté tierno y la salsa se reduzca.",
+            "Sirve y decora con perejil fresco."
+        ],
+        accompanimentSuggestions: [
+            { text: "Patatas fritas o asadas", href: "#" },
+            { text: "Ensalada mixta", href: "#" }
+        ],
+        href: "/recipes/como-hacer-cazon-adobado-con-champinones-casero",
+        dataAiHint: "dogfish marinade mushrooms",
+        publishedAt: "2025-03-27"
+    },
+    {
         id: 'judias-verdes-rebozadas-tempura',
         title: "Judías verdes rebozadas en tempura: receta fácil, crujiente y lista en 5 minutos",
         quote: "Olvídate del pescado, el verdadero protagonista hoy es el ‘pescado de huerta’: unas judías verdes rebozadas que te harán crujir de placer en solo 5 minutos.",
@@ -126,46 +264,6 @@ export const allRecipes: Recipe[] = [
         href: "/recipes/empanada-de-atun-nacidas-y-pescadas",
         dataAiHint: "tuna empanada",
         publishedAt: "2025-07-26"
-    },
-    {
-        id: 'merluza-sofisticada-salsa-almendras',
-        title: "Merluza Sofisticada con Salsa Cremosa de Almendras, Azafrán y Limón",
-        quote: "Eleva un exquisito clásico plato de pescado con esta irresistible receta de merluza, donde la delicadeza del pescado blanco se entrelaza con una seductora salsa de almendras cremosa, intensificada por el aroma embriagador del azafrán y un chispeante toque cítrico del limón.",
-        description: "Este giro encantador añade una dimensión de sabor impresionante y sofisticada, transformando un plato sencillo en una experiencia culinaria inolvidable. ¡Prepárate para deslumbrar a tus invitados con esta deliciosa y elegante merluza que dejará huella en sus corazones!",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_qnyvasqnyvasqnyv.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_132a8q132a8q132a.jpeg",
-        tags: ["Pescados", "Comidas", "Cenas", "Gourmet"],
-        ingredients: [
-            "4 lomos de merluza fresca (de unos 150-200 gr cada uno), sin piel ni espinas",
-            "150 gr de almendras crudas sin piel",
-            "200 ml de caldo de pescado (o caldo de verduras)",
-            "100 ml de nata líquida para cocinar (o leche de coco)",
-            "El zumo de ½ limón grande",
-            "Unas hebras de azafrán",
-            "2 dientes de ajo pequeños, picados finamente",
-            "2 cucharadas de aceite de oliva virgen extra",
-            "Sal y pimienta blanca recién molida al gusto",
-            "Perejil fresco picado (para decorar)",
-            "Almendras laminadas tostadas (para decorar, opcional)"
-        ],
-        steps: [
-            "Tuesta y tritura las almendras hasta obtener una harina fina.",
-            "En una sartén, sofríe los ajos picados en aceite de oliva. Añade la harina de almendras y cocina por un minuto.",
-            "Vierte el caldo de pescado poco a poco, removiendo para evitar grumos. Añade el azafrán y cocina a fuego bajo durante 5-7 minutos.",
-            "Incorpora la nata líquida y el zumo de limón, cocina un par de minutos más. Sazona con sal y pimienta.",
-            "Cocina la merluza a la plancha, al vapor o al horno.",
-            "Sirve los lomos de merluza cubiertos con la salsa y decora con perejil y almendras laminadas."
-        ],
-        accompanimentSuggestions: [
-            { text: "Arroz basmati", href: "#" },
-            { text: "Puré de patatas", href: "#" },
-            { text: "Espinacas salteadas", href: "#" },
-            { text: "Espárragos trigueros a la plancha", href: "#" }
-        ],
-        servings: "4 personas",
-        href: "/recipes/merluza-sofisticada-salsa-almendras",
-        dataAiHint: "hake almond sauce",
-        publishedAt: "2025-05-10"
     },
     {
         id: 'patatas-al-ajillo-con-tomillo',
@@ -675,10 +773,10 @@ export const allRecipes: Recipe[] = [
           "Sustituye el vinagre de vino tinto por vinagre balsámico para un sabor más dulce."
         ],
         accompanimentSuggestions: [
-          { text: "Arroz Basmati", href: "#" },
-          { text: "Ensalada de Maíz y Aguacate", href: "#" },
-          { text: "Patatas Asadas con Hierbas", href: "#" },
-          { text: "Vegetales a la Parrilla", href: "#" }
+            { text: "Arroz Basmati", href: "#" },
+            { text: "Ensalada de Maíz y Aguacate", href: "#" },
+            { text: "Patatas Asadas con Hierbas", href: "#" },
+            { text: "Vegetales a la Parrilla", href: "#" }
         ],
         servings: "2 personas",
         href: "/recipes/filete-a-la-parrilla-con-chimichurri-de-mango-y-jalapeno",
@@ -2048,6 +2146,7 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
 
