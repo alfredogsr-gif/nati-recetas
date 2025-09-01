@@ -32,14 +32,17 @@ export async function searchRecipes(input: RecipeSearchInput): Promise<RecipeSea
 
 const recipeSearchPrompt = ai.definePrompt({
   name: 'recipeSearchPrompt',
-  input: { schema: RecipeSearchInputSchema },
+  input: { schema: z.object({
+      query: RecipeSearchInputSchema.shape.query,
+      recipes: z.any(),
+  }) },
   output: { schema: RecipeSearchOutputSchema },
   prompt: `
     Eres un asistente de búsqueda experto para una app de recetas de cocina. Tu tarea es encontrar las recetas más relevantes para la consulta de un usuario, incluso si la consulta contiene errores tipográficos o gramaticales.
 
     Consulta del usuario: "{{query}}"
 
-    Lista de recetas disponibles:
+    Lista de recetas disponibles para analizar:
     {{#each recipes}}
     - id: {{this.id}}
       title: {{this.title}}
@@ -53,6 +56,15 @@ const recipeSearchPrompt = ai.definePrompt({
   `,
 });
 
+
+const normalizeString = (str: string) => {
+    return str
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+};
+
+
 const recipeSearchFlow = ai.defineFlow(
   {
     name: 'recipeSearchFlow',
@@ -60,20 +72,46 @@ const recipeSearchFlow = ai.defineFlow(
     outputSchema: RecipeSearchOutputSchema,
   },
   async (input) => {
-    const { output } = await recipeSearchPrompt(
-        {...input}, 
-        {
-            context: {
-                recipes: allRecipes.map(r => ({id: r.id, title: r.title, description: r.description, tags: r.tags, ingredients: r.ingredients}))
-            }
-        });
+    const normalizedQuery = normalizeString(input.query);
+
+    // 1. Pre-filtrado por título para asegurar coincidencias directas
+    const directMatches = allRecipes.filter(recipe => 
+        normalizeString(recipe.title).includes(normalizedQuery)
+    );
+    
+    // 2. Usar la IA para una búsqueda más amplia y semántica
+    const { output } = await recipeSearchPrompt({
+      query: input.query,
+      recipes: allRecipes.map(r => ({id: r.id, title: r.title, description: r.description, tags: r.tags, ingredients: r.ingredients}))
+    });
+
     if (!output) {
       return { results: [] };
     }
-    // Filtrar resultados con baja relevancia
-    output.results = output.results.filter(r => r.relevance > 0.5);
-    // Ordenar por relevancia
-    output.results.sort((a, b) => b.relevance - a.relevance);
-    return output;
+    
+    // 3. Combinar y eliminar duplicados
+    const combinedResults = [...output.results];
+    directMatches.forEach(directMatch => {
+        if (!combinedResults.some(r => r.id === directMatch.id)) {
+            combinedResults.push({ id: directMatch.id, title: directMatch.title, relevance: 1.0 });
+        }
+    });
+
+    // 4. Filtrar y ordenar
+    const finalResults = combinedResults
+      .filter(r => r.relevance > 0.5)
+      .sort((a, b) => b.relevance - a.relevance);
+      
+    // Eliminar duplicados de nuevo por si acaso, quedándonos con el de mayor relevancia
+    const uniqueResults: RecipeSearchOutput['results'] = [];
+    const seenIds = new Set();
+    for (const result of finalResults) {
+        if (!seenIds.has(result.id)) {
+            uniqueResults.push(result);
+            seenIds.add(result.id);
+        }
+    }
+
+    return { results: uniqueResults };
   }
 );
