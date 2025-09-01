@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import Image from 'next/image';
 import { PrizeImage } from '@/components/roulette-prize';
 import Link from 'next/link';
+import { getRouletteStats, updateRouletteStats, type RouletteStats } from '@/lib/roulette-stats';
 
 type Prize = (Recipe | Ebook) & { type: 'recipe' | 'ebook' };
 
@@ -57,38 +58,10 @@ const ebookPrize: Prize | undefined = prizeEbooks.length > 0
     ? { ...prizeEbooks[0], type: 'ebook' as const }
     : undefined;
 
-const ROULETTE_STATS_KEY = 'rouletteStats_v1';
-
-const getInitialStats = () => {
-    if (typeof window === 'undefined') {
-        return { spins: 0, prizes: 0, visits: 0, timestamp: Date.now() };
-    }
-    let storedStats;
-    try {
-        storedStats = JSON.parse(localStorage.getItem(ROULETTE_STATS_KEY) || '{}');
-    } catch (e) {
-        storedStats = {};
-    }
-    const now = Date.now();
-    let {
-        spins = 1400 + Math.floor(Math.random() * 200),
-        prizes = 150 + Math.floor(Math.random() * 50),
-        visits = 8000 + Math.floor(Math.random() * 1000),
-        timestamp = now
-    } = storedStats;
-    
-    const hoursPassed = Math.max(1, (now - timestamp) / (1000 * 60 * 60));
-    spins += Math.floor(Math.random() * 5 * hoursPassed);
-    prizes += Math.floor(Math.random() * 1 * hoursPassed);
-    visits += Math.floor(Math.random() * 10 * hoursPassed);
-    
-    return { spins, prizes, visits, timestamp: now };
-};
-
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
-  const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
+  const [stats, setStats] = useState<RouletteStats>({ spins: 0, prizes: 0, visits: 0, timestamp: 0 });
   const [randomTitle, setRandomTitle] = useState('');
   const [randomDescription, setRandomDescription] = useState('');
   const [prizePool, setPrizePool] = useState<Prize[]>([]);
@@ -102,13 +75,9 @@ export default function RoulettePage() {
   useEffect(() => {
     setIsMounted(true);
 
-    const initialStats = getInitialStats();
+    // This also updates the visit count and timestamp
+    const initialStats = getRouletteStats();
     setStats(initialStats);
-    try {
-        localStorage.setItem(ROULETTE_STATS_KEY, JSON.stringify(initialStats));
-    } catch (error) {
-        console.error("Failed to save initial stats to localStorage", error);
-    }
     
     setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
     setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
@@ -167,21 +136,6 @@ export default function RoulettePage() {
 
   const conicGradient = `conic-gradient(${gradientParts})`;
 
-  const updateAndSaveStats = (hasWon: boolean) => {
-      const newStats = {
-          spins: stats.spins + 1,
-          prizes: hasWon ? stats.prizes + 1 : stats.prizes,
-          visits: stats.visits + 1,
-          timestamp: Date.now()
-      };
-      setStats(newStats);
-      try {
-          localStorage.setItem(ROULETTE_STATS_KEY, JSON.stringify(newStats));
-      } catch (error) {
-          console.error("Failed to save stats to localStorage", error);
-      }
-  };
-
   const handleSpin = () => {
     if (isSpinning || prizePool.length === 0) return;
 
@@ -210,7 +164,10 @@ export default function RoulettePage() {
     
     setTimeout(() => {
       const prize = prizePool[winningSegmentIndex];
-      updateAndSaveStats(!!prize);
+      const hasWon = !!prize;
+      const newStats = updateRouletteStats(hasWon);
+      setStats(newStats);
+
       if (prize) {
         setWinningPrize(prize);
         if (prize.type === 'ebook') {

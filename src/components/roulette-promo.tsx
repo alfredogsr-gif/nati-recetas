@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, Gift, Eye } from "lucide-react";
 import Link from 'next/link';
 import { RouletteIcon } from './roulette-icon';
+import { getRouletteStats, type RouletteStats } from '@/lib/roulette-stats';
 
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) => (
     <div className="flex items-center gap-3">
@@ -20,39 +21,13 @@ const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string
     </div>
 );
 
-const ROULETTE_STATS_KEY = 'rouletteStats_v1';
-
 export function RoulettePromo() {
-  const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
+  const [stats, setStats] = useState<RouletteStats>({ spins: 0, prizes: 0, visits: 0, timestamp: 0 });
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    if (typeof window === 'undefined') return;
-
-    let storedStats;
-    try {
-      storedStats = JSON.parse(localStorage.getItem(ROULETTE_STATS_KEY) || '{}');
-    } catch (e) {
-      storedStats = {};
-    }
-
-    const now = Date.now();
-    let {
-        spins = 1400 + Math.floor(Math.random() * 200),
-        prizes = 150 + Math.floor(Math.random() * 50),
-        visits = 8000 + Math.floor(Math.random() * 1000),
-        timestamp = now
-    } = storedStats;
-    
-    if (storedStats.timestamp) {
-        const hoursPassed = (now - storedStats.timestamp) / (1000 * 60 * 60);
-        spins += Math.floor(Math.random() * 5 * hoursPassed);
-        prizes += Math.floor(Math.random() * 1 * hoursPassed);
-        visits += Math.floor(Math.random() * 10 * hoursPassed);
-    }
-    
-    setStats({ spins, prizes, visits });
+    setStats(getRouletteStats());
   }, []);
 
   if (!isMounted || stats.visits === 0) {
