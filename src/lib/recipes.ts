@@ -24,6 +24,153 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'queso-provolone-airfryer',
+        title: "Queso Provolone con Tomatitos (en Airfryer, sin complicaciones)🧀",
+        quote: "Si el queso se derrite, las penas también.",
+        description: "Este provolone en airfryer es el típico antojito de terraza que se hace en 10 minutos sin encender el horno, con ese queso fundido, burbujeante y doradito por arriba, acompañado de tomatitos cherry que revientan de jugosos.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa780-queso-provolone-con-tomatitos-en-airfryer-sin-complicaciones.jpg",
+        tags: ["Freidora de Aire", "Aperitivos", "Queso", "Fácil"],
+        ingredients: [
+            "1 rodaja de queso provolone (aprox. 150-200 g)",
+            "6-8 tomatitos cherry",
+            "½ cdita de orégano o tomillo",
+            "Pimienta negra al gusto",
+            "Un chorrito de aceite de oliva",
+            "Pan para acompañar"
+        ],
+        steps: [
+            "Coloca el provolone en un pequeño recipiente apto para airfryer (de cerámica o silicona, o papel de horno en la base).",
+            "Parte los tomatitos por la mitad y colócalos alrededor del queso.",
+            "Espolvorea orégano o tomillo, pimienta negra y un chorrito de aceite por encima.",
+            "Cocina en la airfryer a 180°C durante 8-10 minutos hasta que el queso esté fundido y con burbujas doradas.",
+            "Sirve inmediatamente con pan crujiente."
+        ],
+        natiTip: "Pon un disco de papel de horno en la base del recipiente para evitar que el provolone se pegue y puedas servirlo entero con facilidad.",
+        href: "/recipes/queso-provolone-airfryer",
+        dataAiHint: "provolone airfryer",
+        publishedAt: "2025-07-18"
+    },
+    {
+        id: 'chips-calabacin-airfryer',
+        title: "Chips de Calabacín Crujientes (en Airfryer, sin aceite y sin líos)🥒",
+        quote: "Cuando el calabacín se pone crujiente, el snack se convierte en fiesta.",
+        description: "Estos chips de calabacín en airfryer son el snack ideal para cuando te apetece algo crujiente, salado y que no te pese después. Quedan finos, dorados y crujientes por fuera, suaves por dentro, con un toque de sal y especias que los hace irresistibles.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios.jpg",
+        tags: ["Freidora de Aire", "Aperitivos", "Vegano", "Fácil"],
+        ingredients: [
+            "1 calabacín grande",
+            "1 cda de aceite de oliva",
+            "Sal al gusto",
+            "Pimienta negra o pimentón al gusto",
+            "1 cda de pan rallado o parmesano rallado (opcional, para extra crujiente)"
+        ],
+        steps: [
+            "Lava y corta el calabacín en rodajas finas (ideal con mandolina o cuchillo afilado).",
+            "Seca las rodajas con papel de cocina para eliminar humedad.",
+            "Coloca en un bol, añade el aceite de oliva, sal y especias.",
+            "Si quieres extra crujiente, añade pan rallado o parmesano y mezcla bien.",
+            "Coloca las rodajas en la airfryer a 180°C durante 10-12 minutos, en una sola capa, removiendo o moviendo ligeramente a mitad de cocción.",
+            "Retira cuando estén doradas y crujientes (vigila los últimos minutos para que no se quemen)."
+        ],
+        natiTip: "Si te sobra calabacín cortado, congélalo en bolsas planas para futuras tandas de chips o para saltear en cenas rápidas.",
+        href: "/recipes/chips-calabacin-airfryer",
+        dataAiHint: "zucchini chips airfryer",
+        publishedAt: "2025-07-15"
+    },
+    {
+        id: 'pollo-limon-express-airfryer',
+        title: "Pollo al Limón Express (en Airfryer, jugoso y con chispa)",
+        quote: "El limón le quita las penas al pollo.",
+        description: "Este pollo al limón en airfryer es rápido, jugoso y con ese toque fresco y chispeante que se agradece en verano. Listo en 20 minutos, sin ensuciar la cocina y sin complicarte con marinados largos.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa.jpg",
+        tags: ["Freidora de Aire", "Pollo", "Cenas", "Fácil"],
+        ingredients: [
+            "2 muslos de pollo o contramuslos con piel",
+            "1 limón",
+            "1 cda de aceite de oliva",
+            "1 diente de ajo picado",
+            "Sal y pimienta al gusto",
+            "Romero o tomillo (opcional)"
+        ],
+        steps: [
+            "Salpimenta los muslos de pollo y colócalos en un bol.",
+            "Añade el ajo picado, la ralladura de medio limón y un chorrito del zumo, el aceite y, si usas, el romero o tomillo.",
+            "Mezcla bien para que se impregne por todos lados (si tienes 15 min, deja reposar, pero si no, directo).",
+            "Coloca en la airfryer a 180°C durante 18-20 minutos, dándoles la vuelta a mitad de cocción.",
+            "Al sacar, añade el resto del zumo de limón por encima y sirve caliente."
+        ],
+        natiTip: "Si quieres la piel más crujiente, sube los últimos 2 minutos a 200°C y vigila para que se dore sin quemarse.",
+        href: "/recipes/pollo-limon-express-airfryer",
+        dataAiHint: "lemon chicken airfryer",
+        publishedAt: "2025-07-14"
+    },
+    {
+        id: 'nuggets-caseros-airfryer',
+        title: "Nuggets Caseros Crujientes (en Airfryer, sin líos)🍗",
+        quote: "Los nuggets caseros siempre ganan, y sin freír, mejor aún.",
+        description: "Estos nuggets caseros hechos en la freidora de aire son una bomba de sabor y textura, crujientes por fuera y jugosos por dentro, pero sin el empacho del aceite frito. Perfectos para grandes y pequeños, fáciles de hacer y con ingredientes que tienes en casa.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios.jpg",
+        tags: ["Freidora de Aire", "Pollo", "Aperitivos", "Fácil"],
+        ingredients: [
+            "500 g de pechuga de pollo picada o triturada",
+            "1 huevo",
+            "3 cdas de pan rallado (y un extra para rebozar)",
+            "2 cdas de queso parmesano rallado (opcional)",
+            "1 diente de ajo picado",
+            "Sal y pimienta al gusto",
+            "1 cdita de pimentón dulce o picante",
+            "1 cdita de mostaza (opcional)",
+            "Aceite de oliva en spray o pincel"
+        ],
+        steps: [
+            "En un bol mezcla el pollo picado con el huevo, pan rallado, queso parmesano, ajo, sal, pimienta, pimentón y mostaza hasta formar una masa homogénea.",
+            "Forma nuggets con las manos, tamaño bocado, y pásalos por pan rallado para rebozar.",
+            "Rocía ligeramente con aceite de oliva en spray o pincela con un poco de aceite cada nugget para ayudar al dorado.",
+            "Coloca los nuggets en la airfryer en una sola capa, sin amontonar.",
+            "Cocina a 200°C durante 10-12 minutos, dándoles la vuelta a mitad de tiempo para que queden dorados y crujientes por todos lados.",
+            "Sirve calientes, con salsa de tomate casera, mayonesa o tu salsa favorita."
+        ],
+        natiTip: "Si quieres que queden aún más crujientes, añade una cucharada extra de pan rallado a la mezcla o una pizca de levadura química.",
+        href: "/recipes/nuggets-caseros-airfryer",
+        dataAiHint: "chicken nuggets airfryer",
+        publishedAt: "2025-07-13"
+    },
+    {
+        id: 'galletas-avena-choco-airfryer',
+        title: "Galletas de Avena y Chocolate en Freidora de Aire",
+        description: "Estas irresistibles galletas de avena y chocolate son la elección perfecta para quienes buscan una opción saludable y exquisita. Son maravillosamente sencillas de preparar y se cocinan en un instante en la freidora de aire.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_yicmu7yicmu7yicm.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_fz7k1sfz7k1sfz7k-1.jpeg",
+        tags: ["Freidora de Aire", "Postres", "Galletas", "Fácil"],
+        ingredients: [
+            "200 g de copos de avena",
+            "75 g de azúcar moreno",
+            "60 ml de leche de almendra",
+            "50 ml de aceite vegetal suave",
+            "1 huevo mediano",
+            "1/2 cucharadita de bicarbonato de sodio",
+            "1/4 cucharadita de sal",
+            "1/2 cucharadita de canela molida (opcional)",
+            "75 g de chips de chocolate"
+        ],
+        steps: [
+            "Precalienta la freidora de aire a 160°C.",
+            "En un bol grande, mezcla los ingredientes secos: avena, azúcar, bicarbonato, sal y canela.",
+            "En otro bol, bate el huevo con el aceite y la leche de almendra.",
+            "Vierte la mezcla húmeda sobre la seca y combina. Deja reposar 5-10 minutos.",
+            "Incorpora los chips de chocolate.",
+            "Forma las galletas y colócalas en la cesta de la freidora de aire, dejando espacio entre ellas.",
+            "Cocina a 160°C durante 8-12 minutos, o hasta que estén doradas.",
+            "Retira las galletas y déjalas enfriar en una rejilla."
+        ],
+        href: "/recipes/galletas-avena-choco-airfryer",
+        dataAiHint: "oatmeal cookies airfryer",
+        publishedAt: "2025-04-16"
+    },
+    {
         id: 'kiwis-en-almibar',
         title: "Deliciosos Kiwis en Almíbar: Postres Creativos y Caseros",
         description: "¿Tienes kiwis en casa y no sabes qué hacer con ellos? Dale una segunda vida a esos verdes guerreros y conviértelos en un almíbar que te salvará desayunos, postres y meriendas. Porque sí, los kiwis en almíbar no solo son fáciles de preparar, sino que también son ese toque dulce y ácido que hace que tus invitados te miren con hambre (o con admiración, que al final es lo mismo).",
