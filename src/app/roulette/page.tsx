@@ -57,6 +57,34 @@ const ebookPrize: Prize | undefined = prizeEbooks.length > 0
     ? { ...prizeEbooks[0], type: 'ebook' as const }
     : undefined;
 
+const ROULETTE_STATS_KEY = 'rouletteStats_v1';
+
+const getInitialStats = () => {
+    if (typeof window === 'undefined') {
+        return { spins: 0, prizes: 0, visits: 0, timestamp: Date.now() };
+    }
+    let storedStats;
+    try {
+        storedStats = JSON.parse(localStorage.getItem(ROULETTE_STATS_KEY) || '{}');
+    } catch (e) {
+        storedStats = {};
+    }
+    const now = Date.now();
+    let {
+        spins = 1400 + Math.floor(Math.random() * 200),
+        prizes = 150 + Math.floor(Math.random() * 50),
+        visits = 8000 + Math.floor(Math.random() * 1000),
+        timestamp = now
+    } = storedStats;
+    
+    const hoursPassed = Math.max(1, (now - timestamp) / (1000 * 60 * 60));
+    spins += Math.floor(Math.random() * 5 * hoursPassed);
+    prizes += Math.floor(Math.random() * 1 * hoursPassed);
+    visits += Math.floor(Math.random() * 10 * hoursPassed);
+    
+    return { spins, prizes, visits, timestamp: now };
+};
+
 
 export default function RoulettePage() {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -72,74 +100,50 @@ export default function RoulettePage() {
   const rotationRef = useRef(0);
 
   useEffect(() => {
-    // This effect should only run once on mount
-    if (typeof window !== 'undefined') {
-      setIsMounted(true);
-      // --- Stats Logic ---
-      let storedStats;
-      try {
-        storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
-      } catch (e) {
-        storedStats = {};
-      }
-      const now = Date.now();
-      let currentSpins = storedStats.spins || 1400 + Math.floor(Math.random() * 200);
-      let currentPrizes = storedStats.prizes || 150 + Math.floor(Math.random() * 50);
-      let currentVisits = storedStats.visits || 8000 + Math.floor(Math.random() * 1000);
-      if (storedStats.timestamp) {
-          const hoursPassed = Math.max(1, (now - storedStats.timestamp) / (1000 * 60 * 60));
-          currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
-          currentPrizes += Math.floor(Math.random() * 1 * hoursPassed);
-          currentVisits += Math.floor(Math.random() * 10 * hoursPassed);
-      }
-      const newStats = { spins: currentSpins, prizes: currentPrizes, visits: currentVisits, timestamp: now };
-      setStats(newStats);
-      try {
-          localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
-      } catch (error) {
-          console.error("Failed to save initial stats to localStorage", error);
-      }
-      
-      // --- Title/Description Logic ---
-      setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
-      setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
+    setIsMounted(true);
 
-      // --- Prize Pool Logic ---
-      let finalPrizes = [...baseRecipePrizes];
-      if (ebookPrize) {
-          try {
-              const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
-              if (!myEbookIds.includes(ebookPrize.id)) {
-                  finalPrizes.push(ebookPrize);
-              }
-          } catch (e) {
-              console.error("Error checking for ebook prize", e);
-          }
-      }
-      // Shuffle the prizes for variety
-      finalPrizes.sort(() => Math.random() - 0.5);
-      setPrizePool(finalPrizes);
-
-      // --- Wheel Radius Logic ---
-      const updateRadius = () => {
-        if (rouletteRef.current) {
-          // Use a small timeout to ensure layout is stable
-          setTimeout(() => {
-            if (rouletteRef.current) {
-              const newRadius = rouletteRef.current.offsetWidth / 2;
-              setWheelRadius(newRadius);
-            }
-          }, 50);
-        }
-      };
-
-      updateRadius();
-      window.addEventListener('resize', updateRadius);
-
-      return () => {
-          window.removeEventListener('resize', updateRadius);
-      };
+    const initialStats = getInitialStats();
+    setStats(initialStats);
+    try {
+        localStorage.setItem(ROULETTE_STATS_KEY, JSON.stringify(initialStats));
+    } catch (error) {
+        console.error("Failed to save initial stats to localStorage", error);
     }
+    
+    setRandomTitle(rouletteTitles[Math.floor(Math.random() * rouletteTitles.length)]);
+    setRandomDescription(rouletteDescriptions[Math.floor(Math.random() * rouletteDescriptions.length)]);
+
+    let finalPrizes = [...baseRecipePrizes];
+    if (ebookPrize) {
+        try {
+            const myEbookIds: string[] = JSON.parse(localStorage.getItem('myEbooks') || '[]');
+            if (!myEbookIds.includes(ebookPrize.id)) {
+                finalPrizes.push(ebookPrize);
+            }
+        } catch (e) {
+            console.error("Error checking for ebook prize", e);
+        }
+    }
+    finalPrizes.sort(() => Math.random() - 0.5);
+    setPrizePool(finalPrizes);
+
+    const updateRadius = () => {
+      if (rouletteRef.current) {
+        setTimeout(() => {
+          if (rouletteRef.current) {
+            const newRadius = rouletteRef.current.offsetWidth / 2;
+            setWheelRadius(newRadius);
+          }
+        }, 50);
+      }
+    };
+
+    updateRadius();
+    window.addEventListener('resize', updateRadius);
+
+    return () => {
+        window.removeEventListener('resize', updateRadius);
+    };
   }, []);
 
   const segments = prizePool.length;
@@ -163,15 +167,19 @@ export default function RoulettePage() {
 
   const conicGradient = `conic-gradient(${gradientParts})`;
 
-  const updateAndSaveStats = (newSpins: number, newVisits: number, hasWon: boolean) => {
-    const newPrizes = hasWon ? stats.prizes + 1 : stats.prizes;
-    const newStats = { ...stats, spins: newSpins, visits: newVisits, prizes: newPrizes, timestamp: Date.now() };
-    setStats(newStats);
-    try {
-      localStorage.setItem('rouletteStats_v1', JSON.stringify(newStats));
-    } catch (error) {
-      console.error("Failed to save stats to localStorage", error);
-    }
+  const updateAndSaveStats = (hasWon: boolean) => {
+      const newStats = {
+          spins: stats.spins + 1,
+          prizes: hasWon ? stats.prizes + 1 : stats.prizes,
+          visits: stats.visits + 1,
+          timestamp: Date.now()
+      };
+      setStats(newStats);
+      try {
+          localStorage.setItem(ROULETTE_STATS_KEY, JSON.stringify(newStats));
+      } catch (error) {
+          console.error("Failed to save stats to localStorage", error);
+      }
   };
 
   const handleSpin = () => {
@@ -202,7 +210,7 @@ export default function RoulettePage() {
     
     setTimeout(() => {
       const prize = prizePool[winningSegmentIndex];
-      updateAndSaveStats(stats.spins + 1, stats.visits + 1, !!prize);
+      updateAndSaveStats(!!prize);
       if (prize) {
         setWinningPrize(prize);
         if (prize.type === 'ebook') {
@@ -321,5 +329,4 @@ export default function RoulettePage() {
       </Dialog>
     </div>
   );
-
-    
+}

@@ -20,43 +20,39 @@ const StatCard = ({ icon, value, label }: { icon: React.ReactNode, value: string
     </div>
 );
 
+const ROULETTE_STATS_KEY = 'rouletteStats_v1';
+
 export function RoulettePromo() {
   const [stats, setStats] = useState({ spins: 0, prizes: 0, visits: 0 });
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+    if (typeof window === 'undefined') return;
+
     let storedStats;
     try {
-      storedStats = JSON.parse(localStorage.getItem('rouletteStats_v1') || '{}');
+      storedStats = JSON.parse(localStorage.getItem(ROULETTE_STATS_KEY) || '{}');
     } catch (e) {
       storedStats = {};
     }
 
     const now = Date.now();
+    let {
+        spins = 1400 + Math.floor(Math.random() * 200),
+        prizes = 150 + Math.floor(Math.random() * 50),
+        visits = 8000 + Math.floor(Math.random() * 1000),
+        timestamp = now
+    } = storedStats;
     
-    let currentSpins = storedStats.spins || 0;
-    let currentPrizes = storedStats.prizes || 0;
-    let currentVisits = storedStats.visits || 0;
-
     if (storedStats.timestamp) {
         const hoursPassed = (now - storedStats.timestamp) / (1000 * 60 * 60);
-        currentSpins += Math.floor(Math.random() * 5 * hoursPassed);
-        currentPrizes += Math.floor(Math.random() * 1 * hoursPassed);
-        currentVisits += Math.floor(Math.random() * 10 * hoursPassed);
-    } else {
-        currentSpins = 1400 + Math.floor(Math.random() * 200);
-        currentPrizes = 150 + Math.floor(Math.random() * 50);
-        currentVisits = 8000 + Math.floor(Math.random() * 1000);
+        spins += Math.floor(Math.random() * 5 * hoursPassed);
+        prizes += Math.floor(Math.random() * 1 * hoursPassed);
+        visits += Math.floor(Math.random() * 10 * hoursPassed);
     }
-
-    const newStats = {
-        spins: currentSpins,
-        prizes: currentPrizes,
-        visits: currentVisits
-    };
     
-    setStats(newStats);
+    setStats({ spins, prizes, visits });
   }, []);
 
   if (!isMounted || stats.visits === 0) {
