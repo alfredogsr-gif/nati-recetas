@@ -24,6 +24,38 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'arroz-con-leche-cremoso-canalla',
+        title: "Arroz con Leche Cremoso al Toque Canalla",
+        quote: "El arroz con leche de toda la vida… pero con mi truco secreto para que no sea el típico pegote aburrido 😏🍃. Cremoso, aromático y con un giro que hará que tus haters digan ‘¡vaya invento!’",
+        description: "La versión más cremosa y atrevida del clásico arroz con leche: con canela, un toque cítrico que nadie espera 🍊, y toda la magia casera de Nati 😏🍃. Prepárate para sorprender a tus comensales y a los haters.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/09/arroz-con-leche-cremoso-al-toque-canalla-2.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/09/arroz-con-leche-cremoso-al-toque-canalla-2.png",
+        tags: ["Postres", "Fácil"],
+        ingredients: [
+            "200 g de arroz redondo",
+            "1 litro de leche entera",
+            "200 ml de nata líquida",
+            "150 g de azúcar",
+            "1 rama de canela",
+            "Cáscara de 1 limón",
+            "50 g de mantequilla",
+            "1 cucharadita de ralladura de naranja"
+        ],
+        steps: [
+            "Lava el arroz con agua fría hasta que el agua salga clara. Escurre.",
+            "Calienta la leche con la nata, la rama de canela y la cáscara de limón.",
+            "Cuando empiece a hervir, añade el arroz y baja el fuego. Cocina a fuego lento, removiendo cada tanto unos 25–30 minutos.",
+            "Añade el azúcar y la mantequilla, mezcla bien.",
+            "Retira la canela y la piel de limón.",
+            "Incorpora la cucharadita de ralladura de naranja y mezcla suavemente.",
+            "Deja reposar un poco antes de servir; se espesará ligeramente."
+        ],
+        natiTip: "Remueve con movimientos envolventes y suaves, nunca agresivos; así el arroz suelta almidón lentamente y queda ultra cremoso sin pegarse al fondo.",
+        href: "/recipes/arroz-con-leche-cremoso-canalla",
+        dataAiHint: "creamy rice pudding",
+        publishedAt: "2025-09-01"
+    },
+    {
         id: 'ensalada-campera-gambas-pulpo',
         title: "Ensalada Campera con Gambas y Pulpo",
         quote: "Un clásico del verano que se atreve con el mar: fresco, colorido y con un toque rebelde.",
@@ -2415,4 +2447,5 @@ export const allRecipes: Recipe[] = [
     
 
     
+
 
