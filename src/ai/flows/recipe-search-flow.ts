@@ -44,9 +44,10 @@ const recipeSearchPrompt = ai.definePrompt({
     - id: {{this.id}}
       title: {{this.title}}
       description: {{this.description}}
+      tags: {{#if this.tags}}{{#each this.tags}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}
     {{/each}}
     
-    Analiza la consulta del usuario y compárala con los títulos y descripciones de las recetas disponibles. Devuelve una lista de las recetas más relevantes. Para cada resultado, proporciona su 'id', 'title' y una puntuación de 'relevance' de 0 a 1 (donde 1 es una coincidencia perfecta). Sé flexible con las erratas. Por ejemplo, si el usuario busca "torta de qeso", deberías encontrar "Tarta de queso La Viña".
+    Analiza la consulta del usuario y compárala con los títulos, descripciones y **tags** de las recetas disponibles. Devuelve una lista de las recetas más relevantes. Para cada resultado, proporciona su 'id', 'title' y una puntuación de 'relevance' de 0 a 1 (donde 1 es una coincidencia perfecta). Sé flexible con las erratas. Por ejemplo, si el usuario busca "torta de qeso", deberías encontrar "Tarta de queso La Viña".
     Si no encuentras nada relevante, devuelve una lista vacía.
   `,
 });
@@ -62,7 +63,7 @@ const recipeSearchFlow = ai.defineFlow(
         {...input}, 
         {
             context: {
-                recipes: allRecipes
+                recipes: allRecipes.map(r => ({id: r.id, title: r.title, description: r.description, tags: r.tags}))
             }
         });
     if (!output) {
