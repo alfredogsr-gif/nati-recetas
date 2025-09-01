@@ -24,6 +24,44 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'judias-verdes-rebozadas-tempura',
+        title: "Judías verdes rebozadas en tempura: receta fácil, crujiente y lista en 5 minutos",
+        quote: "Olvídate del pescado, el verdadero protagonista hoy es el ‘pescado de huerta’: unas judías verdes rebozadas que te harán crujir de placer en solo 5 minutos.",
+        description: "¿Quién dijo que las judías verdes son aburridas? Prepárate para convertir unas simples habichuelas en el snack crujiente que no sabías que necesitabas. Estas judías rebozadas en tempura son el famoso “pescado de huerta”, una receta rápida, fácil y con cero complicaciones, perfecta para que hasta los peques se coman la verdura sin rechistar.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2022/03/dsc08545-2.jpg",
+        tags: ["Verduras", "Aperitivos", "Vegano", "Fácil"],
+        ingredients: [
+            "Judías de bote cocidas (cantidad al gusto)",
+            "150 g de harina de garbanzos",
+            "200 ml de agua",
+            "Sal al gusto",
+            "Aceite de girasol para freír"
+        ],
+        steps: [
+            "Prepara la tempura: En un bol, mezcla la harina de garbanzos con el agua y una pizca de sal hasta obtener una mezcla ligera y sin grumos. Debe quedar una masa algo líquida, tipo crepe fina.",
+            "Escurre bien las judías de bote para evitar que el rebozado quede aguado.",
+            "Calienta abundante aceite de girasol en una sartén o freidora a temperatura media-alta (unos 180 °C).",
+            "Pasa las judías por la tempura, cubriéndolas bien sin que queden en exceso.",
+            "Fríe las judías en el aceite caliente hasta que estén doradas y crujientes, unos 2-3 minutos.",
+            "Escurre sobre papel absorbente para quitar el exceso de aceite.",
+            "Sírvelas calentitas y prepárate para que te pidan repetir."
+        ],
+        variations: [
+            "Cambia la harina de garbanzo por harina de trigo si prefieres algo más clásico.",
+            "Añade un poco de pimienta negra o pimentón dulce a la tempura para un toque extra de sabor.",
+            "Para versión más ligera, prueba a hornear las judías rebozadas en lugar de freírlas."
+        ],
+        accompanimentSuggestions: [
+            { text: "Salsa de yogur con limón y menta para mojar.", href: "#" },
+            { text: "Mayonesa picante o alioli casero.", href: "#" },
+            { text: "Ensalada fresca con tomate y cebolla roja para equilibrar el crujiente.", href: "#" }
+        ],
+        href: "/recipes/judias-verdes-rebozadas-tempura",
+        dataAiHint: "tempura green beans",
+        publishedAt: "2025-07-01",
+        videoUrl: "https://youtu.be/61PP_xHuEVo"
+    },
+    {
         id: 'croquetas-de-pollo-caseras-y-crujientes',
         title: "Croquetas de Pollo Caseras y Crujientes (con Toque Canalla de Mostaza Antigua)",
         quote: "Las croquetas de pollo de toda la vida… pero con un giro inesperado que dejará a las de otros blogs en modo principiante 🤭✨",
@@ -1249,6 +1287,44 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-07-03"
     },
     {
+        id: 'mexamisu-tiramisu-mexicano',
+        title: "Mexamisú™: tiramisú mexicano con café de olla, canela, chile y tequila 🌶️",
+        quote: "Es cremoso, es cañero… y sí, es by Nati™, no de Pinterest.",
+        description: "Este no es un tiramisú. Es un despertador con ritmo de mariachi y crema de mascarpone. El Mexamisú™ combina café de olla con canela, cacao amargo, un toque de chile suave y un golpecito de tequila o mezcal que te hace decir “¡ay papá!”. Es dulce, picante, suave, intenso, y tan sabrosón que te hace bailar sin playlist.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/mexamisue284a2-tiramisu-mexicano-con-cafe-de-olla-canela-chile-y-tequila.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/06/mexamisue284a2-tiramisu-mexicano-con-cafe-de-olla-canela-chile-y-tequila.jpg",
+        tags: ["Postres", "La familia misú", "Mexicana"],
+        ingredients: [
+            "Para el café de olla picantón: 250 ml de agua, 2 cucharadas de café molido, 1 rama de canela, 1 clavo de olor, 1 tira de piel de naranja (opcional), 1 cucharadita de azúcar moreno, 1 pizca de chile en polvo suave (ají, chipotle en polvo o guajillo), 30 ml de tequila o mezcal (opcional, pero recomendado)",
+            "Para la crema: 250 g de mascarpone (o queso crema), 200 ml de nata para montar (bien fría), 2 cucharadas de azúcar glas, 1 cucharadita de cacao puro en polvo, 1 chorrito de vainilla líquida",
+            "Para el montaje: 1 paquete de bizcochos de soletilla o savoiardi, Cacao en polvo para espolvorear, Chile en polvo suave (para decorar opcional)"
+        ],
+        steps: [
+            "Haz el café de olla: Hierve el agua con la canela, clavo, piel de naranja y azúcar. Cuando rompa hervor, apaga y añade el café molido. Reposa 5 min, cuela, añade el chile y el tequila o mezcal. Deja enfriar.",
+            "Prepara la crema: Monta la nata con el azúcar glas. Añade el mascarpone, la vainilla y el cacao en polvo. Mezcla con espátula hasta que quede suave y aireado.",
+            "Moja los bizcochos: Pásalos rápidamente por el café especiado (sin empapar demasiado). Coloca una capa de bizcochos en vasitos o fuente.",
+            "Monta las capas: Encima de los bizcochos, pon una capa de crema. Repite si haces doble capa. Termina con crema.",
+            "Enfría mínimo 4 horas. Mejor si es de un día para otro.",
+            "Decora antes de servir: Espolvorea cacao por encima y, si te atreves, una pizquita de chile en polvo para el efecto ¡fuego sabroso!."
+        ],
+        natiTip: "¿El truco del sabor? Tuesta una pizca de chile con la canela antes de añadir el agua al café. Ese aroma… uff. Cocina tu cocina. Y si vas a usar mezcal, que sea uno ahumadito, le da un sabor que ni la abuela se atrevería a imitar.",
+        variations: [
+            "Sin alcohol: simplemente omite el tequila/mezcal.",
+            "Vegano: usa nata vegetal, queso crema vegano y galletas sin huevo.",
+            "Picante nivel “Valiente”: añade unas gotitas de tabasco de chipotle en la crema (sí, de verdad)."
+        ],
+        accompanimentSuggestions: [
+            { text: "Un chupito de mezcal con naranja y sal de gusano", href: "#" },
+            { text: "Café negro o chocolate especiado", href: "#" }
+        ],
+        prepTime: "25 min + 4h frío",
+        difficulty: "Fácil",
+        servings: "4 vasitos",
+        href: "/recipes/mexamisu-tiramisu-mexicano",
+        dataAiHint: "mexican tiramisu",
+        publishedAt: "2025-07-06"
+    },
+    {
         id: 'misu-dragon-postre-con-fuego',
         title: "Misú Dragón™ — Postre con fuego: cacao, chile y dulce de leche para valientes",
         quote: "No es tiramisú, es fuego dulce con actitud. ¿Te atreves a probarlo?",
@@ -1972,6 +2048,7 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
 
