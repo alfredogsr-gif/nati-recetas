@@ -24,6 +24,157 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'merluza-en-salsa-de-pimientos',
+        title: "Merluza en Salsa de Pimientos: Un Festín de Sabores Mediterráneos",
+        description: "Deliciosa merluza fresca cocinada en una suave y aromática salsa de pimientos rojos, que resalta los sabores del mar y de la tierra. Esta receta fácil y rápida es perfecta para una cena entre amigos o una comida familiar.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_cox078cox078cox0.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_idz81hidz81hidz8.jpg",
+        tags: ["Pescados", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "4 filetes de merluza fresca",
+            "2 pimientos rojos grandes",
+            "1 cebolla mediana",
+            "2 dientes de ajo",
+            "1 vaso de vino blanco",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta al gusto",
+            "Perejil fresco picado (para decorar)"
+        ],
+        steps: [
+            "Prepara la salsa de pimientos: Lava y asa los pimientos rojos en el horno hasta que la piel esté quemada. Pélalos, retira las semillas y córtalos en tiras.",
+            "Sofríe las verduras: Pica finamente la cebolla y los ajos. En una sartén grande, calienta aceite de oliva y sofríe la cebolla y los ajos hasta que estén dorados.",
+            "Añade los pimientos y el vino: Agrega los pimientos rojos a la sartén y cocina por unos minutos. Vierte el vino blanco y deja que se evapore el alcohol.",
+            "Cocina la merluza: Salpimienta los filetes de merluza y colócalos en la sartén con la salsa. Cocina a fuego lento durante unos 5-7 minutos, o hasta que la merluza esté cocida.",
+            "Sirve y decora: Sirve la merluza con la salsa de pimientos y decora con perejil fresco picado."
+        ],
+        accompanimentSuggestions: [
+            { text: "Arroz blanco", href: "#" },
+            { text: "Puré de patatas", href: "#" },
+            { text: "Verduras al vapor", href: "#" },
+            { text: "Ensalada mixta", href: "#" },
+            { text: "Pan crujiente", href: "#" },
+            { text: "Patatas panaderas", href: "#" }
+        ],
+        href: "/recipes/merluza-en-salsa-de-pimientos",
+        dataAiHint: "hake pappers sauce",
+        publishedAt: "2025-03-19"
+    },
+    {
+        id: 'berenjenas-rellenas-receta-clasica',
+        title: "Berenjenas Rellenas: Receta Clásica Mediterránea",
+        description: "Las berenjenas rellenas son un plato clásico de la cocina mediterránea, conocido por su sabor intenso y su versatilidad. Esta receta te guiará paso a paso para crear un plato delicioso y nutritivo que seguro encantará a todos en casa.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_smw8mwsmw8mwsmw8.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_wlpeqbwlpeqbwlpe-1.jpg",
+        tags: ["Verduras", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "2 berenjenas grandes",
+            "1 cebolla mediana picada",
+            "2 dientes de ajo picados",
+            "200 g de carne picada (opcional, también puedes usar vegetales)",
+            "1 pimiento rojo picado",
+            "400 g de tomate triturado",
+            "100 g de queso rallado (mozzarella, parmesano, etc.)",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta al gusto",
+            "Hierbas frescas (perejil, albahaca, orégano)"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C (350°F).",
+            "Lava las berenjenas y córtalas por la mitad a lo largo. Con una cuchara, retira la pulpa, dejando un borde de aproximadamente 1 cm. Reserva la pulpa.",
+            "Coloca las mitades de berenjena en una bandeja para horno, rocía con aceite de oliva, sal y pimienta. Hornea durante 15-20 minutos, hasta que estén tiernas.",
+            "Mientras tanto, en una sartén grande, calienta aceite de oliva y sofríe la cebolla y el ajo hasta que estén dorados.",
+            "Si usas carne, añádela a la sartén y cocina hasta que esté dorada. Agrega el pimiento y la pulpa de berenjena picada, y cocina durante unos minutos.",
+            "Incorpora el tomate triturado, sal, pimienta y hierbas frescas. Cocina a fuego lento durante 15-20 minutos, hasta que la salsa espese.",
+            "Rellena las mitades de berenjena con la mezcla de carne y verduras. Espolvorea queso rallado por encima.",
+            "Hornea durante 10-15 minutos, hasta que el queso se derrita y gratine.",
+            "Sirve caliente."
+        ],
+        accompanimentSuggestions: [
+            { text: "Ensalada fresca", href: "#" },
+            { text: "Arroz o cuscús", href: "#" },
+            { text: "Pan crujiente", href: "#" }
+        ],
+        href: "/recipes/berenjenas-rellenas-receta-clasica",
+        dataAiHint: "stuffed eggplants",
+        publishedAt: "2025-03-17"
+    },
+    {
+        id: 'suquet-de-merluza-y-gambas',
+        title: "Suquet de Merluza y Gambas: Receta Tradicional de Cataluña",
+        description: "El suquet de pescado es un plato tradicional de la cocina catalana, un guiso marinero que nos transporta a las costas del Mediterráneo con cada cucharada. En esta receta, te invito a preparar un delicioso suquet de merluza y gambas, una combinación perfecta de sabores y texturas que te hará sentir como si estuvieras disfrutando de una comida junto al mar.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_89q70089q70089q7.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/03/gemini_generated_image_iulqw9iulqw9iulq.jpg",
+        tags: ["Pescados", "Comidas", "Cenas", "Guisos"],
+        ingredients: [
+            "800 g de merluza en rodajas",
+            "500 g de gambas frescas",
+            "1 cebolla grande picada",
+            "2 dientes de ajo picados",
+            "1 pimiento verde italiano picado",
+            "1 tomate maduro rallado",
+            "1 patata grande pelada y troceada",
+            "1 vaso de vino blanco seco",
+            "Caldo de pescado (cantidad necesaria)",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta al gusto",
+            "Perejil fresco picado"
+        ],
+        steps: [
+            "En una cazuela grande, calienta un chorrito de aceite de oliva. Sofríe la cebolla, el ajo y el pimiento verde hasta que estén tiernos.",
+            "Añade el tomate rallado y cocina durante unos minutos hasta que se evapore el líquido.",
+            "Incorpora la patata troceada y el vino blanco. Deja que se evapore el alcohol.",
+            "Vierte el caldo de pescado hasta cubrir los ingredientes.",
+            "Cuando empiece a hervir, añade la merluza y las gambas.",
+            "Cocina a fuego medio durante unos 10-15 minutos, o hasta que el pescado esté tierno y las gambas rosadas.",
+            "Espolvorea con perejil fresco picado y sirve caliente."
+        ],
+        accompanimentSuggestions: [
+            { text: "Pan tostado con alioli", href: "#" },
+            { text: "Ensalada verde", href: "#" }
+        ],
+        href: "/recipes/suquet-de-merluza-y-gambas",
+        dataAiHint: "hake shrimp suquet",
+        publishedAt: "2025-03-17"
+    },
+    {
+        id: 'merluza-sofisticada-salsa-almendras',
+        title: "Merluza Sofisticada con Salsa Cremosa de Almendras, Azafrán y Limón",
+        description: "Eleva un exquisito clásico plato de pescado con esta irresistible receta de merluza, donde la delicadeza del pescado blanco se entrelaza con una seductora salsa de almendras cremosa, intensificada por el aroma embriagador del azafrán y un chispeante toque cítrico del limón.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_qnyvasqnyvasqnyv.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_132a8q132a8q132a.jpeg",
+        tags: ["Pescados", "Comidas", "Cenas", "Gourmet"],
+        ingredients: [
+            "4 lomos de merluza fresca (de unos 150-200 gr cada uno), sin piel ni espinas",
+            "150 gr de almendras crudas sin piel",
+            "200 ml de caldo de pescado (o caldo de verduras)",
+            "100 ml de nata líquida para cocinar (o leche de coco para un toque exótico adicional)",
+            "El zumo de ½ limón grande",
+            "Unas hebras de azafrán",
+            "2 dientes de ajo pequeños, picados finamente",
+            "2 cucharadas de aceite de oliva virgen extra",
+            "Sal y pimienta blanca recién molida al gusto",
+            "Perejil fresco picado (para decorar)",
+            "Almendras laminadas tostadas (para decorar, opcional)"
+        ],
+        steps: [
+            "Si tienes almendras enteras, puedes tostarlas ligeramente en una sartén sin aceite a fuego medio hasta que estén doradas y fragantes. Luego, tritura las almendras tostadas (o usa directamente almendra molida) hasta obtener una harina fina.",
+            "En una sartén a fuego medio, calienta el aceite de oliva virgen extra y sofríe los ajos picados hasta que estén ligeramente dorados y fragantes, teniendo cuidado de que no se quemen.",
+            "Añade la harina de almendras a la sartén con el ajo y cocina durante un minuto, removiendo constantemente.",
+            "Vierte el caldo de pescado (o verduras) poco a poco en la sartén, removiendo vigorosamente. Añade las hebras de azafrán y deja que la salsa hierva a fuego bajo durante unos 5-7 minutos, o hasta que espese ligeramente.",
+            "Incorpora la nata líquida (o leche de coco) y el zumo de limón a la salsa. Cocina a fuego bajo durante un par de minutos más. Sazona con sal y pimienta blanca al gusto.",
+            "Sazona los lomos de merluza con sal y pimienta blanca. Cocínalos a la plancha, al vapor o al horno.",
+            "Coloca los lomos de merluza en los platos. Cubre generosamente con la salsa cremosa de almendras. Decora con perejil fresco picado y, si lo deseas, con almendras laminadas tostadas."
+        ],
+        accompanimentSuggestions: [
+            { text: "Arroz basmati", href: "#" },
+            { text: "Puré de patatas", href: "#" },
+            { text: "Espinacas salteadas", href: "#" }
+        ],
+        href: "/recipes/merluza-sofisticada-salsa-almendras",
+        dataAiHint: "hake almond sauce",
+        publishedAt: "2025-05-10"
+    },
+    {
         id: 'rodaballo-al-horno-con-tomates-cherry-explosivos-y-cebolla-caramelizada-de-pelicula',
         title: "¡Rodaballo al Horno con Tomates Cherry Explosivos y Cebolla Caramelizada de Película!",
         quote: "¿Harto del pescado soso que te hace bostezar? ¡Agárrate los machos (o las bragas)! Este rodaballo al horno viene con una escolta de tomates cherry que estallan en tu boca como fuegos artificiales y una cebolla caramelizada tan dulce que te hará olvidar tus penas. ¡Prepárate para un festín marino con un toque de mala leche que te dejará flipando!",
@@ -1467,319 +1618,6 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-07-04"
     },
     {
-        id: 'canape-el-serrano-se-va-de-farra',
-        title: "Canapé “El Serrano se Va de Farra”",
-        quote: "Porque el jamón serrano está para lucirse, no para aburrirse.",
-        description: "Un canapé con pan crujiente, crema suave de aguacate con limón, virutas de jamón serrano y ralladura de lima, coronado con almendras tostadas picadas y un chorrito de aceite de oliva virgen extra. Fresco, vibrante y con un toque español que hará bailar hasta al más soso del aperitivo navideño.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-serrano-se-va-de-farra.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-serrano-se-va-de-farra-1.jpg",
-        tags: ["Aperitivos", "Navidad", "Jamón Serrano", "Canapés Salados"],
-        ingredients: [
-            "12 rebanadas finas de pan rústico o baguette",
-            "1 aguacate maduro",
-            "Zumo de ½ limón",
-            "Ralladura de ½ lima (o limón)",
-            "Sal y pimienta negra al gusto",
-            "6 lonchas de jamón serrano en tiras finas",
-            "10-12 almendras tostadas, picadas groseramente",
-            "Aceite de oliva virgen extra",
-            "Hojas de cilantro o perejil para decorar (opcional)"
-        ],
-        steps: [
-            "Tostar las rebanadas de pan en horno a 180ºC durante 5-7 minutos con un chorrito de aceite de oliva hasta que queden doradas y crujientes.",
-            "Machacar el aguacate en un cuenco con el zumo de limón, sal y pimienta negra hasta obtener una crema untuosa.",
-            "Untar cada tostada con una capa generosa de crema de aguacate.",
-            "Colocar las virutas de jamón serrano encima de forma que queden con volumen.",
-            "Añadir ralladura de lima para frescor y aroma.",
-            "Esparcir las almendras tostadas picadas y, si deseas, decorar con una hojita de cilantro o perejil.",
-            "Servir inmediatamente para mantener el crujiente del pan."
-        ],
-        natiTip: "Si quieres un toque diferente, añade unas gotas de aceite picante casero al aguacate antes de untar, o un hilo de miel sobre el jamón serrano justo antes de servir para un contraste dulce-salado que enamora.",
-        accompanimentSuggestions: [
-            { text: "Copa de cava brut bien frío", href: "#"},
-            { text: "Vermú blanco con una rodaja de lima", href: "#"}
-        ],
-        servings: "12 unidades",
-        href: "/recipes/canape-el-serrano-se-va-de-farra",
-        dataAiHint: "serrano ham canape",
-        publishedAt: "2025-08-27"
-    },
-    {
-        id: 'nuggets-caseros-crujientes-airfryer',
-        title: "Nuggets Caseros Crujientes (en Airfryer, sin líos)",
-        quote: "Los nuggets caseros siempre ganan, y sin freír, mejor aún.",
-        description: "Estos nuggets caseros hechos en la freidora de aire son una bomba de sabor y textura, crujientes por fuera y jugosos por dentro, pero sin el empacho del aceite frito. Perfectos para grandes y pequeños, fáciles de hacer y con ingredientes que tienes en casa. Un clásico que no puede faltar en tu repertorio de recetas caseras saludables y rápidas. ¡Además, sin líos y sin ensuciar más de lo necesario!",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios-1.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09f8d97-nuggets-caseros-crujientes-en-airfryer-sin-lios.jpg",
-        tags: ["Pollo", "Freidora de Aire", "Fácil"],
-        ingredients: [
-            "500 g de pechuga de pollo picada o triturada (puedes usar pollo ya picado)",
-            "1 huevo",
-            "3 cdas de pan rallado (y un extra para rebozar)",
-            "2 cdas de queso parmesano rallado (opcional)",
-            "1 diente de ajo picado",
-            "Sal y pimienta al gusto",
-            "1 cdita de pimentón dulce o picante, según prefieras",
-            "1 cdita de mostaza (opcional)",
-            "Aceite de oliva en spray o pincel para dar un toque ligero"
-        ],
-        steps: [
-            "En un bol mezcla el pollo picado con el huevo, pan rallado, queso parmesano, ajo, sal, pimienta, pimentón y mostaza hasta formar una masa homogénea.",
-            "Forma nuggets con las manos, tamaño bocado, y pásalos por pan rallado para rebozar.",
-            "Rocía ligeramente con aceite de oliva en spray o pincela con un poco de aceite cada nugget para ayudar al dorado.",
-            "Coloca los nuggets en la airfryer en una sola capa, sin amontonar.",
-            "Cocina a 200°C durante 10-12 minutos, dándoles la vuelta a mitad de tiempo para que queden dorados y crujientes por todos lados.",
-            "Sirve calientes, con salsa de tomate casera, mayonesa o tu salsa favorita."
-        ],
-        natiTip: "Si quieres que queden aún más crujientes, añade una cucharada extra de pan rallado a la mezcla o una pizca de levadura química.",
-        prepTime: "25 min",
-        difficulty: "Fácil",
-        servings: "2-3 personas",
-        href: "/recipes/nuggets-caseros-crujientes-airfryer",
-        dataAiHint: "chicken nuggets airfryer",
-        publishedAt: "2025-07-13"
-    },
-    {
-        id: 'queso-provolone-airfryer',
-        title: "Queso Provolone con Tomatitos (en Airfryer, sin complicaciones)",
-        quote: "Si el queso se derrite, las penas también.",
-        description: "Este provolone en airfryer es el típico antojito de terraza que se hace en 10 minutos sin encender el horno, con ese queso fundido, burbujeante y doradito por arriba, acompañado de tomatitos cherry que revientan de jugosos. Ideal para untar con pan crujiente mientras compartes un vermú o un vino fresco en verano, sin llenar la cocina de calor. Y sí, el truquito para que no se pegue y puedas sacarlo enterito te lo dejo abajo.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa780-queso-provolone-con-tomatitos-en-airfryer-sin-complicaciones-1.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa780-queso-provolone-con-tomatitos-en-airfryer-sin-complicaciones.jpg",
-        tags: ["Aperitivos", "Freidora de Aire", "Fácil", "Queso"],
-        ingredients: [
-            "1 rodaja de queso provolone (aprox. 150-200 g)",
-            "6-8 tomatitos cherry",
-            "½ cdita de orégano o tomillo",
-            "Pimienta negra al gusto",
-            "Un chorrito de aceite de oliva",
-            "Pan para acompañar"
-        ],
-        steps: [
-            "Coloca el provolone en un pequeño recipiente apto para airfryer (de cerámica o silicona, o papel de horno en la base).",
-            "Parte los tomatitos por la mitad y colócalos alrededor del queso.",
-            "Espolvorea orégano o tomillo, pimienta negra y un chorrito de aceite por encima.",
-            "Cocina en la airfryer a 180°C durante 8-10 minutos hasta que el queso esté fundido y con burbujas doradas.",
-            "Sirve inmediatamente con pan crujiente."
-        ],
-        natiTip: "Pon un disco de papel de horno en la base del recipiente para evitar que el provolone se pegue y puedas servirlo entero con facilidad.",
-        prepTime: "12 min",
-        difficulty: "Fácil",
-        servings: "2 personas",
-        href: "/recipes/queso-provolone-airfryer",
-        dataAiHint: "provolone airfryer",
-        publishedAt: "2025-07-18"
-    },
-    {
-        id: 'chips-calabacin-airfryer',
-        title: "Chips de Calabacín Crujientes (en Airfryer, sin aceite y sin líos)",
-        quote: "Cuando el calabacín se pone crujiente, el snack se convierte en fiesta.",
-        description: "Estos chips de calabacín en airfryer son el snack ideal para cuando te apetece algo crujiente, salado y que no te pese después. Quedan finos, dorados y crujientes por fuera, suaves por dentro, con un toque de sal y especias que los hace irresistibles. Perfectos para acompañar salsas caseras o para picar entre horas, sin necesidad de encender el horno ni freír en aceite.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios-1.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/f09fa592-chips-de-calabacin-crujientes-en-airfryer-sin-aceite-y-sin-lios.jpg",
-        tags: ["Aperitivos", "Freidora de Aire", "Vegano", "Fácil"],
-        ingredients: [
-            "1 calabacín grande",
-            "1 cda de aceite de oliva",
-            "Sal al gusto",
-            "Pimienta negra o pimentón al gusto",
-            "1 cda de pan rallado o parmesano rallado (opcional, para extra crujiente)"
-        ],
-        steps: [
-            "Lava y corta el calabacín en rodajas finas (ideal con mandolina o cuchillo afilado).",
-            "Seca las rodajas con papel de cocina para eliminar humedad.",
-            "Coloca en un bol, añade el aceite de oliva, sal y especias.",
-            "Si quieres extra crujiente, añade pan rallado o parmesano y mezcla bien.",
-            "Coloca las rodajas en la airfryer a 180°C durante 10-12 minutos, en una sola capa, removiendo o moviendo ligeramente a mitad de cocción.",
-            "Retira cuando estén doradas y crujientes (vigila los últimos minutos para que no se quemen)."
-        ],
-        natiTip: "Si te sobra calabacín cortado, congélalo en bolsas planas para futuras tandas de chips o para saltear en cenas rápidas.",
-        prepTime: "15 min",
-        difficulty: "Fácil",
-        servings: "2 personas",
-        href: "/recipes/chips-calabacin-airfryer",
-        dataAiHint: "zucchini chips airfryer",
-        publishedAt: "2025-07-15"
-    },
-    {
-        id: 'pollo-limon-airfryer',
-        title: "Pollo al Limón Express (en Airfryer, jugoso y con chispa)",
-        quote: "El limón le quita las penas al pollo.",
-        description: "Este pollo al limón en airfryer es rápido, jugoso y con ese toque fresco y chispeante que se agradece en verano. Listo en 20 minutos, sin ensuciar la cocina y sin complicarte con marinados largos. La piel queda doradita, el interior jugoso y con un sabor cítrico que combina con ensaladas, arroz blanco o unas papas de las de siempre. Ideal para cuando no quieres renunciar a un plato sabroso y casero sin morir de calor en la cocina.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa-1.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/pollo-al-limon-express-en-airfryer-jugoso-y-con-chispa.jpg",
-        tags: ["Pollo", "Freidora de Aire", "Comidas", "Cenas", "Fácil"],
-        ingredients: [
-            "2 muslos de pollo o contramuslos con piel",
-            "1 limón",
-            "1 cda de aceite de oliva",
-            "1 diente de ajo picado",
-            "Sal y pimienta al gusto",
-            "Romero o tomillo (opcional)"
-        ],
-        steps: [
-            "Salpimenta los muslos de pollo y colócalos en un bol.",
-            "Añade el ajo picado, la ralladura de medio limón y un chorrito del zumo, el aceite y, si usas, el romero o tomillo.",
-            "Mezcla bien para que se impregne por todos lados (si tienes 15 min, deja reposar, pero si no, directo).",
-            "Coloca en la airfryer a 180°C durante 18-20 minutos, dándoles la vuelta a mitad de cocción.",
-            "Al sacar, añade el resto del zumo de limón por encima y sirve caliente."
-        ],
-        natiTip: "Si quieres la piel más crujiente, sube los últimos 2 minutos a 200°C y vigila para que se dore sin quemarse.",
-        prepTime: "20 min",
-        difficulty: "Fácil",
-        servings: "2 personas",
-        href: "/recipes/pollo-limon-airfryer",
-        dataAiHint: "lemon chicken airfryer",
-        publishedAt: "2025-07-14"
-    },
-    {
-        id: 'tarta-queso-dulce-leche-freidora-aire',
-        title: "Tarta de Queso con Dulce de Leche en Freidora de Aire",
-        quote: "¿Tarta de queso en freidora de aire? ¡Y con dulce de leche, nada menos!",
-        description: "Esta maravilla cremosa es la prueba de que los postres caseros también pueden ser rápidos, potentes y sin encender el horno. Una base suave, un relleno que se deshace en la boca y ese toque goloso de dulce de leche que lo cambia todo. Ideal para esos días en los que necesitas un postre urgente, pero no quieres renunciar al sabor de verdad.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2024/09/tarta-de-queso.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2024/09/dsc05769.jpg",
-        tags: ["Postres", "Freidora de Aire", "Tartas", "Fácil"],
-        ingredients: [
-            "300 g de queso crema",
-            "2 huevos (talla L)",
-            "70 g de azúcar",
-            "10 g de maicena",
-            "100 g de dulce de leche",
-            "75 g de margarina",
-            "30 galletas de chocolate (tipo María o digestive de choco)"
-        ],
-        steps: [
-            "Tritura las galletas y mézclalas con la margarina derretida para crear la base.",
-            "En un bol, bate el queso crema, los huevos, el azúcar y la maicena hasta obtener una mezcla homogénea.",
-            "Incorpora el dulce de leche y mezcla suavemente.",
-            "Vierte la mezcla sobre la base de galleta en un molde apto para freidora de aire.",
-            "Cocina en la freidora de aire a 160°C en modo “bake” durante 25 minutos."
-        ],
-        prepTime: "35 min",
-        difficulty: "Fácil",
-        servings: "1 tarta pequeña",
-        href: "/recipes/tarta-queso-dulce-leche-freidora-aire",
-        dataAiHint: "air fryer cheesecake",
-        publishedAt: "2024-09-06",
-        videoUrl: "https://youtu.be/0TrespbExPA"
-    },
-    {
-        id: 'galletas-avena-chocolate-freidora-aire',
-        title: "Galletas de Avena y Chocolate en Freidora de Aire",
-        description: "Estas irresistibles galletas de avena y chocolate son la elección perfecta para quienes buscan una opción saludable y exquisita. Se cocinan en un instante en la freidora de aire. ¡Ideales para un desayuno, merienda o postre!",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_yicmu7yicmu7yicm.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/04/gemini_generated_image_fz7k1sfz7k1sfz7k-1.jpeg",
-        tags: ["Postres", "Freidora de Aire", "Galletas", "Saludable"],
-        ingredients: [
-            "200 g de copos de avena",
-            "75 g de azúcar moreno",
-            "60 ml de leche de almendra",
-            "50 ml de aceite vegetal suave",
-            "1 huevo mediano",
-            "1/2 cucharadita de bicarbonato de sodio",
-            "1/4 cucharadita de sal",
-            "1/2 cucharadita de canela molida (opcional)",
-            "75 g de chips de chocolate"
-        ],
-        steps: [
-            "Precalienta la freidora de aire a 160°C.",
-            "Mezcla los ingredientes secos (avena, azúcar, bicarbonato, sal, canela) en un bol.",
-            "En otro bol, bate el huevo con el aceite y la leche de almendra.",
-            "Combina ambas mezclas y deja reposar 5-10 minutos para que la avena se hidrate.",
-            "Incorpora los chips de chocolate.",
-            "Forma pequeñas bolas de masa y colócalas en la cesta de la freidora, dejando espacio entre ellas.",
-            "Cocina a 160°C durante 8-12 minutos, hasta que estén doradas.",
-            "Deja enfriar en una rejilla antes de devorarlas."
-        ],
-        prepTime: "25 min",
-        difficulty: "Fácil",
-        servings: "12-15 galletas",
-        href: "/recipes/galletas-avena-chocolate-freidora-aire",
-        dataAiHint: "air fryer oatmeal cookies",
-        publishedAt: "2025-04-16"
-    },
-    {
-        id: 'banquete-dr-frankenstein',
-        title: "El Banquete del Dr. Frankenstein",
-        quote: "La ciencia solo se detiene ante la falta de imaginación. O ante el terror más puro.",
-        description: "Una receta terroríficamente deliciosa para crear los ojos de las creaciones fallidas del Dr. Frankenstein. ¡Perfecta para una noche de Halloween inolvidable y para sorprender a 6 almas valientes!",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/el-banquete-del-dr.-frankenstein-receta-para-6-almas-valientes-1.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/el-banquete-del-dr.-frankenstein-receta-para-6-almas-valientes.jpg",
-        tags: ["Aperitivos", "Halloween", "Fácil"],
-        ingredients: [
-            "6 huevos duros",
-            "1 aguacate maduro",
-            "2 cucharadas de mayonesa",
-            "Sal y pimienta al gusto",
-            "6 aceitunas negras sin hueso (12 mitades)",
-            "Salsa de tomate o ketchup",
-            "Pimentón dulce"
-        ],
-        steps: [
-            "Pela los huevos duros, córtalos por la mitad y extrae las yemas con cuidado de no romper las claras.",
-            "En un cuenco, machaca las yemas con el aguacate y la mayonesa hasta crear una pasta verdosa. Salpimienta al gusto.",
-            "Con una manga pastelera (o una bolsa), rellena cada mitad de clara con la mezcla. ¡Ahora parecen ojos de zombie!",
-            "Coloca media aceituna negra en el centro de cada ojo para simular la pupila.",
-            "Con un palillo bañado en salsa de tomate, dibuja venas rojas saliendo de la pupila para un efecto terrorífico.",
-            "Dispón los ojos en una bandeja oscura. Espolvorea un poco de pimentón dulce alrededor para que la sangre parezca más intensa."
-        ],
-        natiTip: "Para una presentación aún más tétrica, sirve los ojos sobre una cama de rúcula oscura o lombarda, como si emergieran de un nido de monstruo. Unas velas parpadeantes en la mesa harán el resto.",
-        servings: "6 personas",
-        difficulty: "Fácil",
-        prepTime: "25 min",
-        href: "/recipes/banquete-dr-frankenstein",
-        dataAiHint: "halloween monster eyes",
-        publishedAt: "2025-08-26"
-    },
-    {
-        id: 'magdalenas-leche-condensada-chocolate-blanco',
-        title: "Magdalenas de Leche Condensada con Chips de Chocolate Blanco",
-        quote: "Pequeñas bombas de dulzura que esconden un secreto irresistible en cada mordisco. 🧁💥",
-        description: "Magdalenas esponjosas y dulces con leche condensada, perfectas para desayunos, meriendas o para cualquier momento dulce. Los chips de chocolate blanco aportan un contraste cremoso en cada bocado.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/magdalenas-de-leche-condensada-con-chips-de-chocolate-blanco.jpg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/gemini_generated_image_q8538sq8538sq853.png",
-        tags: ["Postres", "Desayunos", "Fácil"],
-        ingredients: [
-            "125 g de mantequilla a temperatura ambiente",
-            "100 g de azúcar",
-            "2 huevos",
-            "200 g de harina",
-            "1 cdta de levadura química",
-            "1 pizca de sal",
-            "100 g de leche condensada",
-            "50 g de chips de chocolate blanco",
-            "1 cdta de esencia de vainilla",
-            "Moldes para magdalenas"
-        ],
-        steps: [
-            "Bate la mantequilla con el azúcar hasta obtener una mezcla cremosa.",
-            "Añade los huevos uno a uno, batiendo bien entre cada adición.",
-            "Tamiza la harina con la levadura y la sal e incorpórala suavemente a la mezcla.",
-            "Añade la leche condensada y la esencia de vainilla, mezclando hasta integrar.",
-            "Incorpora los chips de chocolate blanco de forma homogénea.",
-            "Llena los moldes hasta ¾ de su capacidad y hornea a 180 °C durante 18–20 min.",
-            "Deja enfriar 5 min en los moldes y luego sobre rejilla antes de servir."
-        ],
-        natiTip: "Para magdalenas más esponjosas, separa las claras y bátelas a punto de nieve antes de incorporarlas a la mezcla.",
-        variations: [
-            "Sustituye los chips de chocolate blanco por chocolate negro, frutos secos o caramelo.",
-            "Añade ralladura de limón o naranja para un sabor más fresco.",
-            "Haz versiones mini o grandes según la ocasión."
-        ],
-        accompanimentSuggestions: [
-            { text: "Café, chocolate caliente o leche fría.", href: "#" },
-            { text: "Perfectas para desayunos, meriendas o picnic.", href: "#" },
-            { text: "Presentación en bandeja con cápsulas coloridas.", href: "#" }
-        ],
-        servings: "12 magdalenas",
-        difficulty: "Fácil",
-        prepTime: "30 min",
-        href: "/recipes/magdalenas-leche-condensada-chocolate-blanco",
-        dataAiHint: "condensed milk muffins",
-        publishedAt: "2025-08-26"
-    },
-    {
         id: 'canape-el-manchego-se-sale',
         title: "Canapé 'El Manchego se Sale'",
         quote: "Porque el queso manchego no está para ser discreto.",
@@ -2146,6 +1984,7 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
 
