@@ -8,7 +8,7 @@ import { RecipeCard } from "@/components/recipe-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { useMemo, use } from "react";
+import { useMemo, useState, use } from "react";
 import { notFound } from 'next/navigation';
 
 // Helper function to normalize strings (remove accents, to lower case)
@@ -22,15 +22,29 @@ const normalizeString = (str: string) => {
 
 export default function CategoryPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
   const params = use(paramsPromise);
+  const [searchQuery, setSearchQuery] = useState('');
   const categorySlug = decodeURIComponent(params.slug).replace(/-/g, ' ');
 
   const recipes = useMemo(() => {
     const normalizedCategorySlug = normalizeString(categorySlug);
     if (!normalizedCategorySlug) return [];
-    return allRecipes.filter(recipe => 
+    
+    const categoryRecipes = allRecipes.filter(recipe => 
       recipe.tags?.some(tag => normalizeString(tag) === normalizedCategorySlug)
     );
-  }, [categorySlug]);
+
+    if (!searchQuery) {
+        return categoryRecipes;
+    }
+
+    const normalizedSearchQuery = normalizeString(searchQuery);
+    return categoryRecipes.filter(recipe => {
+        const titleMatch = normalizeString(recipe.title).includes(normalizedSearchQuery);
+        const ingredientMatch = recipe.ingredients.some(ingredient => normalizeString(ingredient).includes(normalizedSearchQuery));
+        return titleMatch || ingredientMatch;
+    });
+
+  }, [categorySlug, searchQuery]);
   
   const categoryName = useMemo(() => {
     const normalizedSlug = normalizeString(categorySlug);
@@ -54,7 +68,9 @@ export default function CategoryPage({ params: paramsPromise }: { params: Promis
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input 
             placeholder="Buscar en esta categoría..." 
-            className="pl-10 rounded-full" 
+            className="pl-10 rounded-full"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
       </div>
@@ -73,7 +89,10 @@ export default function CategoryPage({ params: paramsPromise }: { params: Promis
             </div>
             <CardTitle className="mt-4 text-2xl font-bold">¡Vaya, qué hambre!</CardTitle>
             <CardDescription>
-              Parece que todavía no he añadido ninguna receta a la categoría de "{categoryName}".
+              {searchQuery ? 
+                `No he encontrado ninguna receta con "${searchQuery}" en la categoría de "${categoryName}".` :
+                `Parece que todavía no he añadido ninguna receta a la categoría de "${categoryName}".`
+              }
             </CardDescription>
           </CardHeader>
           <CardContent>
