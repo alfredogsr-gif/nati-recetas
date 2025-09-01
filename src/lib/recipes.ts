@@ -24,6 +24,172 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'bizcocho-pina-caramelizada',
+        title: "Cómo Hacer un Bizcocho de Piña Caramelizada Perfecto",
+        description: "Si anhelas un bizcocho que despierte tus sentidos con su jugosidad y aroma envolvente, esta receta te cautivará por completo. Te guiaré en la creación de un bizcocho de piña, donde trocitos de esta deliciosa fruta se entrelazan en la masa y una espléndida decoración de piña caramelizada se asienta en la superficie, glorificando su apariencia. El resultado es un bizcocho tierno, dulce y rebosante de sabor tropical, ideal para compartir esos momentos especiales que quedarán grabados en el corazón.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_1b8oyw1b8oyw1b8o.jpeg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_5w81b35w81b35w81.jpeg",
+        tags: ["Bizcochos", "Postres", "Fruta", "Piña"],
+        ingredients: [
+            "250 g de harina de trigo",
+            "200 g de azúcar",
+            "125 g de mantequilla a temperatura ambiente",
+            "3 huevos medianos",
+            "150 ml de leche",
+            "1 cucharadita de extracto de vainilla",
+            "1 sobre (16 g) de levadura en polvo",
+            "200 g de piña en almíbar (una parte para la masa y otra para la decoración)",
+            "2 cucharadas de azúcar (para caramelizar la piña de la decoración)"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C (calor arriba y abajo). Engrasa y enharina un molde redondo de aproximadamente 20 cm de diámetro.",
+            "Escurre bien la piña en almíbar. Reserva el almíbar.",
+            "Corta 100 g de piña en cubitos pequeños. Reserva.",
+            "Corta el resto de la piña en rodajas o trozos para la decoración. Reserva.",
+            "En un bol pequeño, mezcla las rodajas o trozos de piña para la decoración con las 2 cucharadas de azúcar. Reserva.",
+            "En un bol grande, bate la mantequilla ablandada con el azúcar hasta obtener una mezcla pálida y cremosa. Puedes usar una batidora eléctrica para facilitar el proceso.",
+            "Incorpora los huevos uno a uno, batiendo bien después de cada adición hasta que estén completamente integrados.",
+            "Añade el extracto de vainilla y mezcla suavemente.",
+            "En otro bol, tamiza la harina junto con la levadura en polvo.",
+            "Ve añadiendo la mezcla de harina y levadura al bol de los ingredientes húmedos de forma gradual, alternando con la leche. Comienza y termina con la harina, mezclando a velocidad baja o con movimientos envolventes hasta que todos los ingredientes estén bien combinados y no queden grumos.",
+            "Incorpora los cubitos de piña a la masa y mezcla suavemente para distribuirlos de manera uniforme.",
+            "Vierte la masa en el molde preparado y extiéndela de manera uniforme.",
+            "Coloca las rodajas o trozos de piña caramelizada sobre la superficie de la masa, formando un diseño bonito si lo deseas.",
+            "Hornea durante unos 40-50 minutos, o hasta que al insertar un palillo en el centro, este salga limpio y la superficie esté dorada. El tiempo de horneado puede variar ligeramente según tu horno.",
+            "Una vez horneado, retira el bizcocho del horno y déjalo enfriar en el molde durante unos 10 minutos antes de desmoldarlo sobre una rejilla para que se enfríe por completo.",
+            "Si deseas, puedes pincelar el bizcocho con un poco del almíbar reservado para darle más brillo y sabor."
+        ],
+        href: "/recipes/bizcocho-pina-caramelizada",
+        dataAiHint: "pineapple upside down cake",
+        publishedAt: "2025-09-01",
+        prepTime: "1h 10min",
+        difficulty: "Fácil",
+        servings: "Molde 20cm"
+    },
+    {
+        id: 'barritas-pan-ajo-queso',
+        title: "Barritas de Pan de Ajo Crujiente con Queso y Toque Canalla",
+        quote: "Pan de ajo crujiente, con queso fundente y un ingrediente secreto que te hará querer más… ideal para acompañar cenas, picoteos o tu menú navideño sin gastar una fortuna. Olvídate del pan de ajo aburrido de siempre. Estas barritas crujientes por fuera, suaves y llenas de sabor por dentro, llevan queso fundente y un toque original que las hace únicas. Son perfectas para picar, acompañar sopas, guisos o simplemente para devorarlas mientras nadie te mira. 😏",
+        description: "Olvídate del pan de ajo aburrido. Estas barritas crujientes por fuera, suaves por dentro, llevan queso fundente y un toque de romero que las hace únicas. Ideales para picar o acompañar cualquier plato.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/barritas-de-pan-de-ajo-crujiente-con-queso-y-toque-canalla-f09fa784f09fa780.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/barritas-de-pan-de-ajo-crujiente-con-queso-y-toque-canalla-f09fa784f09fa780-1.png",
+        tags: ["Panes", "Aperitivos", "Queso", "Fácil"],
+        ingredients: [
+            "250 g de harina de trigo",
+            "5 g de levadura seca",
+            "150 ml de agua templada",
+            "2 cucharadas de aceite de oliva",
+            "1/2 cucharadita de sal",
+            "3 dientes de ajo finamente picados",
+            "100 g de queso rallado (mezcla de cheddar y mozzarella)",
+            "30 g de parmesano rallado para gratinar",
+            "1 cucharadita de romero fresco picado",
+            "1 cucharada de mantequilla derretida para pincelar",
+            "Sal gruesa para espolvorear"
+        ],
+        steps: [
+            "Preparar la masa: mezcla la harina, levadura, sal y agua templada hasta obtener una masa suave. Amasa 5-7 minutos y deja reposar tapada hasta que doble su tamaño (~1 hora).",
+            "Formar las barritas: divide la masa en 4 partes. Estira cada una en forma de barrita de unos 2-3 cm de grosor.",
+            "Preparar el relleno: mezcla el ajo picado con el queso rallado y el romero.",
+            "Rellenar y enrollar: haz un pequeño surco a lo largo de cada barrita y coloca la mezcla de ajo, queso y romero. Cierra un poco el surco, dejando el queso asomando ligeramente.",
+            "Pincelar y espolvorear: pinta las barritas con mantequilla derretida y espolvorea un poco de parmesano y sal gruesa.",
+            "Hornear: horno precalentado a 200°C durante 18-20 minutos o hasta que estén doradas y crujientes."
+        ],
+        natiTip: "Si quieres que queden todavía más crujientes, mete un pequeño recipiente con agua en el horno durante la cocción. Así el pan desarrolla una corteza perfecta y el queso fundente queda irresistible.",
+        variations: [
+            "Picante: añade unas hojitas de chile rojo picado a la mezcla de queso.",
+            "Herbáceo: sustituye el romero por tomillo o albahaca fresca.",
+            "Veggie: usa queso vegano fundente y un poco de levadura nutricional para gratinar."
+        ],
+        accompanimentSuggestions: [
+            { text: "Sopas o cremas de verduras", href: "#" },
+            { text: "Guisos o como aperitivo", href: "#" }
+        ],
+        href: "/recipes/barritas-pan-ajo-queso",
+        dataAiHint: "garlic bread cheese sticks",
+        publishedAt: "2025-08-31",
+        servings: "4 barritas",
+        difficulty: "Fácil",
+        prepTime: "1.5h"
+    },
+    {
+        id: 'canape-salmon-se-viste-de-gala',
+        title: "Canapé 'El Salmón Se Viste de Gala'",
+        quote: "Porque un salmón bien puesto alegra más que el árbol de Navidad.",
+        description: "Este canapé junta el ahumado del salmón, la suavidad de un queso crema con eneldo, el toque fresco del pepino y el crujiente de un pan fino tostado. Todo coronado con ralladura de limón y un chorrito de aceite de oliva virgen extra. Una combinación elegante, festiva y ligera que hará brillar tus aperitivos navideños con el sabor de siempre, pero con estilo canalla.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-salmon-se-viste-de-gala.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/canape-el-salmon-se-viste-de-gala-1.jpg",
+        tags: ["Aperitivos", "Navidad", "Salmón", "Canapés Salados"],
+        ingredients: [
+            "12 rebanadas finas de pan de centeno o baguette",
+            "150 g de queso crema (puedes usar mascarpone o tipo Philadelphia)",
+            "1 cucharada de eneldo fresco picado (o seco)",
+            "6-8 lonchas de salmón ahumado, cortadas en tiras",
+            "½ pepino en rodajas finas",
+            "Ralladura de ½ limón",
+            "Pimienta negra recién molida",
+            "Aceite de oliva virgen extra",
+            "Opcional: brotes de eneldo o cebollino para decorar"
+        ],
+        steps: [
+            "Mezclar el queso crema con el eneldo picado y un poco de pimienta negra hasta obtener una crema aromática.",
+            "Tostar las rebanadas de pan en horno a 180°C durante 5-7 minutos con un chorrito de aceite de oliva para que queden crujientes.",
+            "Untar cada tostada con la crema de queso y eneldo.",
+            "Colocar una rodaja fina de pepino y encima las tiras de salmón ahumado de forma decorativa.",
+            "Añadir ralladura de limón para dar frescor y aroma.",
+            "Decorar con un chorrito de aceite de oliva y brotes de eneldo o cebollino si se desea.",
+            "Servir en el momento para mantener la frescura y el crujiente del pan."
+        ],
+        natiTip: "Si quieres darle un puntito picante, añade unas gotas de salsa sriracha mezcladas en el queso crema antes de untar, o una pizca de guindilla en polvo por encima del salmón para un toque rebelde y sorprendente.",
+        accompanimentSuggestions: [
+            { text: "Un espumoso brut bien frío", href: "#" },
+            { text: "Un vermú blanco con un twist de limón y hielo", href: "#" }
+        ],
+        servings: "12 unidades",
+        href: "/recipes/canape-salmon-se-viste-de-gala",
+        dataAiHint: "salmon canape dill",
+        publishedAt: "2025-08-31"
+    },
+    {
+        id: 'berenjenas-parrilla-miel-yogur',
+        title: "Berenjenas a la Parrilla con Miel de Romero y Yogur Griego",
+        quote: "Cuando la berenjena se pone sexy, la miel se atreve, y el yogur se hace el interesante…",
+        description: "Esta receta es el matrimonio perfecto entre lo dulce de la miel de romero, lo cremoso del yogur griego, y ese toque ahumado de la parrilla. Un plato sencillo, fresco, con mucho flow y un sabor que te va a hacer querer más. 😋",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/berenjenas-a-la-parrilla-con-miel-de-romero-y-yogur-griego-c2a1estilo-nati-f09f988e.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/berenjenas-a-la-parrilla-con-miel-de-romero-y-yogur-griego-c2a1estilo-nati-f09f988e-1.png",
+        tags: ["Verduras", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "2 berenjenas grandes",
+            "1 cucharada de aceite de oliva virgen extra",
+            "Sal y pimienta al gusto",
+            "2 cucharadas de miel de romero",
+            "1 taza de yogur griego natural",
+            "Jugo de 1 limón",
+            "Un puñado de hojas de menta",
+            "Romero fresco para decorar"
+        ],
+        steps: [
+            "Lava las berenjenas y córtalas en rodajas de 1 cm. Rocíalas con aceite de oliva, sal y pimienta.",
+            "Calienta una parrilla o sartén y cocina las rodajas 3-4 minutos por cada lado, hasta que estén doradas.",
+            "Mientras, mezcla el yogur griego con el limón, sal y pimienta. Enfría en la nevera.",
+            "Coloca las berenjenas en un plato, baña con la miel de romero y añade una cucharada de yogur griego por encima.",
+            "Decora con menta fresca y ramitas de romero."
+        ],
+        natiTip: "Cuando estés montando la berenjena, no escatimes en la miel de romero. El truco está en bañarla bien, para que quede esa capa jugosa y llena de sabor que hace que todos pregunten: “¿Qué has puesto en esto?”.",
+        variations: [
+            "Berenjenas a lo 'Fiesta Mediterránea': en lugar de miel de romero, añade pesto y queso feta desmenuzado.",
+            "La versión carnívora: rellena las berenjenas con carne de cordero picada, tomates secos y olivas negras.",
+            "Berenjenas 'veggie explosion': añade espinacas salteadas y tomates cherry a la mezcla."
+        ],
+        accompanimentSuggestions: [
+            { text: "Pan crujiente para mojar", href: "#" },
+            { text: "Ensalada verde con aguacate", href: "#" }
+        ],
+        href: "/recipes/berenjenas-parrilla-miel-yogur",
+        dataAiHint: "grilled eggplant yogurt",
+        publishedAt: "2025-08-31"
+    },
+    {
         id: 'mini-pizzas-berenjena-pesto-pistachos',
         title: "Mini Pizzas de Berenjena con Pesto de Pistachos",
         quote: "¿Te apetece una pizza pero quieres algo ligero, original y vegano?",
@@ -2456,51 +2622,6 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2024-08-15"
     },
     {
-        id: 'bizcocho-de-higos-y-naranja-con-crumble',
-        title: "Bizcocho de Higos y Naranja con Crumble de Almendras",
-        quote: "¿Te apetece un bizcocho con un sabor mediterráneo y una textura irresistible?",
-        description: "Este bizcocho de higos, horneado en un molde redondo, te sorprenderá con la dulzura de los higos, el toque cítrico de la naranja y la textura crujiente del crumble de almendras. Cada bocado es una explosión de sabores que evocan las cálidas tardes de verano.",
-        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_awjqhbawjqhbawjq.jpeg",
-        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/05/gemini_generated_image_6vqe5q6vqe5q6vqe.jpeg",
-        tags: ["Bizcochos", "Postres", "Fruta", "Naranja"],
-        ingredients: [
-            "3 huevos grandes",
-            "200 g de azúcar",
-            "120 ml de aceite de girasol o oliva suave",
-            "400 g de higos frescos, lavados y cortados en cuartos",
-            "El zumo y la ralladura de 1 naranja mediana",
-            "250 g de harina de trigo",
-            "1 sobre (16 g) de levadura química",
-            "Para el crumble: 75 g de harina de trigo",
-            "Para el crumble: 50 g de azúcar moreno",
-            "Para el crumble: 75 g de mantequilla fría",
-            "Para el crumble: 75 g de almendras laminadas"
-        ],
-        steps: [
-            "Precalienta el horno a 180°C (calor arriba y abajo). Engrasa y enharina un molde redondo de 20 cm de diámetro.",
-            "Prepara el crumble: En un bol, mezcla la harina, el azúcar moreno y la mantequilla fría cortada en dados. Con las yemas de los dedos, trabaja la mezcla hasta obtener una textura arenosa. Agrega las almendras laminadas y mezcla. Reserva.",
-            "Bate los huevos y el azúcar: En un bol grande, bate los huevos junto con el azúcar hasta obtener una mezcla pálida y espumosa.",
-            "Incorpora el aceite, la naranja y los higos: Agrega el aceite, el zumo y la ralladura de naranja a la mezcla de huevos y azúcar. Bate suavemente hasta integrar. Incorpora los higos cortados.",
-            "Añade los ingredientes secos: En otro bol, tamiza la harina junto con la levadura. Incorpora gradualmente los ingredientes secos a la mezcla líquida, batiendo a velocidad baja o con movimientos envolventes hasta que no queden grumos.",
-            "Vierte en el molde: Vierte la masa en el molde preparado y extiéndela de manera uniforme.",
-            "Añade el crumble: Esparce el crumble de almendras sobre la masa.",
-            "Hornea: Hornea en el horno precalentado durante unos 40-50 minutos, o hasta que al insertar un palillo en el centro salga limpio.",
-            "Enfría: Retira el bizcocho del horno y déjalo enfriar en el molde durante unos minutos antes de desmoldarlo sobre una rejilla para que se enfríe por completo."
-        ],
-        natiTip: "Al servirlo, puedes acompañarlo con un poco de helado de vainilla o una cucharada de crema fresca, elevando aún más la experiencia.",
-        variations: [
-            "Si no tienes higos frescos, puedes usar higos secos rehidratados en un poco de zumo de naranja.",
-            "Sustituye las almendras del crumble por nueces o avellanas troceadas.",
-            "Añade una pizca de canela a la masa del bizcocho para un toque más especiado."
-        ],
-        prepTime: "1h 15min",
-        difficulty: "Fácil",
-        servings: "8-10 porciones",
-        href: "/recipes/bizcocho-de-higos-y-naranja-con-crumble",
-        dataAiHint: "fig orange cake",
-        publishedAt: "2024-08-21",
-    },
-    {
         id: 'melocotones-a-la-plancha-apio-y-burrata',
         title: "Melocotones a la Plancha, Apio y Burrata",
         quote: "Hay frutas que nacen para el postre… hasta que alguien como tú se las lleva al lado salvaje.” 🔥",
@@ -2869,3 +2990,4 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
