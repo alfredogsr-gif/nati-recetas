@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 const mainFeatures = [
   {
     title: "Caja Mágica",
-    description: "Recetas sorpresa según tus gustos.",
+    description: "¿Qué cocino hoy? Dime qué tienes y creo una receta para ti.",
     href: "/magic-box",
     icon: <Sparkles className="w-8 h-8 text-primary" />,
     dataAiHint: "mystery box"
