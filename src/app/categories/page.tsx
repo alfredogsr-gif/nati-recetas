@@ -168,7 +168,7 @@ export default function CategoriesPage() {
       dataAiHint: data?.dataAiHint || category.dataAiHint,
       hasNewRecipes: data?.hasNewRecipes || false,
     };
-  });
+  }).filter(category => category.totalRecipes > 0);
 
   return (
     <div className="animate-fade-in-up">

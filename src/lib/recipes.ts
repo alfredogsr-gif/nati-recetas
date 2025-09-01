@@ -1562,7 +1562,7 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-07-03"
     },
     {
-        id: 'mexamisu-tiramisu-mexicano',
+        id: "mexamisu-tiramisu-mexicano",
         title: "Mexamisú™: tiramisú mexicano con café de olla, canela, chile y tequila 🌶️",
         quote: "Es cremoso, es cañero… y sí, es by Nati™, no de Pinterest.",
         description: "Este no es un tiramisú. Es un despertador con ritmo de mariachi y crema de mascarpone. El Mexamisú™ combina café de olla con canela, cacao amargo, un toque de chile suave y un golpecito de tequila o mezcal que te hace decir “¡ay papá!”. Es dulce, picante, suave, intenso, y tan sabrosón que te hace bailar sin playlist.",
