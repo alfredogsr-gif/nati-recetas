@@ -24,6 +24,40 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'craneos-crujientes-halloween',
+        title: "Cráneos Crujientes de Halloween: Canapés que Te Miran Desde la Bandeja",
+        quote: "En la noche más oscura de Halloween, Nati encontró pequeños cráneos escondidos entre las tostadas y los quesos. Sus ojos vacíos parecían seguir cada movimiento, y una risa macabra resonaba en la cocina. Nadie quiso tocarlos… hasta que Nati decidió probarlos. Cada mordisco era un pequeño susto… y una explosión de sabor.",
+        description: "En la noche más oscura de Halloween, Nati encontró pequeños cráneos escondidos entre las tostadas y los quesos. Sus ojos vacíos parecían seguir cada movimiento, y una risa macabra resonaba en la cocina. Nadie quiso tocarlos… hasta que Nati decidió probarlos. Cada mordisco era un pequeño susto… y una explosión de sabor.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/craneos-crujientes-de-halloween-canapes-que-te-miran-desde-la-bandeja.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/craneos-crujientes-de-halloween-canapes-que-te-miran-desde-la-bandeja-1.png",
+        tags: ["Aperitivos", "Halloween", "Fácil"],
+        ingredients: [
+            "Mini panecillos o pan de molde (los cráneos que crujen)",
+            "Queso crema (la calavera blanquecina 👻)",
+            "Salsa de tomate (los charcos de sangre 🩸)",
+            "Aceitunas negras (los ojos que te vigilan 👀)",
+            "Jamón, pavo o pepperoni (como restos de carne que quedan en el cráneo 😈)",
+            "Pimientos rojos o tiras de zanahoria (decoración terrorífica 🍂)"
+        ],
+        steps: [
+            "Corta los panecillos en forma ovalada, simulando cráneos.",
+            "Unta queso crema encima como si fueran calaveras recién extraídas del cementerio.",
+            "Haz pequeñas marcas con un cuchillo para simular la mandíbula y los dientes.",
+            "Coloca aceitunas negras como ojos vacíos que te miran desde la bandeja.",
+            "Añade tiras de jamón o pavo en los bordes como restos macabros de carne.",
+            "Dibuja charcos de salsa de tomate simulando sangre alrededor.",
+            "Decora con pimientos o zanahorias para darle un toque colorido y terrorífico."
+        ],
+        natiTip: "Si quieres que los cráneos parezcan más auténticos, mete los canapés 2-3 min al horno para que el pan quede crujiente y los “restos” se fijen, haciendo que la bandeja parezca un cementerio miniatura. 💀",
+        accompanimentSuggestions: [
+            { text: "Salsa barbacoa o kétchup (el líquido que simula sangre del cementerio)", href: "#" },
+            { text: "Palitos de apio (huesos de esqueletos acompañando el banquete)", href: "#" }
+        ],
+        href: "/recipes/craneos-crujientes-halloween",
+        dataAiHint: "halloween skulls canapes",
+        publishedAt: "2025-08-30"
+    },
+    {
         id: 'filetes-ternera-salsa-canalla',
         title: "Filetes de Ternera en Salsa Canalla con Patatas ¡Pero No Son los de Mamá!",
         quote: "¿Quién dijo que los filetes de toda la vida tienen que ser aburridos? Aquí te traemos los auténticos filetes, con una salsa tan rica que te hará olvidar esos de mamá",
@@ -35,7 +69,6 @@ export const allRecipes: Recipe[] = [
             "4 filetes de ternera de buena calidad",
             "1 cucharada de mantequilla de ajo",
             "1 cucharada de aceite de oliva virgen extra",
-  
             "Sal y pimienta negra al gusto",
             "1 cucharadita de mostaza Dijon",
             "1 ramita de romero fresco",
@@ -3042,5 +3075,6 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
 
