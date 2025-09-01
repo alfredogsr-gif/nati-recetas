@@ -9,7 +9,7 @@ import { DesktopSidebar } from '@/components/desktop-sidebar';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Nati Recetas Caseras',
+  title: 'Nati Recetas',
   description: 'Tu app de recetas para explorar, guardar y cocinar.',
   viewport: {
     width: 'device-width',
