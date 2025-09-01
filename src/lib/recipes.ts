@@ -24,6 +24,262 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'ensalada-campera-gambas-pulpo',
+        title: "Ensalada Campera con Gambas y Pulpo",
+        quote: "Un clásico del verano que se atreve con el mar: fresco, colorido y con un toque rebelde.",
+        description: "Esta ensalada campera combina la tradición con un toque creativo: patatas, pimientos, huevo, cebolla y tomate se mezclan con gambas y pulpo para un plato fresco, lleno de sabor y texturas diferentes. Ideal como plato principal o para compartir en cualquier comida veraniega. Fácil de preparar y vistosa, perfecta para tu mesa.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-campera-con-gambas-y-pulpo-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-campera-con-gambas-y-pulpo.jpg",
+        tags: ["Ensaladas", "Pescados", "Comidas", "Verano"],
+        ingredients: [
+            "500 g de patatas",
+            "200 g de gambas peladas",
+            "200 g de pulpo cocido",
+            "2 huevos cocidos",
+            "1 pimiento rojo",
+            "1 pimiento verde",
+            "1 cebolla pequeña",
+            "2 tomates maduros",
+            "Aceitunas negras al gusto",
+            "50 ml de aceite de oliva virgen extra",
+            "1 cdta de sal",
+            "1 cdta de vinagre de manzana o de vino",
+            "Pimienta negra al gusto",
+            "Perejil fresco picado"
+        ],
+        steps: [
+            "Hierve las patatas con piel hasta que estén tiernas, deja enfriar, pela y corta en cubos.",
+            "Cuece los huevos hasta que estén duros, enfría, pela y corta en cuartos.",
+            "Saltea las gambas con un hilo de aceite hasta que se tornen rosadas y reserva.",
+            "Si el pulpo no está cocido, cuece y corta en rodajas finas.",
+            "Lava y corta los pimientos en tiras o dados.",
+            "Pica la cebolla finamente.",
+            "Corta los tomates en cubos, retirando parte del líquido si lo deseas.",
+            "En un bol grande, combina patatas, huevos, pimientos, cebolla, tomates, gambas, pulpo y aceitunas.",
+            "Añade aceite de oliva, vinagre, sal y pimienta. Mezcla suavemente para no romper los ingredientes.",
+            "Espolvorea perejil fresco picado antes de servir."
+        ],
+        natiTip: "Si quieres un sabor más intenso, puedes marinar las gambas unos 10 min con un poco de ajo picado y limón antes de incorporarlas a la ensalada.",
+        variations: [
+            "Sustituye las gambas por langostinos o mejillones cocidos.",
+            "Añade aguacate o maíz dulce para un toque extra de color.",
+            "Usa pulpo a la gallega para un sabor más profundo."
+        ],
+        accompanimentSuggestions: [
+            { text: "Pan tostado o baguette crujiente.", href: "#" },
+            { text: "Un vino blanco fresco o cerveza ligera.", href: "#" }
+        ],
+        servings: "4 personas",
+        href: "/recipes/ensalada-campera-gambas-pulpo",
+        dataAiHint: "potato salad shrimp",
+        publishedAt: "2025-08-26"
+    },
+    {
+        id: 'ensalada-remolacha-apio-ciruelas',
+        title: "Ensalada de Remolacha Asada, Apio Crujiente y Ciruelas",
+        quote: "Las ensaladas de verdad no se hacen con prisas ni con miedo a mancharse las manos. Se hacen con ingredientes valientes y cucharadas de recuerdos.",
+        description: "Una ensalada otoñal pero fresquita, con contraste de texturas, dulzor natural y un aliño que se merece aplausos. Las remolachas asadas se funden con el crujiente del apio y la jugosidad de unas ciruelas en su punto. Ideal para cerrar el verano y abrir septiembre con ganas de comer bien.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-remolacha-asada-apio-crujiente-y-ciruelas-con-vinagreta-de-mostaza-y-miel-de-tomillo.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-remolacha-asada-apio-crujiente-y-ciruelas-con-vinagreta-de-mostaza-y-miel-de-tomillo-1.jpg",
+        tags: ["Ensaladas", "Verduras", "Otoño"],
+        ingredients: [
+            "2 remolachas medianas (mejor si son frescas, no cocidas de bote)",
+            "2 ramas de apio, en rodajas finas",
+            "4 ciruelas moradas (también sirve melocotón o uvas)",
+            "40 g de queso feta desmenuzado o un queso curado suave",
+            "Un puñado de nueces tostadas",
+            "Hojas verdes al gusto (rúcula, canónigos, espinaca baby…)",
+            "Para la vinagreta: 1 cdta de mostaza antigua, 1 cda de miel infusionada con tomillo, 2 cdas de vinagre de manzana, 3 cdas de aceite de oliva, Sal y pimienta"
+        ],
+        steps: [
+            "Envuelve las remolachas en papel de aluminio y ásalas enteras a 190°C durante 45-50 minutos, o hasta que estén tiernas. Deja enfriar, pélalas y córtalas en gajos.",
+            "Lava las ciruelas y córtalas en gajos. Corta el apio en rodajas finas.",
+            "En un bol pequeño, mezcla la mostaza, la miel, el vinagre, la sal y la pimienta. Emulsiona con el aceite de oliva.",
+            "En una fuente, coloca una cama de hojas verdes. Encima distribuye la remolacha, las ciruelas, el apio, el queso y las nueces.",
+            "Aliña al momento de servir."
+        ],
+        natiTip: "Si haces la ensalada con antelación, guarda todo por separado y monta justo antes de servir. Ah, y si no tienes miel de tomillo casera… infusiona una cucharada de miel normal con una ramita de tomillo seco durante 10 minutos a fuego bajo, ¡y voilà!",
+        servings: "2-4 personas",
+        href: "/recipes/ensalada-remolacha-apio-ciruelas",
+        dataAiHint: "beetroot celery salad",
+        publishedAt: "2025-08-25"
+    },
+    {
+        id: 'ensalada-higos-calabacin-queso-cabra',
+        title: "Ensalada de Higos Asados, Calabacín Crujiente y Queso de Cabra",
+        quote: "Cuando los higos están en su punto, no hace falta hacer magia… solo dejarles brillar con lo justo.",
+        description: "Una ensalada que parece salida de un bodegón antiguo. Los higos se asan para soltar su dulzor, el calabacín se sirve crudo y crujiente, y el queso de cabra lo remata todo. El aliño cítrico con miel y comino lo une en una fiesta de contrastes.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra-con-vinagreta-de-lima-y-miel-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-higos-asados-calabacin-crujiente-y-queso-de-cabra-con-vinagreta-de-lima-y-miel.jpg",
+        tags: ["Ensaladas", "Verduras", "Otoño", "Fácil"],
+        ingredients: [
+            "6 higos maduros pero firmes",
+            "1 calabacín pequeño",
+            "80 g de queso de cabra en rulo",
+            "Un puñado de nueces o almendras tostadas",
+            "Hojas verdes: mezcla de rúcula y espinaca baby",
+            "Aceite de oliva virgen extra",
+            "Sal en escamas",
+            "Para la vinagreta: Ralladura y zumo de 1 lima, 1 cdta de miel, ½ cdta de comino molido, 2 cdas de aceite de oliva, Sal y pimienta"
+        ],
+        steps: [
+            "Precalienta el horno a 180°C. Corta los higos por la mitad, ponlos en una bandeja con aceite y sal, y asa 10-12 minutos.",
+            "Usa una mandolina o pelador para sacar láminas finas del calabacín.",
+            "Prepara la vinagreta mezclando todos sus ingredientes hasta emulsionar.",
+            "En una fuente, coloca las hojas verdes, el calabacín, los higos tibios, el queso de cabra en trozos y las nueces.",
+            "Aliña generosamente justo antes de servir."
+        ],
+        natiTip: "Si quieres llevar esta ensalada a otro nivel, gratina los higos con un poco de miel y tomillo fresco durante los últimos 2 minutos de horneado.",
+        variations: [
+            "Cambia el queso de cabra por burrata o mozzarella.",
+            "Añade unas uvas negras partidas o granada.",
+            "Prueba con virutas de jamón ibérico crujiente."
+        ],
+        servings: "2-4 personas",
+        href: "/recipes/ensalada-higos-calabacin-queso-cabra",
+        dataAiHint: "fig zucchini salad",
+        publishedAt: "2025-08-15"
+    },
+    {
+        id: 'ensalada-sandia-pepino-queso-fresco',
+        title: "Ensalada de Sandía, Pepino y Queso Fresco con Menta",
+        quote: "El calor no se quita solo abanicándose, se quita comiendo cosas frescas.",
+        description: "Una ensalada fresca, ligera y de aprovechamiento, perfecta para cuando no quieres encender nada en verano. Sandía del huerto, pepino crujiente, queso fresco y menta: sabor y frescor con cero complicaciones.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/ensalada-de-sandia-pepino-y-queso-fresco-con-menta-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/ensalada-de-sandia-pepino-y-queso-fresco-con-menta.jpg",
+        tags: ["Ensaladas", "Fruta", "Verano", "Fácil"],
+        ingredients: [
+            "2 tazas de sandía en cubos (sin semillas)",
+            "1 pepino grande, en rodajas finas o cubos",
+            "150 g de queso fresco o feta desmenuzado",
+            "Un puñado de hojas de menta fresca picadas",
+            "Zumo de ½ lima o limón",
+            "Un chorrito de aceite de oliva virgen extra",
+            "Sal y pimienta negra al gusto",
+            "Opcional: semillas de sésamo o pipas de calabaza tostadas"
+        ],
+        steps: [
+            "Coloca la sandía y el pepino en un bol.",
+            "Añade el queso fresco desmenuzado y la menta picada.",
+            "Aliña con el zumo de lima o limón, un chorrito de aceite de oliva, sal y pimienta.",
+            "Mezcla con suavidad.",
+            "Decora con semillas si quieres añadir crujiente."
+        ],
+        natiTip: "Si la sandía está sosa, añade un poco más de lima o una pizca de sal en escamas al servir. Si quieres darle un toque canalla, añade unas gotas de vinagre balsámico o unas hojas de albahaca mezcladas con la menta.",
+        prepTime: "5 min",
+        href: "/recipes/ensalada-sandia-pepino-queso-fresco",
+        dataAiHint: "watermelon cucumber salad",
+        publishedAt: "2025-07-22"
+    },
+    {
+        id: 'ensalada-zanahorias-datiles-yogur',
+        title: "Ensalada de Zanahorias Asadas, Dátiles y Yogur Especiado",
+        quote: "La dulzura del dátil y el toque especiado del yogur son la pareja que no sabías que necesitabas.",
+        description: "Una ensalada que combina el sabor dulce de las zanahorias asadas con la textura de los dátiles, el frescor de un yogur con especias y el crujiente de pistachos. Un plato perfecto para sorprender.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-zanahorias-asadas-datiles-y-yogur-especiado-con-pistachos-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-zanahorias-asadas-datiles-y-yogur-especiado-con-pistachos.jpg",
+        tags: ["Ensaladas", "Verduras", "Otoño"],
+        ingredients: [
+            "3 zanahorias grandes, en bastones",
+            "6 dátiles Medjool, sin hueso y picados",
+            "150 g de yogur natural (griego o de cabra)",
+            "1 cdta de comino molido",
+            "1 cdta de canela en polvo",
+            "Un puñado de pistachos pelados y tostados",
+            "Aceite de oliva virgen extra",
+            "Sal y pimienta negra"
+        ],
+        steps: [
+            "Precalienta el horno a 200°C. Coloca las zanahorias en una bandeja con aceite, sal y pimienta. Asa durante 25 minutos hasta que estén tiernas y caramelizadas.",
+            "Prepara el yogur especiado: Mezcla el yogur con el comino, la canela y una pizca de sal.",
+            "Monta la ensalada: En una fuente coloca las zanahorias tibias, añade los dátiles picados y las nueces. Distribuye cucharadas del yogur especiado por encima.",
+            "Termina con pistachos para darle textura y un toque verde."
+        ],
+        natiTip: "Si quieres darle un puntito extra, añade un chorrito de miel por encima justo antes de servir. También puedes tostar ligeramente los dátiles en la sartén para intensificar su sabor.",
+        variations: [
+            "Cambia los pistachos por nueces o almendras tostadas.",
+            "Añade un puñado de hojas de menta fresca para un frescor extra.",
+            "Usa yogur con hierbas frescas picadas en lugar de especias."
+        ],
+        servings: "2 personas",
+        href: "/recipes/ensalada-zanahorias-datiles-yogur",
+        dataAiHint: "carrot date salad",
+        publishedAt: "2025-08-12"
+    },
+    {
+        id: 'ensalada-uvas-queso-curado-apio',
+        title: "Ensalada de Uvas Negras, Queso Curado y Apio",
+        quote: "La uva no solo es para el vino, también para dar caña a la ensalada.",
+        description: "Esta ensalada juega con el contraste entre la dulzura de las uvas, el frescor del apio y el toque potente del queso curado. La vinagreta de mostaza y miel une todo con un punto dulce y picante.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-2.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/ensalada-de-uvas-negras-queso-curado-y-apio-con-vinagreta-de-mostaza-antigua-y-miel-1.jpg",
+        tags: ["Ensaladas", "Fruta", "Otoño"],
+        ingredients: [
+            "200 g de uvas negras sin semillas, partidas por la mitad",
+            "100 g de queso curado en lascas (manchego o similar)",
+            "2 ramas de apio, en rodajas finas",
+            "Hojas verdes (rúcula o canónigos) al gusto",
+            "Para la vinagreta: 1 cda de mostaza antigua, 1 cda de miel, 2 cdas de vinagre de manzana, 3 cdas de aceite de oliva, Sal y pimienta"
+        ],
+        steps: [
+            "Prepara la vinagreta: Mezcla la mostaza, miel y vinagre. Añade el aceite poco a poco batiendo. Salpimienta.",
+            "Lava y parte las uvas por la mitad.",
+            "Lamina el apio en rodajas finas.",
+            "En un bol grande mezcla las hojas verdes, uvas, apio y las lascas de queso curado.",
+            "Aliña justo antes de servir."
+        ],
+        natiTip: "Para potenciar el sabor, macera las uvas 10 minutos con vinagre y sal. Unas nueces garrapiñadas le dan un toque crujiente inesperado.",
+        variations: [
+            "Cambia las uvas negras por uvas verdes para un toque más ácido.",
+            "Usa queso feta o parmesano rallado.",
+            "Añade hojas de menta fresca picada."
+        ],
+        servings: "2 personas",
+        href: "/recipes/ensalada-uvas-queso-curado-apio",
+        dataAiHint: "grape cheese salad",
+        publishedAt: "2025-08-13"
+    },
+    {
+        id: 'ensalada-pasta-pesto-rucula',
+        title: "Ensalada de Pasta con Pesto de Rúcula y Tomates Cherry Confitados",
+        quote: "La ensalada que no se queda mustia en el táper.",
+        description: "Una ensalada de pasta fresca, colorida y con sabor de verdad. El pesto de rúcula le da un toque verde canalla, y los tomates cherry confitados aportan dulzor natural que te alegrará el bocado.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/ensalada-de-pasta-con-pesto-de-rucula-y-tomates-cherry-confitados-1.jpg",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/ensalada-de-pasta-con-pesto-de-rucula-y-tomates-cherry-confitados-1.jpg",
+        tags: ["Ensaladas", "Pasta", "Verano"],
+        ingredients: [
+            "300 g de pasta corta (fusilli, lacitos...)",
+            "150 g de rúcula",
+            "50 g de queso parmesano rallado",
+            "50 g de nueces o piñones tostados",
+            "1 diente de ajo pequeño",
+            "100 ml de aceite de oliva virgen extra",
+            "Zumo de 1/2 limón",
+            "250 g de tomates cherry",
+            "1 cda de miel o azúcar",
+            "2 cdas de vinagre balsámico",
+            "Sal y pimienta",
+            "Un puñado de aceitunas negras (opcional)"
+        ],
+        steps: [
+            "En sartén con aceite, añade los tomates cherry partidos a la mitad. Agrega miel, balsámico, sal y pimienta. Cocina a fuego bajo 15-20 min hasta que caramelicen.",
+            "Tritura rúcula, parmesano, nueces, ajo, aceite de oliva y zumo de limón para el pesto. Ajusta de sal y pimienta.",
+            "Cocina la pasta al dente, escurre y enfría.",
+            "Mezcla la pasta con el pesto, los tomates confitados y las aceitunas si las usas.",
+            "Prueba y ajusta de sal, pimienta o limón si es necesario."
+        ],
+        natiTip: "Añade un chorrito de aceite de oliva y un puñado extra de rúcula justo antes de comer para darle frescor y brillo si la llevas en táper.",
+        variations: [
+            "Puedes usar espinaca baby en lugar de rúcula.",
+            "Añadir daditos de queso feta o mozzarella.",
+            "Incorporar pollo desmechado si quieres versión con proteína."
+        ],
+        servings: "4 porciones",
+        href: "/recipes/ensalada-pasta-pesto-rucula",
+        dataAiHint: "pasta salad arugula pesto",
+        publishedAt: "2025-07-16"
+    },
+    {
         id: 'queso-provolone-airfryer',
         title: "Queso Provolone con Tomatitos (en Airfryer, sin complicaciones)🧀",
         quote: "Si el queso se derrite, las penas también.",
@@ -2159,3 +2415,4 @@ export const allRecipes: Recipe[] = [
     
 
     
+
