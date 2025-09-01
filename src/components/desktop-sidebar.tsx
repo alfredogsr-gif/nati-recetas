@@ -44,13 +44,13 @@ export function DesktopSidebar() {
                 <Link href="/" className={cn("flex items-center gap-2", !isSidebarOpen && "hidden")}>
                      <Image
                         src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
-                        alt="Nati Recetas Logo"
+                        alt="Nati recetas Logo"
                         width={32}
                         height={32}
                         className="rounded-full"
                     />
                     <span className={cn("font-bold transition-opacity", isSidebarOpen ? "opacity-100" : "opacity-0")}>
-                        Nati Recetas
+                        Nati recetas
                     </span>
                 </Link>
                 <Button variant="ghost" size="icon" onClick={toggleSidebar} className="shrink-0">

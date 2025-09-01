@@ -98,7 +98,7 @@ export default function Home() {
         <div className="flex flex-col items-center justify-center mb-4">
             <Image
                 src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
-                alt="Nati Recetas Logo"
+                alt="Nati recetas Logo"
                 width={80}
                 height={80}
                 className="rounded-full shadow-lg"
@@ -107,7 +107,7 @@ export default function Home() {
                 className="text-4xl text-primary mt-2"
                 style={{ fontFamily: "'Dancing Script', cursive" }}
               >
-                Nati Recetas 🍃
+                Nati recetas 🍃
             </p>
         </div>
         <h1 className="text-4xl font-bold text-primary mb-2">{randomWelcome || '¡A cocinar!'}</h1>

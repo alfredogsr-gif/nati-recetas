@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const Logo = () => (
   <Image
     src="https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/07/logo-estudio-de-diseno-circular-femenino-rosa-y-negro-2.png"
-    alt="Nati Recetas Logo"
+    alt="Nati recetas Logo"
     width={32}
     height={32}
     className="rounded-full"
