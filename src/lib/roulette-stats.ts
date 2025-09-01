@@ -27,10 +27,11 @@ export const getRouletteStats = (): RouletteStats => {
     }
 
     const now = Date.now();
+    // Use user-defined base values if no stats are stored.
     let {
-        spins = 1400 + Math.floor(Math.random() * 200),
-        prizes = 150 + Math.floor(Math.random() * 50),
-        visits = 8000 + Math.floor(Math.random() * 1000),
+        spins = 1599,
+        prizes = 189,
+        visits = 8466,
         timestamp = now
     } = storedStats;
     
