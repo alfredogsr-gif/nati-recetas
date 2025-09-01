@@ -24,6 +24,32 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'kiwis-en-almibar',
+        title: "Deliciosos Kiwis en Almíbar: Postres Creativos y Caseros",
+        description: "¿Tienes kiwis en casa y no sabes qué hacer con ellos? Dale una segunda vida a esos verdes guerreros y conviértelos en un almíbar que te salvará desayunos, postres y meriendas. Porque sí, los kiwis en almíbar no solo son fáciles de preparar, sino que también son ese toque dulce y ácido que hace que tus invitados te miren con hambre (o con admiración, que al final es lo mismo).",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2021/04/dsc01923.jpg",
+        tags: ["Conservas", "Postres", "Fruta", "Fácil"],
+        ingredients: [
+            "4 kiwis maduros pero firmes",
+            "200 g de azúcar",
+            "200 ml de agua",
+            "El zumo de medio limón"
+        ],
+        steps: [
+            "Pela los kiwis y córtalos en rodajas de aproximadamente 1 cm de grosor.",
+            "En un cazo, pon el agua, el azúcar y el zumo de limón. Calienta a fuego medio, removiendo hasta que el azúcar se disuelva por completo.",
+            "Cuando el almíbar empiece a hervir, añade las rodajas de kiwi.",
+            "Baja el fuego y cocina a fuego lento durante unos 10-15 minutos, hasta que los kiwis estén tiernos pero sin deshacerse.",
+            "Retira del fuego y deja enfriar completamente en el almíbar.",
+            "Guarda los kiwis en almíbar en un frasco de cristal esterilizado en la nevera."
+        ],
+        natiTip: "Este almíbar es perfecto para acompañar helados, yogures, o incluso para darle un toque especial a tus bizcochos. ¡No tires el almíbar sobrante, úsalo para endulzar bebidas o como base para otros postres!",
+        href: "/recipes/kiwis-en-almibar",
+        dataAiHint: "kiwi in syrup",
+        publishedAt: "2021-04-26",
+        videoUrl: "https://youtu.be/pVvKp2KVSm8"
+    },
+    {
         id: 'merluza-en-salsa-de-pimientos',
         title: "Merluza en Salsa de Pimientos: Un Festín de Sabores Mediterráneos",
         description: "Deliciosa merluza fresca cocinada en una suave y aromática salsa de pimientos rojos, que resalta los sabores del mar y de la tierra. Esta receta fácil y rápida es perfecta para una cena entre amigos o una comida familiar.",
@@ -1514,7 +1540,7 @@ export const allRecipes: Recipe[] = [
             "Añade una capa de crema.",
             "Pon unas rodajas de plátano encima.",
             "Repite el proceso hasta llenar el vasito (2 capas suelen quedar perfectas).",
-            "Termina con chips de plátano crujientes y, si quieres, espolvorea un poco de cacao para contraste.",
+            "Termina con chips de plátano crujientes y, si quieres, espolvorea un poco de cacao para contrastar.",
             "Enfría mínimo 3 horas en la nevera para que tome cuerpo."
         ],
         natiTip: "Para que los plátanos no se oxiden ni se pongan feos: pásalos por un poco de zumo de limón antes de montarlos. Así mantienen su color y sabor intactos.",
@@ -1984,10 +2010,3 @@ export const allRecipes: Recipe[] = [
 ];
 
     
-
-
-
-
-
-
-
