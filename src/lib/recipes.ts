@@ -24,6 +24,58 @@ export interface Recipe {
 
 export const allRecipes: Recipe[] = [
     {
+        id: 'filetes-ternera-salsa-canalla',
+        title: "Filetes de Ternera en Salsa Canalla con Patatas ¡Pero No Son los de Mamá!",
+        quote: "¿Quién dijo que los filetes de toda la vida tienen que ser aburridos? Aquí te traemos los auténticos filetes, con una salsa tan rica que te hará olvidar esos de mamá",
+        description: "Estos filetes de ternera no se parecen en nada a esos de toda la vida. Vienen con una salsa canalla y un toque que ni tú ni tus comensales van a ver venir: mantequilla de ajo y un toque de mostaza Dijon. Si te atreves, el plato va a explotar de sabor.",
+        image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/filetes-de-ternera-en-salsa-canalla-con-patatas-c2a1pero-no-son-los-de-mama-f09f8dbdefb88ff09f92a5.png",
+        image2: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2025/08/filetes-de-ternera-en-salsa-canalla-con-patatas-c2a1pero-no-son-los-de-mama-f09f8dbdefb88ff09f92a5-1.png",
+        tags: ["Carnes", "Comidas", "Cenas", "Fácil"],
+        ingredients: [
+            "4 filetes de ternera de buena calidad",
+            "1 cucharada de mantequilla de ajo",
+            "1 cucharada de aceite de oliva virgen extra",
+  
+            "Sal y pimienta negra al gusto",
+            "1 cucharadita de mostaza Dijon",
+            "1 ramita de romero fresco",
+            "Para la salsa:",
+            "1 cebolla morada grande, finamente picada",
+            "200 ml de vino tinto",
+            "200 ml de caldo de carne",
+            "1 cucharadita de azúcar moreno",
+            "1 cucharada de salsa de soja",
+            "1 cucharada de mantequilla",
+            "Pimienta al gusto",
+            "Para las patatas:",
+            "4 patatas medianas",
+            "Aceite de oliva",
+            "Sal"
+        ],
+        steps: [
+            "Prepara los filetes: Salpimienta los filetes y úntalos con la mostaza Dijon. Deja reposar unos minutos.",
+            "En una sartén grande, calienta el aceite y la mantequilla de ajo. Con el romero fresco, marca los filetes a fuego alto para sellarlos (aprox. 2 minutos por lado). Retira y reserva.",
+            "La salsa: En la misma sartén, sofríe la cebolla picada a fuego medio hasta que esté dorada (5-6 minutos).",
+            "Vierte el vino tinto y deja que evapore un poco. Añade el caldo de carne y la salsa de soja. Remueve y cocina unos 10 minutos.",
+            "Añade el azúcar moreno y pimienta. Cocina hasta que la salsa espese. Incorpora la mantequilla al final para dar suavidad.",
+            "Las patatas: Pela y corta las patatas en rodajas o bastones. Fríelas en aceite de oliva hasta que estén doradas y crujientes. Escurre y sala.",
+            "Montaje final: Coloca los filetes en los platos, vierte la salsa generosamente por encima y acompaña con las patatas fritas."
+        ],
+        natiTip: "Si quieres darle más power a la salsa, flambea el vino con un toque de brandy al principio. ¡El toque flamenco nunca falla! Y si te atreves, un toque de queso azul rallado por encima justo antes de servir, le dará un contraste brutal.",
+        variations: [
+          "Con champiñones: Si quieres darle un toque de restaurante, agrega champiñones salteados a la salsa.",
+          "Filetes de pollo: Si eres más de pollo, puedes sustituir los filetes de ternera."
+        ],
+        accompanimentSuggestions: [
+            { text: "Patatas fritas", href: "#"},
+            { text: "Puré de patatas", href: "#"},
+            { text: "Verduras asadas", href: "#"}
+        ],
+        href: "/recipes/filetes-ternera-salsa-canalla",
+        dataAiHint: "beef steak potatoes",
+        publishedAt: "2025-09-01"
+    },
+    {
         id: 'bizcocho-pina-caramelizada',
         title: "Cómo Hacer un Bizcocho de Piña Caramelizada Perfecto",
         description: "Si anhelas un bizcocho que despierte tus sentidos con su jugosidad y aroma envolvente, esta receta te cautivará por completo. Te guiaré en la creación de un bizcocho de piña, donde trocitos de esta deliciosa fruta se entrelazan en la masa y una espléndida decoración de piña caramelizada se asienta en la superficie, glorificando su apariencia. El resultado es un bizcocho tierno, dulce y rebosante de sabor tropical, ideal para compartir esos momentos especiales que quedarán grabados en el corazón.",
@@ -2990,4 +3042,5 @@ export const allRecipes: Recipe[] = [
 ];
 
     
+
 
