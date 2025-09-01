@@ -30,10 +30,9 @@ export const allRecipes: Recipe[] = [
         image: "https://natirecetascaseras.wordpress.com/wp-content/uploads/2021/04/dsc01923.jpg",
         tags: ["Conservas", "Postres", "Fruta", "Fácil"],
         ingredients: [
-            "4 kiwis maduros pero firmes",
-            "200 g de azúcar",
-            "200 ml de agua",
-            "El zumo de medio limón"
+            "5 Kiwis",
+            "200g de azúcar",
+            "50g de miel"
         ],
         steps: [
             "Pela los kiwis y córtalos en rodajas de aproximadamente 1 cm de grosor.",
@@ -361,6 +360,7 @@ export const allRecipes: Recipe[] = [
             "Escurre sobre papel absorbente para quitar el exceso de aceite.",
             "Sírvelas calentitas y prepárate para que te pidan repetir."
         ],
+        natiTip: "Guarda un puñado de pan rallado mezclado con kikos machacados para el rebozado final. Crocante brutal.",
         variations: [
             "Cambia la harina de garbanzo por harina de trigo si prefieres algo más clásico.",
             "Añade un poco de pimienta negra o pimentón dulce a la tempura para un toque extra de sabor.",
@@ -2008,5 +2008,7 @@ export const allRecipes: Recipe[] = [
         publishedAt: "2025-07-06"
     }
 ];
+
+    
 
     
