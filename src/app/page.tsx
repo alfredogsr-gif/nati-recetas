@@ -60,15 +60,15 @@ const welcomeQuotes = [
 const recipeSections: {title: string, recipes: Recipe[]}[] = [
     {
         title: "Recomendadas para ti ⭐",
-        recipes: allRecipes.filter(r => ['pan-de-espinacas-esponjoso', 'tarta-horchata-fartons', 'vasitos-yogur-melocoton-asado'].includes(r.id))
+        recipes: allRecipes.filter(r => ['tosta-de-pollo-a-limon', 'rodaballo-al-horno-con-tomates-cherry-explosivos-y-cebolla-caramelizada-de-pelicula', 'arroz-con-leche-cremoso-canalla'].includes(r.id))
     },
     {
-        title: "Virales 🔥",
-        recipes: allRecipes.filter(r => ['sandwich-pollo-asado-citrus-alioli-lima', 'huevos-rancheros-a-tu-bola', 'tacos-de-carnitas-caseros'].includes(r.id))
+        title: "Éxitos de Nati 🔥",
+        recipes: allRecipes.filter(r => ['empanada-de-atun-nacidas-y-pescadas', 'croquetas-de-pollo-caseras-y-crujientes', 'filetes-rusos-caseros'].includes(r.id))
     },
      {
         title: "Postres 🍰",
-        recipes: allRecipes.filter(r => ['tarta-horchata-fartons', 'peramisu-tiramisu-peras-vino', 'mini-cheesecakes-de-yogur'].includes(r.id))
+        recipes: allRecipes.filter(r => ['melomisu', 'alfajormisu', 'bizcocho-miso-caramelo-salado'].includes(r.id))
     }
 ]
 
